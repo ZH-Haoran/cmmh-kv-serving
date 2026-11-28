@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+.DS_Store
+.ipynb_checkpoints/
+
+# large / raw artifacts
+traces/raw/
+*.nsys-rep
+*.qdrep
+*.sqlite
+*.bin
+*.safetensors
+results/**/logs/

@@ -1,0 +1,5 @@
+[submodule "third_party/sglang"]
+	path = third_party/sglang
+	url = https://github.com/ZH-Haoran/sglang.git
+	branch = cmmh/main
+	shallow = true
