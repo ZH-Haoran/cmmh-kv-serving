@@ -52,14 +52,15 @@ Naive placement = all host pools on CMM-H (upstream `--hicache-numa-node` binds 
 Estimate: 100 sessions, a turn per 10 s, +2.5k tokens/turn -> per session per turn 80 MiB KV + 49-98 MiB state ->
 1.3-1.8 GB/s writes, state 40-55% of it; >= 1 GB/s already cuts reads ~90%.
 
-## Estimates to replace with M1/M3 (assume ~400 TFLOPS achieved on H100 PCIe)
+## Estimates to replace with M1/M3 (M1 measured ~358 TFLOPS on H100 PCIe; estimates assumed ~400)
 | Model | Recompute 20k tokens | Break-even read BW | 50k-token session | Sessions per device cache |
 |---|---|---|---|---|
 | Qwen3-14B dense | ~1.9 s | ~1.7 GB/s | ~7.6 GiB | 3-4 |
-| Qwen3.5-9B hybrid | ~1.0 s | ~0.7 GB/s | ~1.5 GiB + 49 MiB | 15-20 |
+| Qwen3.5-9B hybrid | 0.85 s (M1) | 0.5-1.0 GB/s (M1; 0.77 at 32k, 0.53 at 128k) | ~1.5 GiB + 49 MiB | 15-20 |
 
-Resume, n=50k, m=1k (Qwen3.5-9B): compute ~0.1 s; load from DDR ~35 ms, CMM-H warm ~75 ms, cold+touch-ahead 0.2-0.55 s,
-cold raw ~0.75 s; full recompute ~2.7 s.
+Resume, n=50k, m=1k (Qwen3.5-9B): compute ~80 ms (M1); load from DDR ~35 ms, CMM-H warm ~75 ms, cold+touch-ahead
+0.2-0.55 s, cold raw ~0.75 s; full recompute ~2.45 s (M1). Load numbers are still estimates (M3).
+Qwen3-14B row: not yet measured. M1 details: `docs/report/01-results.md`.
 
 Midterm claim "H100 recomputes at ~16 GB/s (3 GiB prefix in 0.2 s)" is physically impossible (needs ~3.7 PFLOP/s;
 H100 PCIe BF16 dense peak ~756 TFLOPS); likely inflated by GPU radix-cache hits. Do not reuse it.
