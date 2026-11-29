@@ -1,0 +1,101 @@
+{
+  "experiment": "phase-1 re-validation Step 1: CMM-H device speed re-check",
+  "start": "2026-11-29T15:09:22",
+  "host": "gnr2",
+  "kernel": "7.0.0-44-generic",
+  "cpu": "Intel(R) Xeon(R) 6761P",
+  "gpu": "NVIDIA H100 PCIe, 580.167.08, 5, 16",
+  "repo_describe": "4909872",
+  "sglang_describe": "b4f8419549",
+  "torch": "2.13.0+cu130",
+  "argv": [
+    "microbench/cmmh_devspeed/devspeed.py",
+    "--out",
+    "results/20261129_devspeed_b4f8419_gnr2-cmmh-node1",
+    "--cmmh-node",
+    "1"
+  ],
+  "args": {
+    "out": "results/20261129_devspeed_b4f8419_gnr2-cmmh-node1",
+    "cmmh_node": 1,
+    "cpu_node": 0,
+    "test_gib": 96,
+    "pool_gib": 100,
+    "flush_gib": 64,
+    "fill_threads": 64,
+    "write_gib": 32,
+    "write_threads": 4,
+    "ta_lead_gib": 2,
+    "smoke": false
+  },
+  "cpu_node_cpus": 128,
+  "events": [
+    {
+      "step": "fill",
+      "fills": {
+        "test": {
+          "gib": 96,
+          "gbs": 1.326,
+          "seconds": 77.8
+        },
+        "pool": {
+          "gib": 100,
+          "gbs": 0.851,
+          "seconds": 126.2
+        },
+        "flush": {
+          "gib": 64,
+          "gbs": 0.851,
+          "seconds": 80.8
+        }
+      },
+      "page_nodes": {
+        "test": 1,
+        "pool": 1,
+        "flush": 1
+      },
+      "fill_threads": 64,
+      "time": "15:14:07"
+    },
+    {
+      "step": "drain",
+      "status": "settled",
+      "mean_gbs": 0.677,
+      "criterion_met_s": 900,
+      "band_start_s": 0,
+      "probes": 26,
+      "time": "15:29:08"
+    },
+    {
+      "step": "read_once",
+      "chunk": 5,
+      "first": 2.083,
+      "flush_gbs": 2.112,
+      "second": 2.169,
+      "time": "15:32:02"
+    },
+    {
+      "step": "probe_budget_before_write",
+      "pool_used_gib": 26,
+      "test_chunks_used": 10,
+      "time": "15:33:51"
+    },
+    {
+      "step": "write_recovery",
+      "write_gib": 32,
+      "write_gbs": 0.602,
+      "write_threads": 4,
+      "settled_ref_gbs": 0.677,
+      "status": "not_settled",
+      "probes": 71,
+      "last_gbs": 1.9202907056306464,
+      "time": "16:34:49"
+    },
+    {
+      "step": "done",
+      "pool_used_gib": 97,
+      "spare_chunks_used": [],
+      "time": "16:34:49"
+    }
+  ]
+}

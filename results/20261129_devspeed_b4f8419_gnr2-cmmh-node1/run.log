@@ -1,0 +1,192 @@
+[15:10:40] filled test 96 GiB at 1.33 GB/s
+[15:12:46] filled pool 100 GiB at 0.85 GB/s
+[15:14:07] filled flush 64 GiB at 0.85 GB/s
+[15:14:07] {"step": "fill", "fills": {"test": {"gib": 96, "gbs": 1.326, "seconds": 77.8}, "pool": {"gib": 100, "gbs": 0.851, "seconds": 126.2}, "flush": {"gib": 64, "gbs": 0.851, "seconds": 80.8}}, "page_nodes": {"test": 1, "pool": 1, "flush": 1}, "fill_threads": 64, "time": "15:14:07"}
+[15:14:08]   drain t=0s 0.66 GB/s (pool+0)
+[15:14:38]   drain t=30s 0.69 GB/s (pool+1)
+[15:15:08]   drain t=60s 0.67 GB/s (pool+2)
+[15:15:38]   drain t=90s 0.67 GB/s (pool+3)
+[15:16:08]   drain t=120s 0.69 GB/s (pool+4)
+[15:16:38]   drain t=150s 0.67 GB/s (pool+5)
+[15:17:08]   drain t=180s 0.67 GB/s (pool+6)
+[15:17:38]   drain t=210s 0.69 GB/s (pool+7)
+[15:18:08]   drain t=240s 0.67 GB/s (pool+8)
+[15:18:38]   drain t=270s 0.66 GB/s (pool+9)
+[15:19:08]   drain t=300s 0.68 GB/s (pool+10)
+[15:19:38]   drain t=330s 0.67 GB/s (pool+11)
+[15:20:08]   drain t=360s 0.67 GB/s (pool+12)
+[15:20:38]   drain t=390s 0.68 GB/s (pool+13)
+[15:21:08]   drain t=420s 0.67 GB/s (pool+14)
+[15:21:38]   drain t=450s 0.66 GB/s (pool+15)
+[15:22:08]   drain t=480s 0.68 GB/s (pool+16)
+[15:22:38]   drain t=510s 0.67 GB/s (pool+17)
+[15:23:08]   drain t=540s 0.67 GB/s (pool+18)
+[15:23:38]   drain t=570s 0.69 GB/s (pool+19)
+[15:24:08]   drain t=600s 0.68 GB/s (pool+20)
+[15:25:08]   drain t=660s 0.67 GB/s (pool+21)
+[15:26:08]   drain t=720s 0.68 GB/s (pool+22)
+[15:27:08]   drain t=780s 0.68 GB/s (pool+23)
+[15:28:08]   drain t=840s 0.67 GB/s (pool+24)
+[15:29:08]   drain t=900s 0.69 GB/s (pool+25)
+[15:29:08]   drain check: last 3 mean 0.68, 300s earlier 0.68, ref 0.00 -> settled
+[15:29:08] {"step": "drain", "status": "settled", "mean_gbs": 0.677, "criterion_met_s": 900, "band_start_s": 0, "probes": 26, "time": "15:29:08"}
+[15:29:50]   1_cold_plain memcpy T=1 never-read chunk=0: 0.21 GB/s (41.77 s) 
+[15:30:13]   1_cold_plain memcpy T=32 never-read chunk=1: 0.69 GB/s (12.39 s) 
+[15:30:32]   2_cold_touch memcpy+touch T=16 never-read chunk=2: 0.96 GB/s (8.91 s) 
+[15:30:32]   4_in_cache memcpy+touch T=16 re-read#1 chunk=2: 24.98 GB/s (0.34 s) 
+[15:30:32]   4_in_cache memcpy+touch T=16 re-read#2 chunk=2: 24.62 GB/s (0.35 s) 
+[15:30:33]   4_in_cache memcpy+touch T=16 re-read#3 chunk=2: 24.59 GB/s (0.35 s) 
+[15:30:51]   2_cold_touch memcpy+touch T=32 never-read chunk=3: 1.00 GB/s (8.63 s) 
+[15:30:52]   4_in_cache memcpy+touch T=32 re-read#1 chunk=3: 20.48 GB/s (0.42 s) 
+[15:30:52]   4_in_cache memcpy+touch T=32 re-read#2 chunk=3: 20.48 GB/s (0.42 s) 
+[15:30:52]   4_in_cache memcpy+touch T=32 re-read#3 chunk=3: 20.71 GB/s (0.41 s) 
+[15:31:10]   2_cold_touch memcpy+touch T=64 never-read chunk=4: 1.16 GB/s (7.42 s) 
+[15:31:10]   4_in_cache memcpy+touch T=64 re-read#1 chunk=4: 15.99 GB/s (0.54 s) 
+[15:31:11]   4_in_cache memcpy+touch T=64 re-read#2 chunk=4: 16.11 GB/s (0.53 s) 
+[15:31:11]   4_in_cache memcpy+touch T=64 re-read#3 chunk=4: 15.92 GB/s (0.54 s) 
+[15:31:26]   3_read_once memcpy+touch T=32 never-read (1st read) chunk=5: 2.08 GB/s (4.12 s) 
+[15:31:58]   3_read_once memcpy+touch T=32 flush region read (evict) chunk=flush: 2.11 GB/s (32.54 s) 
+[15:32:02]   3_read_once memcpy+touch T=32 read-once (2nd read after evict) chunk=5: 2.17 GB/s (3.96 s) 
+[15:32:02] {"step": "read_once", "chunk": 5, "first": 2.083, "flush_gbs": 2.112, "second": 2.169, "time": "15:32:02"}
+[15:32:21]   5i_copy_engine cudaMemcpyAsync 256 MiB T=GPU never-read chunk=6: 0.62 GB/s (13.93 s) 
+[15:32:21]   5i_copy_engine cudaMemcpyAsync 256 MiB T=GPU in-cache re-read#1 chunk=6: 28.27 GB/s (0.30 s) 
+[15:32:21]   5i_copy_engine cudaMemcpyAsync 256 MiB T=GPU in-cache re-read#2 chunk=6: 28.14 GB/s (0.31 s) 
+[15:32:22]   5i_copy_engine cudaMemcpyAsync 256 MiB T=GPU in-cache re-read#3 chunk=6: 28.39 GB/s (0.30 s) 
+[15:32:45]   5ii_kernel_pf sglang kernel page_first p64 T=GPU never-read chunk=7: 0.63 GB/s (13.53 s) 
+[15:32:46]   5ii_kernel_pf sglang kernel page_first p64 T=GPU in-cache re-read#1 chunk=7: 8.38 GB/s (1.02 s) 
+[15:32:47]   5ii_kernel_pf sglang kernel page_first p64 T=GPU in-cache re-read#2 chunk=7: 8.29 GB/s (1.04 s) 
+[15:32:48]   5ii_kernel_pf sglang kernel page_first p64 T=GPU in-cache re-read#3 chunk=7: 8.39 GB/s (1.02 s) 
+[15:33:36]   5iii_direct_pfd sglang direct page_first_direct p64 T=GPU never-read chunk=8: 0.23 GB/s (37.30 s) 
+[15:33:36]   5iii_direct_pfd sglang direct page_first_direct p64 T=GPU in-cache re-read#1 chunk=8: 25.64 GB/s (0.34 s) 
+[15:33:37]   5iii_direct_pfd sglang direct page_first_direct p64 T=GPU in-cache re-read#2 chunk=8: 25.41 GB/s (0.34 s) 
+[15:33:37]   5iii_direct_pfd sglang direct page_first_direct p64 T=GPU in-cache re-read#3 chunk=8: 25.60 GB/s (0.34 s) 
+[15:33:51]   5iv_copy_engine_touch cudaMemcpyAsync 256 MiB + CPU touch-ahead 32T T=GPU+32T never-read chunk=9: 2.19 GB/s (3.92 s) lead 2 GiB
+[15:33:51] {"step": "probe_budget_before_write", "pool_used_gib": 26, "test_chunks_used": 10, "time": "15:33:51"}
+[15:34:48] wrote 32 GiB at 0.60 GB/s (4 threads)
+[15:34:49]   writetest t=0s 0.98 GB/s (pool+26)
+[15:35:19]   writetest t=30s 1.00 GB/s (pool+27)
+[15:35:49]   writetest t=60s 0.99 GB/s (pool+28)
+[15:36:19]   writetest t=90s 0.97 GB/s (pool+29)
+[15:36:49]   writetest t=120s 0.96 GB/s (pool+30)
+[15:37:19]   writetest t=150s 0.97 GB/s (pool+31)
+[15:37:49]   writetest t=180s 0.92 GB/s (pool+32)
+[15:38:19]   writetest t=210s 0.93 GB/s (pool+33)
+[15:38:49]   writetest t=240s 0.94 GB/s (pool+34)
+[15:39:19]   writetest t=270s 0.96 GB/s (pool+35)
+[15:39:49]   writetest t=300s 0.95 GB/s (pool+36)
+[15:40:19]   writetest t=330s 0.96 GB/s (pool+37)
+[15:40:49]   writetest t=360s 0.92 GB/s (pool+38)
+[15:40:49]   writetest check: last 3 mean 0.95, 300s earlier 0.99, ref 0.68 -> not yet
+[15:41:19]   writetest t=390s 0.94 GB/s (pool+39)
+[15:41:19]   writetest check: last 3 mean 0.94, 300s earlier 0.99, ref 0.68 -> not yet
+[15:41:49]   writetest t=420s 0.95 GB/s (pool+40)
+[15:41:49]   writetest check: last 3 mean 0.94, 300s earlier 0.97, ref 0.68 -> not yet
+[15:42:19]   writetest t=450s 0.97 GB/s (pool+41)
+[15:42:19]   writetest check: last 3 mean 0.95, 300s earlier 0.97, ref 0.68 -> not yet
+[15:42:49]   writetest t=480s 0.95 GB/s (pool+42)
+[15:42:49]   writetest check: last 3 mean 0.96, 300s earlier 0.95, ref 0.68 -> not yet
+[15:43:19]   writetest t=510s 0.96 GB/s (pool+43)
+[15:43:19]   writetest check: last 3 mean 0.96, 300s earlier 0.94, ref 0.68 -> not yet
+[15:43:49]   writetest t=540s 0.92 GB/s (pool+44)
+[15:43:49]   writetest check: last 3 mean 0.95, 300s earlier 0.93, ref 0.68 -> not yet
+[15:44:19]   writetest t=570s 0.93 GB/s (pool+45)
+[15:44:19]   writetest check: last 3 mean 0.94, 300s earlier 0.94, ref 0.68 -> not yet
+[15:44:49]   writetest t=600s 0.94 GB/s (pool+46)
+[15:44:49]   writetest check: last 3 mean 0.93, 300s earlier 0.95, ref 0.68 -> not yet
+[15:45:49]   writetest t=660s 0.96 GB/s (pool+47)
+[15:45:49]   writetest check: last 3 mean 0.94, 300s earlier 0.95, ref 0.68 -> not yet
+[15:46:49]   writetest t=720s 0.96 GB/s (pool+48)
+[15:46:49]   writetest check: last 3 mean 0.95, 300s earlier 0.94, ref 0.68 -> not yet
+[15:47:49]   writetest t=780s 0.96 GB/s (pool+49)
+[15:47:49]   writetest check: last 3 mean 0.96, 300s earlier 0.96, ref 0.68 -> not yet
+[15:48:49]   writetest t=840s 0.92 GB/s (pool+50)
+[15:48:49]   writetest check: last 3 mean 0.94, 300s earlier 0.95, ref 0.68 -> not yet
+[15:49:49]   writetest t=900s 0.89 GB/s (pool+51)
+[15:49:49]   writetest check: last 3 mean 0.92, 300s earlier 0.93, ref 0.68 -> not yet
+[15:50:50]   writetest t=960s 0.87 GB/s (pool+52)
+[15:50:50]   writetest check: last 3 mean 0.89, 300s earlier 0.94, ref 0.68 -> not yet
+[15:51:49]   writetest t=1020s 0.95 GB/s (pool+53)
+[15:51:49]   writetest check: last 3 mean 0.90, 300s earlier 0.95, ref 0.68 -> not yet
+[15:52:49]   writetest t=1080s 0.95 GB/s (pool+54)
+[15:52:49]   writetest check: last 3 mean 0.92, 300s earlier 0.96, ref 0.68 -> not yet
+[15:53:49]   writetest t=1140s 0.96 GB/s (pool+55)
+[15:53:49]   writetest check: last 3 mean 0.95, 300s earlier 0.94, ref 0.68 -> not yet
+[15:54:49]   writetest t=1200s 0.92 GB/s (pool+56)
+[15:54:49]   writetest check: last 3 mean 0.94, 300s earlier 0.92, ref 0.68 -> not yet
+[15:55:49]   writetest t=1260s 0.93 GB/s (pool+57)
+[15:55:49]   writetest check: last 3 mean 0.93, 300s earlier 0.89, ref 0.68 -> not yet
+[15:56:49]   writetest t=1320s 0.96 GB/s (pool+58)
+[15:56:49]   writetest check: last 3 mean 0.94, 300s earlier 0.90, ref 0.68 -> not yet
+[15:57:49]   writetest t=1380s 1.04 GB/s (pool+59)
+[15:58:49]   writetest t=1440s 1.01 GB/s (pool+60)
+[15:58:49]   writetest check: last 3 mean 1.00, 300s earlier 0.95, ref 0.68 -> not yet
+[15:59:49]   writetest t=1500s 0.96 GB/s (pool+61)
+[15:59:49]   writetest check: last 3 mean 1.00, 300s earlier 0.94, ref 0.68 -> not yet
+[16:00:49]   writetest t=1560s 0.92 GB/s (pool+62)
+[16:00:49]   writetest check: last 3 mean 0.96, 300s earlier 0.93, ref 0.68 -> not yet
+[16:01:49]   writetest t=1620s 0.93 GB/s (pool+63)
+[16:01:49]   writetest check: last 3 mean 0.94, 300s earlier 0.94, ref 0.68 -> not yet
+[16:02:49]   writetest t=1680s 0.94 GB/s (pool+64)
+[16:02:49]   writetest check: last 3 mean 0.93, 300s earlier 0.98, ref 0.68 -> not yet
+[16:03:49]   writetest t=1740s 0.96 GB/s (pool+65)
+[16:03:49]   writetest check: last 3 mean 0.94, 300s earlier 1.00, ref 0.68 -> not yet
+[16:04:49]   writetest t=1800s 0.96 GB/s (pool+66)
+[16:04:49]   writetest check: last 3 mean 0.95, 300s earlier 1.00, ref 0.68 -> not yet
+[16:05:49]   writetest t=1860s 0.96 GB/s (pool+67)
+[16:05:49]   writetest check: last 3 mean 0.96, 300s earlier 0.96, ref 0.68 -> not yet
+[16:06:49]   writetest t=1920s 0.93 GB/s (pool+68)
+[16:06:49]   writetest check: last 3 mean 0.95, 300s earlier 0.94, ref 0.68 -> not yet
+[16:07:49]   writetest t=1980s 0.94 GB/s (pool+69)
+[16:07:49]   writetest check: last 3 mean 0.94, 300s earlier 0.93, ref 0.68 -> not yet
+[16:08:49]   writetest t=2040s 0.94 GB/s (pool+70)
+[16:08:49]   writetest check: last 3 mean 0.94, 300s earlier 0.94, ref 0.68 -> not yet
+[16:09:49]   writetest t=2100s 0.96 GB/s (pool+71)
+[16:09:49]   writetest check: last 3 mean 0.95, 300s earlier 0.95, ref 0.68 -> not yet
+[16:10:49]   writetest t=2160s 0.96 GB/s (pool+72)
+[16:10:49]   writetest check: last 3 mean 0.95, 300s earlier 0.96, ref 0.68 -> not yet
+[16:11:49]   writetest t=2220s 0.97 GB/s (pool+73)
+[16:11:49]   writetest check: last 3 mean 0.96, 300s earlier 0.95, ref 0.68 -> not yet
+[16:12:49]   writetest t=2280s 0.92 GB/s (pool+74)
+[16:12:49]   writetest check: last 3 mean 0.95, 300s earlier 0.94, ref 0.68 -> not yet
+[16:13:49]   writetest t=2340s 0.93 GB/s (pool+75)
+[16:13:49]   writetest check: last 3 mean 0.94, 300s earlier 0.94, ref 0.68 -> not yet
+[16:14:49]   writetest t=2400s 0.93 GB/s (pool+76)
+[16:14:49]   writetest check: last 3 mean 0.93, 300s earlier 0.95, ref 0.68 -> not yet
+[16:15:49]   writetest t=2460s 0.95 GB/s (pool+77)
+[16:15:49]   writetest check: last 3 mean 0.94, 300s earlier 0.95, ref 0.68 -> not yet
+[16:16:49]   writetest t=2520s 0.96 GB/s (pool+78)
+[16:16:49]   writetest check: last 3 mean 0.95, 300s earlier 0.96, ref 0.68 -> not yet
+[16:17:49]   writetest t=2580s 0.96 GB/s (pool+79)
+[16:17:49]   writetest check: last 3 mean 0.96, 300s earlier 0.95, ref 0.68 -> not yet
+[16:18:49]   writetest t=2640s 0.92 GB/s (pool+80)
+[16:18:49]   writetest check: last 3 mean 0.95, 300s earlier 0.94, ref 0.68 -> not yet
+[16:19:49]   writetest t=2700s 0.93 GB/s (pool+81)
+[16:19:49]   writetest check: last 3 mean 0.94, 300s earlier 0.93, ref 0.68 -> not yet
+[16:20:49]   writetest t=2760s 0.94 GB/s (pool+82)
+[16:20:49]   writetest check: last 3 mean 0.93, 300s earlier 0.94, ref 0.68 -> not yet
+[16:21:49]   writetest t=2820s 0.95 GB/s (pool+83)
+[16:21:49]   writetest check: last 3 mean 0.94, 300s earlier 0.95, ref 0.68 -> not yet
+[16:22:49]   writetest t=2880s 0.96 GB/s (pool+84)
+[16:22:49]   writetest check: last 3 mean 0.95, 300s earlier 0.96, ref 0.68 -> not yet
+[16:23:49]   writetest t=2940s 0.96 GB/s (pool+85)
+[16:23:49]   writetest check: last 3 mean 0.96, 300s earlier 0.95, ref 0.68 -> not yet
+[16:24:49]   writetest t=3000s 0.92 GB/s (pool+86)
+[16:24:49]   writetest check: last 3 mean 0.95, 300s earlier 0.94, ref 0.68 -> not yet
+[16:25:49]   writetest t=3060s 0.93 GB/s (pool+87)
+[16:25:49]   writetest check: last 3 mean 0.94, 300s earlier 0.93, ref 0.68 -> not yet
+[16:26:49]   writetest t=3120s 0.97 GB/s (pool+88)
+[16:26:49]   writetest check: last 3 mean 0.94, 300s earlier 0.94, ref 0.68 -> not yet
+[16:27:49]   writetest t=3180s 1.09 GB/s (pool+89)
+[16:28:49]   writetest t=3240s 1.42 GB/s (pool+90)
+[16:29:49]   writetest t=3300s 1.83 GB/s (pool+91)
+[16:30:49]   writetest t=3360s 1.92 GB/s (pool+92)
+[16:31:49]   writetest t=3420s 1.93 GB/s (pool+93)
+[16:31:49]   writetest check: last 3 mean 1.89, 300s earlier 0.94, ref 0.68 -> not yet
+[16:32:49]   writetest t=3480s 1.93 GB/s (pool+94)
+[16:32:49]   writetest check: last 3 mean 1.93, 300s earlier 0.99, ref 0.68 -> not yet
+[16:33:49]   writetest t=3540s 1.93 GB/s (pool+95)
+[16:33:49]   writetest check: last 3 mean 1.93, 300s earlier 1.16, ref 0.68 -> not yet
+[16:34:49]   writetest t=3600s 1.92 GB/s (pool+96)
+[16:34:49]   writetest check: last 3 mean 1.93, 300s earlier 1.44, ref 0.68 -> not yet
+[16:34:49] {"step": "write_recovery", "write_gib": 32, "write_gbs": 0.602, "write_threads": 4, "settled_ref_gbs": 0.677, "status": "not_settled", "probes": 71, "last_gbs": 1.9202907056306464, "time": "16:34:49"}
+[16:34:49] {"step": "done", "pool_used_gib": 97, "spare_chunks_used": [], "time": "16:34:49"}
