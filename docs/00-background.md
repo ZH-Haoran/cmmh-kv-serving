@@ -1,6 +1,6 @@
 # 00 Background
 
-Context needed by the phase-1 experiments in `01-motivation-experiments.md`.
+Context for phase 1 (`01-motivation-experiments.md`, closed) and phase 2 (`02-design.md`).
 
 ## Thesis
 In agentic serving, a hybrid model (Qwen3.5) caches two objects with opposite lifecycles:
@@ -12,7 +12,7 @@ CMM-H device cache, so paused sessions cost NAND capacity yet resume near DRAM s
 - `n`: cached context length of a session (prefix tokens). `m`: new tokens computed at resume (tool output + new input).
 - warm: data resident in CMM-H device DRAM. cold: data only in NAND.
 - touch-ahead: CPU threads load 1 byte per 4 KiB ahead of a copy (or alone, to warm) to keep many misses in flight.
-- quiet-period flush: write buffered KV to CMM-H, rate-capped, when no session is predicted to resume soon.
+- flush gate: write buffered KV from DDR to CMM-H, rate-capped, only while no resume read is in flight.
 
 ## Qwen3.5-9B (verified from config)
 32 layers = 8 x (3 Gated DeltaNet + 1 gated attention).
@@ -31,15 +31,15 @@ State reuse is exact-match only (checkpoint at the reuse position), unlike KV.
 - Tool time: mean ~18 s; 61% of calls < 1 s (1% of tool time); 4% > 1 min (85% of tool time).
 - Codex SWE-bench Pro traces (HF `Inferact/codex_swebenchpro_traces`): inter-call delay P50 5.2 s, mean 10.5 s, P90 23 s.
 
-## CMM-H facts (midterm, gnr2/gnr3)
+## CMM-H facts (gnr2 re-check 2026-11-29; current device state)
 | Regime | Numbers |
 |---|---|
-| In-cache read | CPU 17-30 GB/s; GPU copy ~22 GB/s; ~0.5 us. Effective cache 24-32 GiB clean, 12-16 GiB with dirty data; 4 KiB blocks, 8-way, write-back |
-| Miss read (NAND) | 4 KiB per miss, no readahead; 2.2-2.4 GB/s raw; 8-8.5 GB/s with touch-ahead (16-86 threads, C bench); ~3 GB/s in the old SGLang backend; collapses at >= 20 GB in flight |
-| Write | shares the miss path (~2 GB/s total); 0.25/0.5/1 GB/s writes cut reads 35/68/90%; effect lasts minutes |
-| Residency | same 1.09 GiB KV restores in 45 ms right after use vs 3.70 s after 64 GiB unrelated reads (~80x) |
+| In-cache read | CPU 16-25 GB/s; GPU copy engine 28 GB/s, `direct` (page_first_direct) 25.5 GB/s, `kernel` (page_first) 8.4 GB/s. Effective cache 24-32 GiB (midterm, not re-measured); 4 KiB blocks, 8-way, write-back |
+| Cold read (NAND) | CPU touch-ahead 32 threads ~2.1 GB/s with no recent writes, ~1 GB/s after writes; GPU reading cold data itself 0.23-0.63 GB/s, with CPU touch-ahead ahead of it 2.19 GB/s |
+| Write | after a 32 GiB write, reads stay ~1 GB/s for ~55 min; M2 (janux): 0.085 GB/s of writes halves the median resume read bandwidth |
 
-No hit counters: infer residency from timing.
+Midterm touch-ahead 8-8.5 GB/s is not reproduced on the current device; do not use it. Results:
+`results/20261129_devspeed_*` (gnr2), `results/20261129_m2diag_*`, `results/20261129_m2min_*` (janux).
 
 ## Insight
 | | Attention KV | GDN state |
@@ -52,18 +52,17 @@ Naive placement = all host pools on CMM-H (upstream `--hicache-numa-node` binds 
 Estimate: 100 sessions, a turn per 10 s, +2.5k tokens/turn -> per session per turn 80 MiB KV + 49-98 MiB state ->
 1.3-1.8 GB/s writes, state 40-55% of it; >= 1 GB/s already cuts reads ~90%.
 
-## Estimates to replace with M1/M3 (M1 measured ~358 TFLOPS on H100 PCIe; estimates assumed ~400)
-| Model | Recompute 20k tokens | Break-even read BW | 50k-token session | Sessions per device cache |
-|---|---|---|---|---|
-| Qwen3-14B dense | ~1.9 s | ~1.7 GB/s | ~7.6 GiB | 3-4 |
-| Qwen3.5-9B hybrid | 0.85 s (M1) | 0.5-1.0 GB/s (M1; 0.77 at 32k, 0.53 at 128k) | ~1.5 GiB + 49 MiB | 15-20 |
+## Measured (M1 + follow-up B, Qwen3.5-9B, H100, ~358 TFLOPS)
+| Length | Full recompute | Break-even read BW (KV + state) |
+|---|---|---|
+| 8k | 0.33 s | 0.97 GB/s |
+| 32k | 1.46 s | 0.77 GB/s |
+| 64k | 3.33 s | 0.66 GB/s |
+| 128k | 8.19 s | 0.53 GB/s |
 
-Resume, n=50k, m=1k (Qwen3.5-9B): compute ~80 ms (M1); load from DDR ~35 ms, CMM-H warm ~75 ms, cold+touch-ahead
-0.2-0.55 s, cold raw ~0.75 s; full recompute ~2.45 s (M1). Load numbers are still estimates (M3).
-Qwen3-14B row: not yet measured. M1 details: `docs/report/01-results.md`.
-
-Midterm claim "H100 recomputes at ~16 GB/s (3 GiB prefix in 0.2 s)" is physically impossible (needs ~3.7 PFLOP/s;
-H100 PCIe BF16 dense peak ~756 TFLOPS); likely inflated by GPU radix-cache hits. Do not reuse it.
+Resume at n=128k: compute 52-367 ms (m=256-4k); DDR reload adds 16-90 ms over a GPU hit; recompute 8.2-8.5 s.
+On CMM-H the same 4.4 GB prefix is ~0.18 s in-cache vs ~2.1 s cold (~12x). Mean gap between evictions in the trace ~160 s.
+Each reload currently moves two Mamba states (~103 MB). The midterm "recompute ~16 GB/s" claim is wrong.
 
 ## Scope
 - In: single node (gnr2: H100 + DDR + CMM-H; gnr3: NVMe comparison), Qwen3.5-9B, coding-agent traces, unmodified CMM-H.

@@ -1,5 +1,7 @@
 # 01 Motivation experiments (phase 1)
 
+**Status (2026-11-29): closed.** M1 done; M2 minimal version done on janux; M3 GPU/DDR/recompute done, CMM-H points moved to the bring-up checks in `02-design.md`. Do not extend phase-1 device characterization.
+
 Goal: replace the estimates in `00-background.md` with measurements. Do M1-M3, write results, then stop and
 confirm the design with the user.
 
