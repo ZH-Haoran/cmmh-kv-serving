@@ -1,6 +1,6 @@
 # 01 Phase-1 results
 
-Status (2026-11-28): **M1 done** (Qwen3.5-9B; the Qwen3-14B sanity point is pending). **M2 and M3 not run**:
+Status (2026-11-28): **M1 done** (Qwen3.5-9B). **M2 and M3 not run**:
 the machine used (hostname gnr2, see Environment) currently exposes no CMM-H.
 
 ## Environment
@@ -86,7 +86,9 @@ GDN-specific = delta-rule prefill kernels, causal conv1d, qkvzba split, gating, 
 - The GDN state adds 49 MiB per checkpoint, which matters only for short prefixes (+20% bytes at 8k, +1% at 128k).
 
 ### Deviations from the M1 plan
-- Qwen3-14B 20k sanity point not run: no local copy; downloading it (~28 GB) to a disk that is 91% full needs a decision.
+- Qwen3-14B 20k sanity point dropped (decision 2026-11-28): its purpose was to check the midterm 16 GB/s recompute
+  claim, which we do not need to refute. The Qwen3.5-9B data is self-consistent (flat ~358 TFLOPS from 8k to 128k,
+  fit residuals <= 1.4%, every resume hit verified via `cached_tokens`).
 - "Per 4-layer block timing" replaced by a per-kernel-class split from one nsys trace (32k full prefill), which
   answers the GDN vs attention vs GEMM question more directly.
 - Two meta files (`meta_resume_*.json`, `meta_full_*.json`) instead of one `meta.json`; the nsys run has no meta file
