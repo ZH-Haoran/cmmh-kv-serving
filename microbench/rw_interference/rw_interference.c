@@ -45,7 +45,7 @@ static struct {
     size_t window, seg, wseg, kv_per_tok, state;
     double tpot, t_keep, ddr_cap_gib;
     int n_min, n_max, seed;
-    double arena_gib, probe_gib, log_gib, stream_gib, min_drain, cache_gib;
+    double arena_gib, probe_gib, log_gib, stream_gib, pool_gib, min_drain, cache_gib;
     int reset_tries, no_reset_check;
     const char *sessions_file, *prefix_file, *out;
 } P = {
@@ -122,8 +122,8 @@ static inline uint64_t touch(const char *p, size_t n) {  // one load per 4 KiB, 
 }
 
 // ---------------------------------------------------------------- regions
-static char *arena, *probe_rgn, *log_rgn, *stream_rgn, *wsrc;
-static size_t arena_sz, probe_sz, log_sz, stream_sz;
+static char *arena, *probe_rgn, *log_rgn, *stream_rgn, *pool_rgn, *wsrc;
+static size_t arena_sz, probe_sz, log_sz, stream_sz, pool_sz;
 #define WSRC (128 * MiB)
 static size_t log_cur; static pthread_mutex_t log_m = PTHREAD_MUTEX_INITIALIZER;
 static char *log_alloc(size_t len) {  // round-robin over the log region
@@ -350,16 +350,19 @@ static double settled = 0, drain_s = 0;
 static size_t cold_cur;  // Step-0 cold cursor over the arena (1 GiB steps, never read since the fill)
 static int probe_slot;  // probe-area slots are used once each, never re-read
 static int halted;      // set when a reset check fails; later runs are refused
+static int probe_unit = 1;  // GiB per probe (drain/writetest/reset); set by `unit=` on drain
 static double probe_cold(const char *phase, double t_rel) {
-    char *p = arena + cold_cur; cold_cur = (cold_cur + GiB) % (arena_sz / GiB * GiB);
-    if (!cold_cur) logf_("  NOTE: cold probe cursor wrapped; later probes re-read arena regions last read >= %zu GiB of probes ago", arena_sz / GiB);
-    double g = sync_read(p, GiB, 1);
+    size_t u = (size_t)probe_unit * GiB;
+    char *base = pool_sz ? pool_rgn : arena; size_t bsz = pool_sz ? pool_sz : arena_sz;  // never-read probe pool if given
+    if (cold_cur + u > bsz) { cold_cur = 0; logf_("  NOTE: cold probe cursor wrapped; later probes re-read %s regions last read >= %zu GiB of probes ago", pool_sz ? "pool" : "arena", bsz / GiB); }
+    char *p = base + cold_cur; cold_cur += u;
+    double g = sync_read(p, u, 1);
     fprintf(f_probe, "%s,%.1f,%.3f\n", phase, t_rel, g); fflush(f_probe); return g;
 }
 static double probe_slot_read(const char *phase, double t_rel) {  // < 0: no fresh slot left
-    if (probe_slot >= (int)(probe_sz / GiB)) return -1;
-    char *p = probe_rgn + (size_t)(probe_slot++) * GiB;
-    double g = sync_read(p, GiB, 1);
+    if (probe_slot + probe_unit > (int)(probe_sz / GiB)) return -1;
+    char *p = probe_rgn + (size_t)probe_slot * GiB; probe_slot += probe_unit;
+    double g = sync_read(p, (size_t)probe_unit * GiB, 1);
     fprintf(f_probe, "%s,%.1f,%.3f\n", phase, t_rel, g); fflush(f_probe); return g;
 }
 static double argd(char **kv, int n, const char *k, double d) {
@@ -407,12 +410,56 @@ static double settle(const char *phase, int64_t t0_ns, double interval, double t
         sleep_ns(tp + (int64_t)(interval * 1e9) - now_ns());
     }
 }
+// diag: read `slots` fresh probe-area slots (cold, never read) in one call with T touch-ahead threads, for each T.
+typedef struct { char *base; size_t len; _Atomic size_t *next; int cpu, touch; } dg_t;
+static void *diag_thread(void *a) {
+    dg_t *x = a; pin_cpu(x->cpu); char *buf = alloc_node(P.seg, P.cpu_node); memset(buf, 0, P.seg); uint64_t sink = 0;
+    for (;;) {
+        size_t off0 = atomic_fetch_add(x->next, P.seg); if (off0 >= x->len) break;
+        size_t len = x->len - off0 < P.seg ? x->len - off0 : P.seg; char *src = x->base + off0;
+        if (x->touch) sink += touch(src, len < P.window ? len : P.window);
+        for (size_t off = 0; off < len; off += CHUNK) {
+            if (x->touch && off + P.window < len) { size_t a = off + P.window, e = a + CHUNK < len ? a + CHUNK : len; sink += touch(src + a, e - a); }
+            memcpy(buf + off, src + off, CHUNK);
+        }
+    }
+    g_sink += sink; munmap(buf, P.seg); return NULL;
+}
+static void cmd_diag(char **kv, int n) {
+    int slots = (int)argd(kv, n, "slots", 8), touch_ = (int)argd(kv, n, "touch", 1);
+    const char *tl = args(kv, n, "threads", "16,32,64,86");
+    if ((int)argd(kv, n, "flush", 0)) {  // evict: read the whole arena (flush region) once
+        double g = sync_read(arena, arena_sz, 1);
+        logf_("diag: flush read of the %.0f GiB arena at %.2f GB/s", arena_sz / (double)GiB, g);
+        fprintf(f_probe, "diag_flush_%.0fGiB,0,%.3f\n", arena_sz / (double)GiB, g); fflush(f_probe);
+    }
+    char buf[128]; snprintf(buf, sizeof buf, "%s", tl);
+    char e[2048]; size_t el = snprintf(e, sizeof e, "{\"cmd\": \"diag\", \"slots_gib\": %d, \"touch\": %d, \"results\": [", slots, touch_);
+    int first = 1;
+    for (char *t = strtok(buf, ","); t; t = strtok(NULL, ",")) {
+        int T = atoi(t); if (T < 1 || T > n_cpus_local) { logf_("diag: bad thread count %d", T); continue; }
+        if (probe_slot + slots > (int)(probe_sz / GiB)) { logf_("diag: out of fresh probe slots"); break; }
+        char *base = probe_rgn + (size_t)probe_slot * GiB; size_t len = (size_t)slots * GiB; int s0 = probe_slot; probe_slot += slots;
+        _Atomic size_t next = 0; pthread_t th[1024]; dg_t a[1024];
+        int64_t t0 = now_ns();
+        for (int i = 0; i < T; i++) { a[i] = (dg_t){base, len, &next, cpu_of(i), touch_}; pthread_create(&th[i], NULL, diag_thread, &a[i]); }
+        for (int i = 0; i < T; i++) pthread_join(th[i], NULL);
+        double g = len / ((now_ns() - t0) / 1e9) / 1e9;
+        logf_("diag: %d threads, %d GiB cold (slots %d-%d), touch=%d: %.2f GB/s", T, slots, s0, probe_slot - 1, touch_, g);
+        fprintf(f_probe, "diag_T%d_%dGiB,0,%.3f\n", T, slots, g); fflush(f_probe);
+        el += snprintf(e + el, sizeof e - el, "%s{\"threads\": %d, \"gbs\": %.3f, \"first_slot\": %d}", first ? "" : ", ", T, g, s0); first = 0;
+        sleep_ns(10000000000ll);
+    }
+    snprintf(e + el, sizeof e - el, "]}"); write_meta(e);
+}
 static int64_t fill_end_ns;
 static double wt_recover_s = -1;  // from the 32 GiB write test; drives the reset wait
 static void cmd_drain(char **kv, int n) {
     double iv = argd(kv, n, "interval", 10), tol = argd(kv, n, "tol", 0.10), mx = argd(kv, n, "max", 10800);
     double mn = argd(kv, n, "min", 900), lk = argd(kv, n, "look", 300);
     int consec = (int)argd(kv, n, "consec", 3);
+    probe_unit = (int)argd(kv, n, "unit", probe_unit);
+    logf_("drain: probe unit %d GiB", probe_unit);
     double ts, tb; double g = settle("drain", fill_end_ns, iv, tol, consec, mn, lk, mx, 0, &ts, &tb);
     if (ts < 0) {
         halted = 1; logf_("drain: NOT settled within %.0fs after the fill; halting (no runs)", mx);
@@ -420,9 +467,9 @@ static void cmd_drain(char **kv, int n) {
     }
     settled = g; drain_s = tb;
     logf_("drain: settled cold read %.2f GB/s; inside the band from t=%.0fs after the fill end; criterion met at t=%.0fs", settled, tb, ts);
-    char e[512]; snprintf(e, sizeof e, "{\"cmd\": \"drain\", \"settled_gbs\": %.3f, \"drain_s\": %.0f, \"criterion_met_s\": %.0f, \"t0\": \"fill end\", "
+    char e[512]; snprintf(e, sizeof e, "{\"cmd\": \"drain\", \"probe_unit_gib\": %d, \"settled_gbs\": %.3f, \"drain_s\": %.0f, \"criterion_met_s\": %.0f, \"t0\": \"fill end\", "
                           "\"interval_s\": %.0f, \"tol\": %.2f, \"consec\": %d, \"min_s\": %.0f, \"look_s\": %.0f}",
-                          settled, drain_s, ts, iv, tol, consec, mn, lk);
+                          probe_unit, settled, drain_s, ts, iv, tol, consec, mn, lk);
     write_meta(e);
 }
 static void cmd_writetest(char **kv, int n) {
@@ -430,9 +477,11 @@ static void cmd_writetest(char **kv, int n) {
     double lk = argd(kv, n, "look", 300), mn = argd(kv, n, "min", lk);
     int consec = (int)argd(kv, n, "consec", 3);
     if (settled <= 0 || halted) { logf_("writetest: no settled drain value; skipped"); return; }
-    size_t len = (size_t)(gib * GiB); if (len > log_sz) len = log_sz;
+    int to_arena = !strcmp(args(kv, n, "target", "log"), "arena");
+    size_t cap = to_arena ? arena_sz : log_sz, len = (size_t)(gib * GiB); if (len > cap) len = cap;
     log_cur = 0;
-    double wg = sync_write(log_rgn, len);
+    probe_unit = (int)argd(kv, n, "unit", probe_unit);
+    double wg = sync_write(to_arena ? arena : log_rgn, len);
     int64_t t0 = now_ns();
     logf_("writetest: wrote %.0f GiB at %.2f GB/s", len / (double)GiB, wg);
     double ts, tb; double g = settle("writetest", t0, iv, tol, consec, mn, lk, mx, settled, &ts, &tb);
@@ -523,6 +572,9 @@ static void cmd_run(char **kv, int n) {
     char id[160]; snprintf(id, sizeof id, "%s_L%s_N%d%s%s", C.name, L, N, tag[0] ? "_" : "", tag);
     if (run_exists(id)) { logf_("skip %s (exists)", id); return; }
     if (halted) { logf_("skip %s: halted after a failed reset check", id); return; }
+    if (stream_sz + log_sz < 3 * P.cache_gib * GiB && !P.no_reset_check) {
+        logf_("skip %s: reset stream %.0f GiB < 3x device cache (%.0f GiB)", id, (stream_sz + log_sz) / (double)GiB, 3 * P.cache_gib); return;
+    }
     if (settled <= 0 || wt_recover_s < 0) { logf_("skip %s: drain and writetest must both succeed first", id); return; }
     logf_("=== run %s (speed %.2f)", id, SPEED);
     char describe[128], sgdesc[128], host[128];
@@ -704,6 +756,7 @@ int main(int argc, char **argv) {
         else if (ARG("--probe-gib")) P.probe_gib = atof(v);
         else if (ARG("--log-gib")) P.log_gib = atof(v);
         else if (ARG("--stream-gib")) P.stream_gib = atof(v);
+        else if (ARG("--pool-gib")) P.pool_gib = atof(v);
         else if (ARG("--cache-gib")) P.cache_gib = atof(v);
         else if (ARG("--reset-tries")) P.reset_tries = atoi(v);
         else if (!strcmp(a, "--no-reset-check")) P.no_reset_check = 1;  // smoke tests only
@@ -739,15 +792,15 @@ int main(int argc, char **argv) {
 
     arena_sz = (size_t)(P.arena_gib * GiB) / (2 * MiB) * (2 * MiB);
     probe_sz = (size_t)(P.probe_gib * GiB); log_sz = (size_t)(P.log_gib * GiB); stream_sz = (size_t)(P.stream_gib * GiB);
+    pool_sz = (size_t)(P.pool_gib * GiB);
     if (P.no_reset_check) logf_("WARNING: --no-reset-check (smoke test only)");
-    if (stream_sz + log_sz < 3 * P.cache_gib * GiB && !P.no_reset_check) {
-        logf_("reset stream %.0f GiB < 3x device cache (%.0f GiB)", (stream_sz + log_sz) / (double)GiB, 3 * P.cache_gib); return 1;
-    }
     wsrc = alloc_node(WSRC, P.cpu_node); memset(wsrc, 0x5a, WSRC);
     probe_rgn = alloc_node(probe_sz, P.cmmh_node); arena = alloc_node(arena_sz, P.cmmh_node);
     stream_rgn = alloc_node(stream_sz, P.cmmh_node); log_rgn = alloc_node(log_sz, P.cmmh_node);
     // fill order: probe area first (oldest; each slot then stays unread until its single probe), arena, stream, log
-    populate(probe_rgn, probe_sz, "probe area"); populate(arena, arena_sz, "KV arena");
+    populate(probe_rgn, probe_sz, "probe area");
+    if (pool_sz) { pool_rgn = alloc_node(pool_sz, P.cmmh_node); populate(pool_rgn, pool_sz, "drain probe pool"); }
+    populate(arena, arena_sz, "KV arena");
     populate(stream_rgn, stream_sz, "stream region"); populate(log_rgn, log_sz, "log region");
     {
         void *pp[4] = {probe_rgn, arena, stream_rgn, log_rgn}; int st[4];
@@ -784,6 +837,7 @@ int main(int argc, char **argv) {
         logf_("command: %s", kv[0]);
         if (!strcmp(kv[0], "drain")) cmd_drain(kv + 1, n - 1);
         else if (!strcmp(kv[0], "writetest")) cmd_writetest(kv + 1, n - 1);
+        else if (!strcmp(kv[0], "diag")) cmd_diag(kv + 1, n - 1);
         else if (!strcmp(kv[0], "run")) cmd_run(kv + 1, n - 1);
         else if (!strcmp(kv[0], "quit")) break;
         else logf_("unknown command %s", kv[0]);

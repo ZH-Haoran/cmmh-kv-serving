@@ -1,0 +1,34 @@
+{
+  "launch": {
+  "experiment": "M2 v2: read/write interference on CMM-H, trace-driven session model",
+  "time": "2026-11-29T01:17:33",
+  "host": "janux-SYS-212H-TN",
+  "kernel": "6.8.0-149-generic",
+  "repo_describe": "2c1d51a-dirty",
+  "sglang_describe": "39b1befd0a",
+  "cpu": "Intel(R) Xeon(R) 6787P",
+  "cxl_memdevs": "[\n  {\n    \"memdev\":\"mem0\",\n    \"pmem_size\":0,\n    \"ram_size\":68719476736\n  }\n]",
+  "gcc": "gcc (Ubuntu 12.3.0-1ubuntu1~22.04.3) 12.3.0",
+  "trace_sha256": "9d265eae69a31cae203848bea936f018148eed7ca8bf56050c5abe96da0b4e6b",
+  "args": [
+    "--probe-gib",
+    "24",
+    "--pool-gib",
+    "150",
+    "--arena-gib",
+    "150",
+    "--stream-gib",
+    "40",
+    "--log-gib",
+    "64"
+  ]
+},
+  "runs": [
+    {"cmd": "drain", "probe_unit_gib": 1, "settled_gbs": 2.052, "drain_s": 2180, "criterion_met_s": 2500, "t0": "fill end", "interval_s": 20, "tol": 0.10, "consec": 3, "min_s": 900, "look_s": 300},
+    {"cmd": "writetest", "gib": 32, "write_gbs": 0.541, "recover_s": 2060, "criterion_met_s": 2400, "settled_gbs": 2.052, "min_s": 300, "look_s": 300},
+    {"cmd": "run", "run_id": "a_L0.6_N20_check", "config": "a", "L": "0.6", "N": 20, "speed": 1.00, "duration_s": 300, "warmup_max_s": 600, "host": "janux-SYS-212H-TN", "repo_describe": "2c1d51a-dirty", "sglang_describe": "39b1befd0a", "seed": 1, "tpot_s": 0.020, "t_keep_s": 5.0, "threads": 32, "writers": 4, "max_service": 4, "touch": 1, "ddr_cap_gib": 16, "reset_probe_gbs": 2.131, "reset_tries": 1, "probe_slot": 0, "reset_check_bypassed": 0},
+    {"cmd": "run", "run_id": "b_L0.6_N20", "config": "b", "L": "0.6", "N": 20, "speed": 1.00, "duration_s": 720, "warmup_max_s": 300, "host": "janux-SYS-212H-TN", "repo_describe": "2c1d51a-dirty", "sglang_describe": "39b1befd0a", "seed": 1, "tpot_s": 0.020, "t_keep_s": 5.0, "threads": 32, "writers": 4, "max_service": 4, "touch": 1, "ddr_cap_gib": 16, "reset_probe_gbs": 2.145, "reset_tries": 1, "probe_slot": 1, "reset_check_bypassed": 0},
+    {"cmd": "run", "run_id": "c2_L0.6_N20", "config": "c2", "L": "0.6", "N": 20, "speed": 1.00, "duration_s": 720, "warmup_max_s": 300, "host": "janux-SYS-212H-TN", "repo_describe": "2c1d51a-dirty", "sglang_describe": "39b1befd0a", "seed": 1, "tpot_s": 0.020, "t_keep_s": 5.0, "threads": 32, "writers": 4, "max_service": 4, "touch": 1, "ddr_cap_gib": 16, "reset_probe_gbs": 2.170, "reset_tries": 2, "probe_slot": 3, "reset_check_bypassed": 0},
+    {"cmd": "run", "run_id": "d0.5_L0.6_N20", "config": "d0.5", "L": "0.6", "N": 20, "speed": 1.00, "duration_s": 720, "warmup_max_s": 300, "host": "janux-SYS-212H-TN", "repo_describe": "2c1d51a-dirty", "sglang_describe": "39b1befd0a", "seed": 1, "tpot_s": 0.020, "t_keep_s": 5.0, "threads": 32, "writers": 4, "max_service": 4, "touch": 1, "ddr_cap_gib": 16, "reset_probe_gbs": 2.051, "reset_tries": 1, "probe_slot": 4, "reset_check_bypassed": 0}
+  ]
+}

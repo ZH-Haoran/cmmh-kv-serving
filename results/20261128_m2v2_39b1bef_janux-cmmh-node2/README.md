@@ -1,6 +1,6 @@
 # M2 v2: CMM-H 读写干扰（trace 驱动的 session 模型）
 
-状态：Step 0 完成；Step 1 校准进行中；Step 2 按优先级自动排队（见末尾）。
+状态：**停在 Step 0 之后，被取代。** 冷读 2.11 GB/s 远低于预期，校准前改为先诊断（`../20261129_m2diag_39b1bef_janux-cmmh-node2/`），之后按用户的修订方案只跑最小 M2（`../20261129_m2min_39b1bef_janux-cmmh-node2/`）。本目录的 Step 1 / Step 2 未执行；第一个校准 run 在 reset 等待中，daemon 被一次误操作的冒烟测试挤占内存后由 OOM 杀掉（推断，无内核日志权限确认），没有产生 run 数据。
 
 ## 结果
 

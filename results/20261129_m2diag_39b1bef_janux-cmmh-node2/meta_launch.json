@@ -1,0 +1,22 @@
+{
+  "experiment": "M2 v2: read/write interference on CMM-H, trace-driven session model",
+  "time": "2026-11-29T00:45:33",
+  "host": "janux-SYS-212H-TN",
+  "kernel": "6.8.0-149-generic",
+  "repo_describe": "2c1d51a-dirty",
+  "sglang_describe": "39b1befd0a",
+  "cpu": "Intel(R) Xeon(R) 6787P",
+  "cxl_memdevs": "[\n  {\n    \"memdev\":\"mem0\",\n    \"pmem_size\":0,\n    \"ram_size\":68719476736\n  }\n]",
+  "gcc": "gcc (Ubuntu 12.3.0-1ubuntu1~22.04.3) 12.3.0",
+  "trace_sha256": "9d265eae69a31cae203848bea936f018148eed7ca8bf56050c5abe96da0b4e6b",
+  "args": [
+    "--probe-gib",
+    "96",
+    "--arena-gib",
+    "64",
+    "--stream-gib",
+    "1",
+    "--log-gib",
+    "1"
+  ]
+}
