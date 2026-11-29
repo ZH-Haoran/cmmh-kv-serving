@@ -48,8 +48,8 @@ Predictors (selectable): `oracle` (true tool duration from the trace), `quantile
 - All features behind default-off flags; upstream default behavior unchanged.
 
 ## Implementation order (sglang fork branches, PR into `cmmh/main`)
-1. Merge `feat/per-pool-numa`, `feat/per-pool-size` (done, unmerged).
-2. `feat/touch-ahead` -> integrate into the load path for CMM-H host pages (`direct` backend).
+1. Per-pool NUMA and size flags: already in `cmmh/main` (`b4f8419549`); the submodule is pinned there.
+2. `feat/touch-ahead` (library on origin `35b0fcd134`, not yet in `cmmh/main`) -> integrate into the load path for CMM-H host pages (`direct` backend).
 3. `feat/write-buffer`: DDR staging for backups, flusher with cap and pause-on-read, reads served from the buffer.
 4. `feat/session-warm`: hint endpoint, scheduler, predictors, budget.
 5. This repo `replay/`: TraceLab session replay with session ids and hints; Poisson session arrivals; closed loop within a session (next turn after the trace's tool duration).
