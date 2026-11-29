@@ -31,4 +31,4 @@ The submodule is pinned to an exact commit and fetched shallow.
 | `scripts/gnr2/` | Environment setup and smoke tests for the gnr2 machine |
 | `docs/` | Design notes, handoff, provenance |
 
-See `docs/HANDOFF.md` for the plan.
+See `docs/00-background.md` for context and `docs/01-motivation-experiments.md` for the phase-1 plan.
