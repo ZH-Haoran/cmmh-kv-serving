@@ -1,0 +1,33 @@
+{
+  "experiment": "C h2d_layer_copy",
+  "args": {
+    "n": [
+      32768,
+      131072
+    ],
+    "block_quotas": [
+      2,
+      8,
+      32,
+      132
+    ],
+    "iters": 20,
+    "max_loop_segments": 1048576,
+    "out": "../results/20261128_c-h2d-layer-copy_b4f8419_qwen35-9b-kv"
+  },
+  "repo": "33c8b17-dirty",
+  "sglang_submodule": "b4f8419549",
+  "sglang_branch": "feat/per-pool-size",
+  "torch": "2.13.0+cu130",
+  "torch_cuda": "13.0",
+  "cuda_home": "/usr/local/cuda",
+  "gpu": "NVIDIA H100 PCIe, 580.167.08, 1755 MHz, 350.00 W",
+  "host": "gnr2",
+  "geometry": {
+    "layers": 8,
+    "kv_heads": 4,
+    "head_dim": 256,
+    "page_size": 64,
+    "seg_bytes": 2048
+  }
+}

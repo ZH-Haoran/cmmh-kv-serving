@@ -1,0 +1,68 @@
+{
+  "argv": [
+    "decode_tpot.py",
+    "--out",
+    "../results/20261128_d-decode-tpot_b4f8419_qwen35-9b-bs1-64"
+  ],
+  "args": {
+    "model": "/storage/cao48/models/Qwen3.5-9B",
+    "batch": [
+      1,
+      4,
+      16,
+      64
+    ],
+    "context": [
+      8192,
+      32768,
+      131072
+    ],
+    "output_len": 256,
+    "repeats": 3,
+    "port": 30111,
+    "out": "../results/20261128_d-decode-tpot_b4f8419_qwen35-9b-bs1-64",
+    "server_arg": []
+  },
+  "server_cmd": [
+    "/home/cs498/cmmh-kv-serving/.venv/bin/python",
+    "-m",
+    "sglang.launch_server",
+    "--model-path",
+    "/storage/cao48/models/Qwen3.5-9B",
+    "--port",
+    "30111",
+    "--random-seed",
+    "0",
+    "--enable-metrics",
+    "--max-running-requests=64"
+  ],
+  "repo": "33c8b17-dirty",
+  "sglang_submodule": "b4f8419549",
+  "sglang_branch": "feat/per-pool-size",
+  "sglang_version": "0.0.0.dev1+g095fcbea5",
+  "torch": "2.13.0+cu130",
+  "torch_cuda": "13.0",
+  "gpu": "NVIDIA H100 PCIe, 580.167.08, 1755 MHz, 350.00 W",
+  "host": "gnr2",
+  "start": "2026-11-28T23:33:10-0600",
+  "experiment": "D decode_tpot",
+  "max_total_num_tokens": 734117,
+  "skipped": [
+    {
+      "batch": 64,
+      "context": 32768,
+      "kv_tokens_needed": 2113600
+    },
+    {
+      "batch": 16,
+      "context": 131072,
+      "kv_tokens_needed": 2101264
+    },
+    {
+      "batch": 64,
+      "context": 131072,
+      "kv_tokens_needed": 8405056
+    }
+  ],
+  "end": "2026-11-28T23:42:45-0600"
+}
