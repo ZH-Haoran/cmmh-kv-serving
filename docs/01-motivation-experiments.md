@@ -27,7 +27,7 @@ confirm the design with the user.
 ## M1 Prefill cost `T_comp(m, n)` -> `microbench/prefill_cost.py`
 Question: how expensive is computing at resume, and what read bandwidth breaks even with recompute?
 - gnr2, 1 H100, batch 1, HiCache off, no other GPU jobs.
-- Resume points: n in {8k, 32k, 64k, 128k}, m in {256, 1k, 4k}. First request of n tokens leaves the prefix on GPU;
+- Resume points: n in {8k, 32k, 64k, 128k}, m in {256, 1k, 4k, 8k}. First request of n tokens leaves the prefix on GPU;
   then send the same n tokens + m new tokens; record TTFT and `cached_tokens` (must equal n).
 - Full prefill: `--disable-radix-cache`, length in {8k, 16k, 32k, 64k, 128k}; TTFT = recompute time.
 - If feasible, per 4-layer block timing (CUDA events or nsys).
