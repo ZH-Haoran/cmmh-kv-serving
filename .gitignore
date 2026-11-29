@@ -14,3 +14,7 @@ traces/raw/
 *.bin
 *.safetensors
 results/**/logs/
+
+# downloaded datasets
+data/
+microbench/rw_interference/rw_interference

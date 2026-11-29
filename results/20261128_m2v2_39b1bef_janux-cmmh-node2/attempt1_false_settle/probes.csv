@@ -1,0 +1,9 @@
+phase,t_s,gbs
+drain,0.0,0.691
+drain,10.0,0.718
+drain,20.0,0.686
+writetest,0.0,0.742
+writetest_confirm,0.0,0.709
+writetest_confirm,10.0,0.709
+writetest_confirm,20.0,0.734
+reset,215.4,1.555
