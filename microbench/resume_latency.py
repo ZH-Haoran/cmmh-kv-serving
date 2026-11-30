@@ -3,7 +3,10 @@
 Per point (n, m, repeat): flush, turn 1 = n tokens; then
   gpu:       turn 2 right away (prefix still on GPU);
   ddr:       a filler request evicts turn 1 from GPU, turn 2 reloads it from
-             the HiCache host pool;
+             the HiCache host pool (on CMM-H: "warm", right after eviction);
+  cold:      as ddr, but before turn 2 the client streams --cold-stream-gib of
+             unrelated reads on --cold-node (CMM-H), evicting the host copy
+             from the device cache;
   recompute: same filler on a server without HiCache, turn 2 recomputes.
 Turn 2 = the same n tokens + m new ones, greedy, exactly --max-new-tokens outputs
 (ignore_eos: random prompts hit EOS within a few tokens).
@@ -26,6 +29,7 @@ import csv
 import json
 import os
 import random
+import sys
 import time
 
 from serverlib import DEFAULT_MODEL, Server, base_meta, point_rng, tokens
@@ -52,6 +56,7 @@ FIELDS = [
     "load_ops",
     "turn1_ms",
     "filler_ms",
+    "stream_gbps",
     "output_ids",
 ]
 
@@ -59,7 +64,7 @@ FIELDS = [
 def parse_args():
     p = argparse.ArgumentParser()
     p.add_argument(
-        "--conditions", nargs="+", choices=["gpu", "ddr", "recompute"], required=True
+        "--conditions", nargs="+", choices=["gpu", "ddr", "cold", "recompute"], required=True
     )
     p.add_argument("--model", default=DEFAULT_MODEL)
     p.add_argument("--n", type=int, nargs="+", default=[8192, 32768, 65536, 131072])
@@ -71,13 +76,40 @@ def parse_args():
     p.add_argument("--out", required=True)
     p.add_argument("--tag", required=True, help="CSV/log name, e.g. hicache")
     p.add_argument("--server-arg", action="append", default=[])
+    p.add_argument("--cold-stream-gib", type=int, default=96)
+    p.add_argument("--cold-node", type=int, default=1)
+    p.add_argument("--cold-threads", type=int, default=32)
     p.add_argument(
         "--server-env", action="append", default=[], help="KEY=VALUE for the server"
     )
     return p.parse_args()
 
 
+class ColdStreamer:
+    """A filled region on the CMM-H node; touching it evicts others from the device cache."""
+
+    def __init__(self, args):
+        sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "cmmh_retention"))
+        from retention import GiB, Lib
+
+        self.lib = Lib(cpu_node=0)
+        self.n = args.cold_stream_gib * GiB
+        self.threads = args.cold_threads
+        self.p = self.lib.alloc(self.n, args.cold_node)
+        t = self.lib.write(self.p, self.n, 64)
+        print(f"cold region: {args.cold_stream_gib} GiB on node {args.cold_node}, "
+              f"filled at {self.n / t / 1e9:.2f} GB/s", flush=True)
+
+    def stream(self):
+        t = self.lib.touch(self.p, self.n, self.threads)
+        return round(self.n / t / 1e9, 3)
+
+
+_cold = None
+
+
 def run_point(srv, cond, n, m, rep, args):
+    global _cold
     rng = point_rng(n, m, rep)
     prefix = tokens(rng, n)
     suffix = tokens(rng, m)
@@ -85,8 +117,13 @@ def run_point(srv, cond, n, m, rep, args):
     srv.flush()
     t1 = srv.generate(prefix)
     filler_ms = ""
+    stream_gbps = ""
     if cond != "gpu":
         filler_ms = srv.generate(filler)["e2e_ms"]
+    if cond == "cold":
+        if _cold is None:
+            _cold = ColdStreamer(args)
+        stream_gbps = _cold.stream()
     before = srv.metrics(LOAD_METRICS)
     t2 = srv.generate(
         prefix + suffix, max_new_tokens=args.max_new_tokens, ignore_eos=True
@@ -110,6 +147,7 @@ def run_point(srv, cond, n, m, rep, args):
         load_ops=int(delta["sglang:load_back_duration_seconds_count"]),
         turn1_ms=t1["e2e_ms"],
         filler_ms=filler_ms,
+        stream_gbps=stream_gbps,
         output_ids=" ".join(map(str, t2["output_ids"])),
     )
 
