@@ -25,6 +25,7 @@ DDR-only and naive CMM-H?
 | B5 / B6 / B7 | B4 + `--cmmh-warm-predictor reactive / quantile / oracle` (budget 32 GiB) | main algorithm |
 | B8 (optional) | warm into DDR instead of the device cache, same 24 GB | why not NVMe |
 | UB | KV + Mamba all in DDR, unlimited (N = 32 only, if it fits) | upper bound |
+| B9 | NVMe baseline: HiCache L2 in DDR (KV 16 + Mamba 8 GB, node 0) + L3 storage backend `file` on an NVMe path; everything else as B4 minus `--cmmh-*` | why CXL-SSD rather than NVMe |
 
 ## Metrics
 - Primary: TTFT p50 / p95 of resume turns (prefix loaded from host); throughput (turns completed per minute).
@@ -37,24 +38,6 @@ DDR-only and naive CMM-H?
   Same sequence for every config: start -> 5 min warm-up replay (excluded) -> 15 min measurement. Do not wait for
   device recovery. ~30 min per run including start.
 - 1 run per point; flag differences < 10% as noise. Record git describe of both repos, all flags, N, seed.
-
-## What to run (GPU window until 07:00; unattended; slides due 12-02)
-Load points: L1 = paused KV ~150 GiB; L2 = ~250 GiB.
-
-In priority order:
-1. Smoke B6 at L1; it must pass before anything else.
-2. L1: B1, B4, B6, B7, B2, B5 (the main figure).
-3. L1: B0, B3 (completes the ladder B0 -> B1 -> B2 -> B3 -> B4 -> B6/B7).
-4. L2: B1, B4, B6, B7 (trend with load).
-5. Sensitivity on B6 at L1: warm budget C = 16, 48 GiB; flush cap R = 0.1, 0.5 GB/s.
-Not run: UB (use M3's DDR column), B8.
-
-Principles:
-- Higher priority first; get complete, usable results early rather than many partial ones.
-- Same protocol for every config, so differences come only from the config.
-- Write results as each run finishes, and an interim summary once item 2 is done.
-- A failed run: retry once, then skip and note it. Do not burn the window on one problem.
-- Do not start a run that cannot finish in the window. Release the machine by 07:00 (servers stopped, CMM-H memory freed).
 
 ## Output
 `results/<YYYYMMDD>_eval_<sglang short sha>_<config>_N<N>/` per run, plus `analysis/eval_summary.py` producing one
