@@ -1,0 +1,10 @@
+22:34:16 [B6] start server -> /home/cs498/cmmh-kv-serving/results/20261129_eval_0bd64b9_B6_N80
+22:34:38 [B6] attempt 0 failed: RuntimeError('server exited with 1, see /home/cs498/cmmh-kv-serving/results/20261129_eval_0bd64b9_B6_N80/server.log')
+Traceback (most recent call last):
+  File "/home/cs498/cmmh-kv-serving/scripts/gnr2/eval_run.py", line 207, in main
+    run_one(args, tag, flags, out)
+  File "/home/cs498/cmmh-kv-serving/scripts/gnr2/eval_run.py", line 154, in run_one
+    srv.wait_ready(timeout_s=2400)
+  File "/home/cs498/cmmh-kv-serving/microbench/serverlib.py", line 47, in wait_ready
+    raise RuntimeError(
+RuntimeError: server exited with 1, see /home/cs498/cmmh-kv-serving/results/20261129_eval_0bd64b9_B6_N80/server.log

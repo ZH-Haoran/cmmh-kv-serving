@@ -1,0 +1,1209 @@
+/home/cs498/cmmh-kv-serving/third_party/sglang/python/sglang/launch_server.py:63: UserWarning: 'python -m sglang.launch_server' is still supported, but 'sglang serve' is the recommended entrypoint.
+  Example: sglang serve --model-path <model> [options]
+  warnings.warn(
+[2026-11-29 21:44:36] Attention backend not specified. Use fa3 backend by default.
+[2026-11-29 21:44:38] Compiled-kernel caches now live under SGLANG_CACHE_DIR (/home/cs498/.cache/sglang). These older directories are no longer used by sglang, but may still be used by other frameworks on this machine, so they were left alone: /home/cs498/.cache/flashinfer. Remove them yourself if nothing else needs them.
+[2026-11-29 21:44:38] server_args={'model_path': '/storage/cao48/models/Qwen3.5-9B', 'tokenizer_path': '/storage/cao48/models/Qwen3.5-9B', 'tokenizer_mode': 'auto', 'tokenizer_backend': 'huggingface', 'tokenizer_worker_num': 1, 'detokenizer_worker_num': 1, 'skip_tokenizer_init': False, 'load_format': 'auto', 'model_loader_extra_config': '{}', 'trust_remote_code': False, 'context_length': None, 'is_embedding': False, 'enable_multimodal': None, 'revision': None, 'model_impl': 'auto', 'model_config_parser': 'auto', 'json_model_override_args': '{}', 'dtype': 'auto', 'quantization': None, 'quantization_param_path': None, 'kv_cache_dtype': 'auto', 'enable_fp32_lm_head': False, 'modelopt_quant': None, 'modelopt_checkpoint_restore_path': None, 'modelopt_checkpoint_save_path': None, 'modelopt_export_path': None, 'quantize_and_serve': False, 'rl_quant_profile': None, 'enable_tf32_matmul': False, 'mem_fraction_static': 0.7675554687499999, 'max_running_requests': None, 'max_queued_requests': None, 'max_total_tokens': None, 'chunked_prefill_size': 8192, 'prefill_decode_interval': 0, 'enable_dynamic_chunking': False, 'max_prefill_tokens': 16384, 'prefill_max_requests': None, 'schedule_policy': 'fcfs', 'enable_priority_scheduling': False, 'disable_priority_preemption': False, 'default_priority_value': None, 'abort_on_priority_when_disabled': False, 'schedule_low_priority_values_first': False, 'priority_scheduling_preemption_threshold': 10, 'retraction_policy': 'length', 'schedule_conservativeness': 1.0, 'page_size': 64, 'c128_page_size': 16, 'swa_full_tokens_ratio': 0.8, 'disable_hybrid_swa_memory': False, 'radix_eviction_policy': 'lru', 'prefill_only_disable_kv_cache': False, 'disable_radix_cache': False, 'enable_page_major_kv_layout': False, 'enable_unified_memory': False, 'disable_chunked_prefix_cache': False, 'disable_overlap_schedule': False, 'num_continuous_decode_steps': 1, 'scheduler_recv_interval': 1, 'enable_mixed_chunk': False, 'nccl_port': None, 'dist_timeout': None, 'dist_init_addr': None, 'gated_launch_port': None, 'nnodes': 1, 'node_rank': 0, 'tp_size': 1, 'dcp_size': 1, 'pp_size': 1, 'pp_max_micro_batch_size': None, 'pp_async_batch_depth': 0, 'dp_size': 1, 'load_balance_method': 'round_robin', 'attn_cp_size': 1, 'moe_dp_size': 1, 'dwdp_size': 1, 'dcp_comm_backend': 'ag_rs', 'dcp_replicate_q_proj': None, 'enable_prefill_cp': False, 'cp_strategy': None, 'enable_dsa_cache_layer_split': False, 'enable_dsa_prefill_context_parallel': False, 'dsa_prefill_cp_mode': 'round-robin-split', 'enable_prefill_context_parallel': False, 'prefill_cp_mode': 'in-seq-split', 'enable_cp_decode_attn_tp': False, 'enable_dp_attention': False, 'enable_dp_attention_local_control_broadcast': False, 'enable_dp_lm_head': False, 'enable_tp_lm_head_all_to_all': False, 'enable_attn_tp_input_scattered': False, 'enable_shared_experts_attn_tp': False, 'enable_dense_mlp_attn_tp': False, 'enable_layernorm_sp': False, 'disable_attn_tp_gather': False, 'enable_p2p_check': False, 'device': 'cuda', 'base_gpu_id': 0, 'gpu_id_step': 1, 'random_seed': 0, 'mlx_enable_sampling': False, 'watchdog_timeout': 300, 'soft_watchdog_timeout': None, 'sleep_on_idle': False, 'use_ray': False, 'custom_sigquit_handler': None, 'numa_node': None, 'gc_threshold': None, 'host': '127.0.0.1', 'port': 30111, 'fastapi_root_path': '', 'smg_grpc_mode': False, 'grpc_mode': False, 'grpc_port': None, 'grpc_worker_threads': 4, 'sidecar': None, 'sidecar_args': None, 'skip_server_warmup': False, 'warmups': None, 'enable_http2': False, 'http2_max_concurrent_streams': 200, 'http2_initial_connection_window_size': 1048576, 'ssl_keyfile': None, 'ssl_certfile': None, 'ssl_ca_certs': None, 'ssl_keyfile_password': None, 'enable_ssl_refresh': False, 'api_key': None, 'admin_api_key': None, 'served_model_name': '/storage/cao48/models/Qwen3.5-9B', 'weight_version': 'default', 'chat_template': None, 'hf_chat_template_name': None, 'completion_template': None, 'file_storage_path': 'sglang_storage', 'enable_cache_report': True, 'reasoning_parser': None, 'default_chat_template_kwargs': None, 'strip_thinking_cache': False, 'enable_strict_thinking': False, 'tool_call_parser': None, 'tool_server': None, 'sampling_defaults': 'model', 'asr_max_buffer_seconds': 60, 'asr_max_concurrent_sessions': 32, 'preferred_sampling_params': None, 'allow_auto_truncate': False, 'stream_interval': 1, 'batch_notify_size': 16, 'stream_response_default_include_usage': False, 'incremental_streaming_output': False, 'enable_streaming_session': False, 'enable_session_radix_cache': False, 'log_level': 'info', 'log_level_http': None, 'log_requests': False, 'log_requests_level': 2, 'log_requests_format': 'text', 'log_requests_target': None, 'uvicorn_access_log_exclude_prefixes': [], 'crash_dump_folder': None, 'show_time_cost': False, 'enable_metrics': True, 'smg_http_sidecar_port': None, 'enable_mfu_metrics': False, 'enable_metrics_for_all_schedulers': False, 'load_snapshot_publish_interval': 15, 'tokenizer_metrics_custom_labels_header': 'x-custom-labels', 'tokenizer_metrics_allowed_custom_labels': None, 'extra_metric_labels': None, 'bucket_time_to_first_token': None, 'bucket_inter_token_latency': None, 'bucket_e2e_request_latency': None, 'prompt_tokens_buckets': None, 'generation_tokens_buckets': None, 'gc_warning_threshold_secs': 0.0, 'decode_log_interval': 40, 'enable_request_time_stats_logging': False, 'kv_events_config': None, 'load_publish_endpoint': None, 'enable_forward_pass_metrics': False, 'forward_pass_metrics_worker_id': '', 'forward_pass_metrics_ipc_name': None, 'enable_trace': False, 'trace_modules': 'request', 'otlp_traces_endpoint': 'localhost:4317', 'export_metrics_to_file': False, 'export_metrics_to_file_dir': None, 'stat_loggers': None, 'constrained_json_whitespace_pattern': None, 'constrained_json_disable_any_whitespace': False, 'attention_backend': 'fa3', 'decode_attention_backend': None, 'enable_lean_attention': None, 'prefill_attention_backend': None, 'sampling_backend': 'flashinfer', 'grammar_backend': 'xgrammar', 'radix_cache_backend': None, 'mm_attention_backend': None, 'fp8_gemm_runner_backend': 'auto', 'fp4_gemm_runner_backend': 'auto', 'bf16_gemm_backend': 'auto', 'dsa_prefill_backend': None, 'dsv4_prefill_backend': 'auto', 'dsa_decode_backend': None, 'dsa_paged_mqa_logits_backend': 'auto', 'dsa_topk_backend': 'sgl-kernel', 'disable_flashinfer_autotune': False, 'flashinfer_autotune_skip_ops': None, 'mamba_backend': 'triton', 'cuda_graph_config': {'decode': {'backend': 'full', 'max_bs': 256, 'bs': [1, 2, 4, 8, 12, 16, 24, 32, 40, 48, 56, 64, 72, 80, 88, 96, 104, 112, 120, 128, 136, 144, 152, 160, 168, 176, 184, 192, 200, 208, 216, 224, 232, 240, 248, 256], 'tc_compiler': 'eager', 'full_prefill_max_req': None, 'full_prefill_prefix_chunk_tokens': None}, 'prefill': {'backend': 'breakable', 'max_bs': 8192, 'bs': [4, 8, 12, 16, 20, 24, 28, 32, 48, 64, 80, 96, 112, 128, 144, 160, 176, 192, 208, 224, 240, 256, 288, 320, 352, 384, 416, 448, 480, 512, 576, 640, 704, 768, 832, 896, 960, 1024, 1280, 1536, 1792, 2048, 2304, 2560, 2816, 3072, 3328, 3584, 3840, 4096, 4608, 5120, 5632, 6144, 6656, 7168, 7680, 8192], 'tc_compiler': 'eager', 'full_prefill_max_req': None, 'full_prefill_prefix_chunk_tokens': None}}, 'cuda_graph_backend_decode': None, 'cuda_graph_backend_prefill': None, 'cuda_graph_max_bs_decode': None, 'cuda_graph_max_bs_prefill': None, 'cuda_graph_bs_decode': None, 'cuda_graph_bs_prefill': None, 'cuda_graph_tc_compiler': None, 'disable_prefill_cuda_graph': False, 'disable_decode_cuda_graph': False, 'disable_cuda_graph': False, 'disable_cuda_graph_padding': False, 'enable_profile_cuda_graph': False, 'enable_cudagraph_gc': False, 'debug_cuda_graph': False, 'enable_layerwise_nvtx_marker': False, 'enable_nccl_nvls': False, 'enable_symm_mem': False, 'triton_attention_reduce_in_fp32': False, 'triton_attention_num_kv_splits': 8, 'triton_attention_split_tile_size': None, 'flashinfer_mla_disable_ragged': False, 'enable_fused_qk_norm_rope': False, 'enable_precise_embedding_interpolation': False, 'enable_fused_moe_sum_all_reduce': False, 'enable_deepseek_v4_fp4_indexer': False, 'disable_custom_all_reduce': False, 'enable_mscclpp': False, 'enable_torch_symm_mem': False, 'enable_scattered_sconv': False, 'pre_warm_nccl': False, 'enable_quant_communications': False, 'enable_flashinfer_allreduce_fusion': False, 'enforce_disable_flashinfer_allreduce_fusion': False, 'flashinfer_allreduce_fusion_backend': None, 'enable_aiter_allreduce_fusion': False, 'enable_torch_compile': False, 'enable_torch_compile_debug_mode': False, 'torch_compile_max_bs': 32, 'speculative_algorithm': None, 'speculative_draft_model_path': None, 'speculative_draft_model_revision': None, 'speculative_draft_load_format': None, 'speculative_num_steps': None, 'speculative_eagle_topk': None, 'speculative_num_draft_tokens': None, 'speculative_dflash_block_size': None, 'speculative_dspark_block_size': None, 'speculative_dspark_sps_table_path': None, 'speculative_dspark_confidence_sts_path': None, 'speculative_dspark_align_verify_tokens_to_graph_tier': False, 'speculative_accept_threshold_single': 1.0, 'speculative_accept_threshold_acc': 1.0, 'speculative_use_rejection_sampling': False, 'speculative_token_map': None, 'speculative_attention_mode': 'prefill', 'speculative_draft_attention_backend': None, 'speculative_dsa_topk_backend': 'sgl-kernel', 'speculative_draft_kv_cache_dtype': None, 'speculative_draft_window_size': None, 'speculative_moe_runner_backend': 'auto', 'speculative_moe_a2a_backend': None, 'speculative_draft_model_quantization': None, '_speculative_draft_quantization_explicitly_set': False, 'speculative_skip_dp_mlp_sync': False, 'enable_multi_layer_eagle': False, 'speculative_adaptive': False, 'speculative_adaptive_config': None, 'decoupled_spec_bind_endpoint': None, 'decoupled_spec_connect_endpoints': None, 'decoupled_spec_rank': None, 'decoupled_spec_role': 'null', 'spec_trace_dir': None, 'speculative_ngram_min_bfs_breadth': 1, 'speculative_ngram_max_bfs_breadth': 10, 'speculative_ngram_match_type': 'BFS', 'speculative_ngram_max_trie_depth': 18, 'speculative_ngram_capacity': 10000000, 'speculative_ngram_external_corpus_path': None, 'speculative_ngram_external_sam_budget': 0, 'speculative_ngram_external_corpus_max_tokens': 10000000, 'ep_size': 1, 'moe_a2a_backend': 'none', 'enable_w4a4_mxfp4_megamoe': False, 'deepep_v2_mode': 'direct', 'moe_runner_backend': 'auto', 'flashinfer_mxfp4_moe_precision': 'default', 'deepep_mode': 'auto', 'fuseep_mode': 2, 'deepep_dispatcher_output_dtype': 'auto', 'ep_num_redundant_experts': 0, 'ep_dispatch_algorithm': None, 'init_expert_location': 'trivial', 'enable_eplb': False, 'eplb_algorithm': 'auto', 'eplb_rebalance_num_iterations': 1000, 'eplb_rebalance_layers_per_chunk': None, 'eplb_min_rebalancing_utilization_threshold': 1.0, 'expert_distribution_recorder_mode': None, 'expert_distribution_recorder_buffer_size': 1000, 'expert_balancedness_report_mode': 'off', 'deepep_config': None, 'moe_dense_tp_size': None, 'elastic_ep_backend': None, 'enable_elastic_expert_backup': False, 'mooncake_ib_device': None, 'enable_waterfill': False, 'ep_join_mode': None, 'ep_join_rank_offset': 0, 'elastic_ep_initial_size': None, 'max_ep_size': None, 'elastic_ep_scale_timeout': 600, 'elastic_ep_rejoin': False, 'disable_flashinfer_cutlass_moe_fp4_allgather': False, 'disable_shared_experts_fusion': False, 'enforce_shared_experts_fusion': False, 'max_mamba_cache_size': None, 'mamba_ssm_dtype': None, 'mamba_max_states_per_path': -1, 'enable_mamba_cache_stochastic_rounding': False, 'mamba_cache_philox_rounds': 0, 'mamba_full_memory_ratio': 0.9, 'mamba_radix_cache_strategy': 'extra_buffer', 'uses_mamba_radix_cache': True, 'mamba_track_interval': 256, 'enable_int8_mamba_checkpoint': False, 'int8_mamba_ckpt_size': None, 'linear_attn_backend': 'triton', 'linear_attn_decode_backend': None, 'linear_attn_prefill_backend': None, 'linear_attn_verify_backend': None, 'enable_linear_replayssm': False, 'linear_replayssm_cache_len': 16, 'enable_linear_replayssm_spec': False, 'enable_hierarchical_cache': True, 'hicache_host_memory_mode': 'cache', 'hicache_buffer_device': 'cpu', 'hicache_numa_node': 1, 'hicache_mamba_numa_node': 0, 'hicache_ratio': 2.0, 'hicache_size': 180, 'hicache_mamba_size': 16.0, 'cmmh_touch_threads': 32, 'cmmh_touch_cpu_node': 0, 'cmmh_write_buffer_size': 8.0, 'cmmh_flush_rate': 0.25, 'cmmh_write_buffer_numa_node': 0, 'cmmh_warm_predictor': 'quantile', 'cmmh_warm_quantile_table': '/home/cs498/cmmh-kv-serving/configs/tool_gap_p50_x6.json', 'cmmh_warm_budget': 32, 'cmmh_warm_rate': 2.0, 'cmmh_warm_lead_extra': 2.0, 'cmmh_warm_expire': 180.0, 'hicache_write_policy': 'write_through', 'hicache_io_backend': 'direct', 'hicache_mem_layout': 'page_first_direct', 'hicache_storage_backend': None, 'hicache_storage_prefetch_policy': 'timeout', 'hicache_storage_backend_extra_config': None, 'hicache_storage_prefetch_retry_poll_interval': 0, 'hicache_storage_prefetch_retry_max_attempts': 4, 'enable_hisparse': False, 'hisparse_config': None, 'enable_broadcast_mm_inputs_process': False, 'enable_prefix_mm_cache': False, 'mm_enable_dp_encoder': False, 'mm_process_config': {}, 'mm_processor_worker_num': 0, 'mm_io_worker_num': 0, 'allowed_media_domains': [], 'media_url_max_file_size_mb': 64, 'mm_preprocess_cache_size_mb': None, 'trust_mm_content_hashes': False, 'limit_mm_data_per_request': None, 'enable_mm_global_cache': False, 'image_processor_backend': 'auto', 'mm_global_cache_backend': 'mooncake', 'disable_fast_image_processor': False, 'mm_feature_transport': 'cpu', 'keep_mm_feature_on_device': False, 'enable_lora': None, 'enable_lora_overlap_loading': None, 'max_lora_rank': None, 'lora_target_modules': None, 'lora_paths': None, 'max_loaded_loras': None, 'max_loras_per_batch': 8, 'lora_eviction_policy': 'lru', 'lora_backend': 'csgmv', 'max_lora_chunk_size': 16, 'experts_shared_outer_loras': None, 'lora_use_virtual_experts': False, 'lora_strict_loading': False, 'lora_drain_wait_threshold': 0.0, 'enable_two_batch_overlap': False, 'enable_single_batch_overlap': False, 'tbo_token_distribution_threshold': 0.48, 'cpu_offload_gb': 0, 'offload_group_size': -1, 'offload_num_in_group': 1, 'offload_prefetch_step': 1, 'offload_mode': 'cpu', 'enable_lmcache': False, 'lmcache_config_file': None, 'enable_flexkv': False, 'flexkv_config_file': None, 'kt_weight_path': None, 'kt_method': 'AMXINT4', 'kt_cpuinfer': None, 'kt_threadpool_count': 2, 'kt_num_gpu_experts': None, 'kt_max_deferred_experts_per_token': None, 'dllm_algorithm': None, 'dllm_algorithm_config': None, 'dllm_fdfo': True, 'disaggregation_mode': 'null', 'disaggregation_transfer_backend': 'mooncake', 'disaggregation_bootstrap_port': 8998, 'disaggregation_ib_device': None, 'disaggregation_decode_enable_radix_cache': False, 'disaggregation_decode_enable_offload_kvcache': False, 'disaggregation_decode_retraction_backup': None, 'num_reserved_decode_tokens': 512, 'disaggregation_decode_extra_slots': None, 'disaggregation_decode_polling_interval': 1, 'optimistic_prefill_attempts': 0, 'encoder_only': False, 'language_only': False, 'language_model_only': False, 'encoder_transfer_backend': 'zmq_to_scheduler', 'encoder_urls': [], 'encoder_bootstrap_port': 8997, 'encoder_register_urls': [], 'enable_adaptive_dispatch_to_encoder': False, 'enable_pdmux': False, 'pdmux_config_path': None, 'sm_group_num': 8, 'startup_weight_load_mode': 'serial', 'custom_weight_loader': [], 'weight_loader_disable_mmap': False, 'weight_loader_prefetch_checkpoints': False, 'weight_loader_prefetch_num_threads': 4, 'weight_loader_drop_cache_after_load': False, 'remote_instance_weight_loader_seed_instance_ip': None, 'remote_instance_weight_loader_seed_instance_service_port': None, 'remote_instance_weight_loader_send_weights_group_ports': None, 'remote_instance_weight_loader_backend': 'nccl', 'remote_instance_weight_loader_start_seed_via_transfer_engine': False, 'engine_info_bootstrap_port': 6789, 'modelexpress_config': None, 'download_dir': None, 'model_checksum': None, 'delete_ckpt_after_loading': False, 'decrypted_config_file': None, 'decrypted_draft_config_file': None, 'checkpoint_engine_wait_weights_before_ready': False, 'enable_prefill_delayer': False, 'prefill_delayer_max_delay_passes': 30, 'prefill_delayer_token_usage_low_watermark': None, 'prefill_delayer_forward_passes_buckets': None, 'prefill_delayer_wait_seconds_buckets': None, 'prefill_delayer_queue_min_ratio': None, 'prefill_delayer_max_delay_ms': None, 'min_free_slots_delay': None, 'enable_deterministic_inference': False, 'rl_on_policy_target': None, 'kv_canary': 'none', 'kv_canary_real_data': 'none', 'kv_canary_sweep_interval': 0, 'enable_dynamic_batch_tokenizer': False, 'dynamic_batch_tokenizer_batch_size': 32, 'dynamic_batch_tokenizer_batch_timeout': 0.002, 'enable_tokenizer_batch_encode': False, 'disable_tokenizer_batch_decode': False, 'debug_tensor_dump_output_folder': None, 'debug_tensor_dump_layers': None, 'debug_tensor_dump_input_file': None, 'enable_memory_saver': False, 'enable_weights_cpu_backup': False, 'enable_draft_weights_cpu_backup': False, 'enable_custom_logit_processor': False, 'enable_return_hidden_states': False, 'return_hidden_states_mode': None, 'enable_return_routed_experts': False, 'enable_return_indexer_topk': False, 'disable_outlines_disk_cache': False, 'enable_mis': False, 'weight_cache_mode': 'off', 'weight_cache_socket': None, 'weight_cache_timeout': 1800, 'forward_hooks': None, 'msprobe_dump_config': None}
+[2026-11-29 21:44:38] Multiple NUMA nodes found for GPU 0: [0, 1]. Using the first one.
+[2026-11-29 21:44:38] Ignore import error when loading sglang.srt.multimodal.processors.mimo_audio: Could not load libtorchcodec. Likely causes:
+          1. FFmpeg is not properly installed in your environment. We support
+             versions 4, 5, 6, 7, and 8, and we attempt to load libtorchcodec
+             for each of those versions. Errors for versions not installed on
+             your system are expected; only the error for your installed FFmpeg
+             version is relevant. On Windows, ensure you've installed the
+             "full-shared" version which ships DLLs.
+          2. The PyTorch version (2.13.0+cu130) is not compatible with
+             this version of TorchCodec. Refer to the version compatibility
+             table:
+             https://github.com/pytorch/torchcodec?tab=readme-ov-file#installing-torchcodec.
+          3. Another runtime dependency; see exceptions below.
+
+        The following exceptions were raised as we tried to load libtorchcodec:
+        
+[start of libtorchcodec loading traceback]
+FFmpeg version 8:
+Traceback (most recent call last):
+  File "/home/cs498/cmmh-kv-serving/.venv/lib/python3.12/site-packages/torch/_ops.py", line 1516, in load_library
+    ctypes.CDLL(path)
+  File "/usr/lib/python3.12/ctypes/__init__.py", line 379, in __init__
+    self._handle = _dlopen(self._name, mode)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+OSError: libavutil.so.60: cannot open shared object file: No such file or directory
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/cs498/cmmh-kv-serving/.venv/lib/python3.12/site-packages/torchcodec/_internally_replaced_utils.py", line 93, in load_torchcodec_shared_libraries
+    torch.ops.load_library(core_library_path)
+  File "/home/cs498/cmmh-kv-serving/.venv/lib/python3.12/site-packages/torch/_ops.py", line 1518, in load_library
+    raise OSError(f"Could not load this library: {path}") from e
+OSError: Could not load this library: /home/cs498/cmmh-kv-serving/.venv/lib/python3.12/site-packages/torchcodec/libtorchcodec_core8.so
+
+FFmpeg version 7:
+Traceback (most recent call last):
+  File "/home/cs498/cmmh-kv-serving/.venv/lib/python3.12/site-packages/torch/_ops.py", line 1516, in load_library
+    ctypes.CDLL(path)
+  File "/usr/lib/python3.12/ctypes/__init__.py", line 379, in __init__
+    self._handle = _dlopen(self._name, mode)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+OSError: libavutil.so.59: cannot open shared object file: No such file or directory
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/cs498/cmmh-kv-serving/.venv/lib/python3.12/site-packages/torchcodec/_internally_replaced_utils.py", line 93, in load_torchcodec_shared_libraries
+    torch.ops.load_library(core_library_path)
+  File "/home/cs498/cmmh-kv-serving/.venv/lib/python3.12/site-packages/torch/_ops.py", line 1518, in load_library
+    raise OSError(f"Could not load this library: {path}") from e
+OSError: Could not load this library: /home/cs498/cmmh-kv-serving/.venv/lib/python3.12/site-packages/torchcodec/libtorchcodec_core7.so
+
+FFmpeg version 6:
+Traceback (most recent call last):
+  File "/home/cs498/cmmh-kv-serving/.venv/lib/python3.12/site-packages/torch/_ops.py", line 1516, in load_library
+    ctypes.CDLL(path)
+  File "/usr/lib/python3.12/ctypes/__init__.py", line 379, in __init__
+    self._handle = _dlopen(self._name, mode)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+OSError: libavutil.so.58: cannot open shared object file: No such file or directory
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/cs498/cmmh-kv-serving/.venv/lib/python3.12/site-packages/torchcodec/_internally_replaced_utils.py", line 93, in load_torchcodec_shared_libraries
+    torch.ops.load_library(core_library_path)
+  File "/home/cs498/cmmh-kv-serving/.venv/lib/python3.12/site-packages/torch/_ops.py", line 1518, in load_library
+    raise OSError(f"Could not load this library: {path}") from e
+OSError: Could not load this library: /home/cs498/cmmh-kv-serving/.venv/lib/python3.12/site-packages/torchcodec/libtorchcodec_core6.so
+
+FFmpeg version 5:
+Traceback (most recent call last):
+  File "/home/cs498/cmmh-kv-serving/.venv/lib/python3.12/site-packages/torch/_ops.py", line 1516, in load_library
+    ctypes.CDLL(path)
+  File "/usr/lib/python3.12/ctypes/__init__.py", line 379, in __init__
+    self._handle = _dlopen(self._name, mode)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+OSError: libavutil.so.57: cannot open shared object file: No such file or directory
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/cs498/cmmh-kv-serving/.venv/lib/python3.12/site-packages/torchcodec/_internally_replaced_utils.py", line 93, in load_torchcodec_shared_libraries
+    torch.ops.load_library(core_library_path)
+  File "/home/cs498/cmmh-kv-serving/.venv/lib/python3.12/site-packages/torch/_ops.py", line 1518, in load_library
+    raise OSError(f"Could not load this library: {path}") from e
+OSError: Could not load this library: /home/cs498/cmmh-kv-serving/.venv/lib/python3.12/site-packages/torchcodec/libtorchcodec_core5.so
+
+FFmpeg version 4:
+Traceback (most recent call last):
+  File "/home/cs498/cmmh-kv-serving/.venv/lib/python3.12/site-packages/torch/_ops.py", line 1516, in load_library
+    ctypes.CDLL(path)
+  File "/usr/lib/python3.12/ctypes/__init__.py", line 379, in __init__
+    self._handle = _dlopen(self._name, mode)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+OSError: libavutil.so.56: cannot open shared object file: No such file or directory
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/cs498/cmmh-kv-serving/.venv/lib/python3.12/site-packages/torchcodec/_internally_replaced_utils.py", line 93, in load_torchcodec_shared_libraries
+    torch.ops.load_library(core_library_path)
+  File "/home/cs498/cmmh-kv-serving/.venv/lib/python3.12/site-packages/torch/_ops.py", line 1518, in load_library
+    raise OSError(f"Could not load this library: {path}") from e
+OSError: Could not load this library: /home/cs498/cmmh-kv-serving/.venv/lib/python3.12/site-packages/torchcodec/libtorchcodec_core4.so
+[end of libtorchcodec loading traceback].
+[2026-11-29 21:44:38] Ignore import error when loading sglang.srt.multimodal.processors.mimo_v2: Could not load libtorchcodec. Likely causes:
+          1. FFmpeg is not properly installed in your environment. We support
+             versions 4, 5, 6, 7, and 8, and we attempt to load libtorchcodec
+             for each of those versions. Errors for versions not installed on
+             your system are expected; only the error for your installed FFmpeg
+             version is relevant. On Windows, ensure you've installed the
+             "full-shared" version which ships DLLs.
+          2. The PyTorch version (2.13.0+cu130) is not compatible with
+             this version of TorchCodec. Refer to the version compatibility
+             table:
+             https://github.com/pytorch/torchcodec?tab=readme-ov-file#installing-torchcodec.
+          3. Another runtime dependency; see exceptions below.
+
+        The following exceptions were raised as we tried to load libtorchcodec:
+        
+[start of libtorchcodec loading traceback]
+FFmpeg version 8:
+Traceback (most recent call last):
+  File "/home/cs498/cmmh-kv-serving/.venv/lib/python3.12/site-packages/torch/_ops.py", line 1516, in load_library
+    ctypes.CDLL(path)
+  File "/usr/lib/python3.12/ctypes/__init__.py", line 379, in __init__
+    self._handle = _dlopen(self._name, mode)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+OSError: libavutil.so.60: cannot open shared object file: No such file or directory
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/cs498/cmmh-kv-serving/.venv/lib/python3.12/site-packages/torchcodec/_internally_replaced_utils.py", line 93, in load_torchcodec_shared_libraries
+    torch.ops.load_library(core_library_path)
+  File "/home/cs498/cmmh-kv-serving/.venv/lib/python3.12/site-packages/torch/_ops.py", line 1518, in load_library
+    raise OSError(f"Could not load this library: {path}") from e
+OSError: Could not load this library: /home/cs498/cmmh-kv-serving/.venv/lib/python3.12/site-packages/torchcodec/libtorchcodec_core8.so
+
+FFmpeg version 7:
+Traceback (most recent call last):
+  File "/home/cs498/cmmh-kv-serving/.venv/lib/python3.12/site-packages/torch/_ops.py", line 1516, in load_library
+    ctypes.CDLL(path)
+  File "/usr/lib/python3.12/ctypes/__init__.py", line 379, in __init__
+    self._handle = _dlopen(self._name, mode)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+OSError: libavutil.so.59: cannot open shared object file: No such file or directory
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/cs498/cmmh-kv-serving/.venv/lib/python3.12/site-packages/torchcodec/_internally_replaced_utils.py", line 93, in load_torchcodec_shared_libraries
+    torch.ops.load_library(core_library_path)
+  File "/home/cs498/cmmh-kv-serving/.venv/lib/python3.12/site-packages/torch/_ops.py", line 1518, in load_library
+    raise OSError(f"Could not load this library: {path}") from e
+OSError: Could not load this library: /home/cs498/cmmh-kv-serving/.venv/lib/python3.12/site-packages/torchcodec/libtorchcodec_core7.so
+
+FFmpeg version 6:
+Traceback (most recent call last):
+  File "/home/cs498/cmmh-kv-serving/.venv/lib/python3.12/site-packages/torch/_ops.py", line 1516, in load_library
+    ctypes.CDLL(path)
+  File "/usr/lib/python3.12/ctypes/__init__.py", line 379, in __init__
+    self._handle = _dlopen(self._name, mode)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+OSError: libavutil.so.58: cannot open shared object file: No such file or directory
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/cs498/cmmh-kv-serving/.venv/lib/python3.12/site-packages/torchcodec/_internally_replaced_utils.py", line 93, in load_torchcodec_shared_libraries
+    torch.ops.load_library(core_library_path)
+  File "/home/cs498/cmmh-kv-serving/.venv/lib/python3.12/site-packages/torch/_ops.py", line 1518, in load_library
+    raise OSError(f"Could not load this library: {path}") from e
+OSError: Could not load this library: /home/cs498/cmmh-kv-serving/.venv/lib/python3.12/site-packages/torchcodec/libtorchcodec_core6.so
+
+FFmpeg version 5:
+Traceback (most recent call last):
+  File "/home/cs498/cmmh-kv-serving/.venv/lib/python3.12/site-packages/torch/_ops.py", line 1516, in load_library
+    ctypes.CDLL(path)
+  File "/usr/lib/python3.12/ctypes/__init__.py", line 379, in __init__
+    self._handle = _dlopen(self._name, mode)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+OSError: libavutil.so.57: cannot open shared object file: No such file or directory
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/cs498/cmmh-kv-serving/.venv/lib/python3.12/site-packages/torchcodec/_internally_replaced_utils.py", line 93, in load_torchcodec_shared_libraries
+    torch.ops.load_library(core_library_path)
+  File "/home/cs498/cmmh-kv-serving/.venv/lib/python3.12/site-packages/torch/_ops.py", line 1518, in load_library
+    raise OSError(f"Could not load this library: {path}") from e
+OSError: Could not load this library: /home/cs498/cmmh-kv-serving/.venv/lib/python3.12/site-packages/torchcodec/libtorchcodec_core5.so
+
+FFmpeg version 4:
+Traceback (most recent call last):
+  File "/home/cs498/cmmh-kv-serving/.venv/lib/python3.12/site-packages/torch/_ops.py", line 1516, in load_library
+    ctypes.CDLL(path)
+  File "/usr/lib/python3.12/ctypes/__init__.py", line 379, in __init__
+    self._handle = _dlopen(self._name, mode)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+OSError: libavutil.so.56: cannot open shared object file: No such file or directory
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/cs498/cmmh-kv-serving/.venv/lib/python3.12/site-packages/torchcodec/_internally_replaced_utils.py", line 93, in load_torchcodec_shared_libraries
+    torch.ops.load_library(core_library_path)
+  File "/home/cs498/cmmh-kv-serving/.venv/lib/python3.12/site-packages/torch/_ops.py", line 1518, in load_library
+    raise OSError(f"Could not load this library: {path}") from e
+OSError: Could not load this library: /home/cs498/cmmh-kv-serving/.venv/lib/python3.12/site-packages/torchcodec/libtorchcodec_core4.so
+[end of libtorchcodec loading traceback].
+[2026-11-29 21:44:38] Ignore import error when loading sglang.srt.multimodal.processors.mimo_v2_asr: Could not load libtorchcodec. Likely causes:
+          1. FFmpeg is not properly installed in your environment. We support
+             versions 4, 5, 6, 7, and 8, and we attempt to load libtorchcodec
+             for each of those versions. Errors for versions not installed on
+             your system are expected; only the error for your installed FFmpeg
+             version is relevant. On Windows, ensure you've installed the
+             "full-shared" version which ships DLLs.
+          2. The PyTorch version (2.13.0+cu130) is not compatible with
+             this version of TorchCodec. Refer to the version compatibility
+             table:
+             https://github.com/pytorch/torchcodec?tab=readme-ov-file#installing-torchcodec.
+          3. Another runtime dependency; see exceptions below.
+
+        The following exceptions were raised as we tried to load libtorchcodec:
+        
+[start of libtorchcodec loading traceback]
+FFmpeg version 8:
+Traceback (most recent call last):
+  File "/home/cs498/cmmh-kv-serving/.venv/lib/python3.12/site-packages/torch/_ops.py", line 1516, in load_library
+    ctypes.CDLL(path)
+  File "/usr/lib/python3.12/ctypes/__init__.py", line 379, in __init__
+    self._handle = _dlopen(self._name, mode)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+OSError: libavutil.so.60: cannot open shared object file: No such file or directory
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/cs498/cmmh-kv-serving/.venv/lib/python3.12/site-packages/torchcodec/_internally_replaced_utils.py", line 93, in load_torchcodec_shared_libraries
+    torch.ops.load_library(core_library_path)
+  File "/home/cs498/cmmh-kv-serving/.venv/lib/python3.12/site-packages/torch/_ops.py", line 1518, in load_library
+    raise OSError(f"Could not load this library: {path}") from e
+OSError: Could not load this library: /home/cs498/cmmh-kv-serving/.venv/lib/python3.12/site-packages/torchcodec/libtorchcodec_core8.so
+
+FFmpeg version 7:
+Traceback (most recent call last):
+  File "/home/cs498/cmmh-kv-serving/.venv/lib/python3.12/site-packages/torch/_ops.py", line 1516, in load_library
+    ctypes.CDLL(path)
+  File "/usr/lib/python3.12/ctypes/__init__.py", line 379, in __init__
+    self._handle = _dlopen(self._name, mode)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+OSError: libavutil.so.59: cannot open shared object file: No such file or directory
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/cs498/cmmh-kv-serving/.venv/lib/python3.12/site-packages/torchcodec/_internally_replaced_utils.py", line 93, in load_torchcodec_shared_libraries
+    torch.ops.load_library(core_library_path)
+  File "/home/cs498/cmmh-kv-serving/.venv/lib/python3.12/site-packages/torch/_ops.py", line 1518, in load_library
+    raise OSError(f"Could not load this library: {path}") from e
+OSError: Could not load this library: /home/cs498/cmmh-kv-serving/.venv/lib/python3.12/site-packages/torchcodec/libtorchcodec_core7.so
+
+FFmpeg version 6:
+Traceback (most recent call last):
+  File "/home/cs498/cmmh-kv-serving/.venv/lib/python3.12/site-packages/torch/_ops.py", line 1516, in load_library
+    ctypes.CDLL(path)
+  File "/usr/lib/python3.12/ctypes/__init__.py", line 379, in __init__
+    self._handle = _dlopen(self._name, mode)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+OSError: libavutil.so.58: cannot open shared object file: No such file or directory
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/cs498/cmmh-kv-serving/.venv/lib/python3.12/site-packages/torchcodec/_internally_replaced_utils.py", line 93, in load_torchcodec_shared_libraries
+    torch.ops.load_library(core_library_path)
+  File "/home/cs498/cmmh-kv-serving/.venv/lib/python3.12/site-packages/torch/_ops.py", line 1518, in load_library
+    raise OSError(f"Could not load this library: {path}") from e
+OSError: Could not load this library: /home/cs498/cmmh-kv-serving/.venv/lib/python3.12/site-packages/torchcodec/libtorchcodec_core6.so
+
+FFmpeg version 5:
+Traceback (most recent call last):
+  File "/home/cs498/cmmh-kv-serving/.venv/lib/python3.12/site-packages/torch/_ops.py", line 1516, in load_library
+    ctypes.CDLL(path)
+  File "/usr/lib/python3.12/ctypes/__init__.py", line 379, in __init__
+    self._handle = _dlopen(self._name, mode)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+OSError: libavutil.so.57: cannot open shared object file: No such file or directory
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/cs498/cmmh-kv-serving/.venv/lib/python3.12/site-packages/torchcodec/_internally_replaced_utils.py", line 93, in load_torchcodec_shared_libraries
+    torch.ops.load_library(core_library_path)
+  File "/home/cs498/cmmh-kv-serving/.venv/lib/python3.12/site-packages/torch/_ops.py", line 1518, in load_library
+    raise OSError(f"Could not load this library: {path}") from e
+OSError: Could not load this library: /home/cs498/cmmh-kv-serving/.venv/lib/python3.12/site-packages/torchcodec/libtorchcodec_core5.so
+
+FFmpeg version 4:
+Traceback (most recent call last):
+  File "/home/cs498/cmmh-kv-serving/.venv/lib/python3.12/site-packages/torch/_ops.py", line 1516, in load_library
+    ctypes.CDLL(path)
+  File "/usr/lib/python3.12/ctypes/__init__.py", line 379, in __init__
+    self._handle = _dlopen(self._name, mode)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+OSError: libavutil.so.56: cannot open shared object file: No such file or directory
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/cs498/cmmh-kv-serving/.venv/lib/python3.12/site-packages/torchcodec/_internally_replaced_utils.py", line 93, in load_torchcodec_shared_libraries
+    torch.ops.load_library(core_library_path)
+  File "/home/cs498/cmmh-kv-serving/.venv/lib/python3.12/site-packages/torch/_ops.py", line 1518, in load_library
+    raise OSError(f"Could not load this library: {path}") from e
+OSError: Could not load this library: /home/cs498/cmmh-kv-serving/.venv/lib/python3.12/site-packages/torchcodec/libtorchcodec_core4.so
+[end of libtorchcodec loading traceback].
+[2026-11-29 21:44:39] Multimodal data loading enabled with 16 worker threads (auto).
+[2026-11-29 21:44:39] Using default HuggingFace chat template with detected content format: openai
+[2026-11-29 21:44:40] Auto-detected template features: reasoning_config=ReasoningToggleConfig(toggle_param='enable_thinking', default_enabled=True, special_case=None, effort_kwarg=None), reasoning_parser=qwen3, tool_call_parser=qwen3_coder
+[2026-11-29 21:44:46] Ignore import error when loading sglang.srt.multimodal.processors.mimo_audio: Could not load libtorchcodec. Likely causes:
+          1. FFmpeg is not properly installed in your environment. We support
+             versions 4, 5, 6, 7, and 8, and we attempt to load libtorchcodec
+             for each of those versions. Errors for versions not installed on
+             your system are expected; only the error for your installed FFmpeg
+             version is relevant. On Windows, ensure you've installed the
+             "full-shared" version which ships DLLs.
+          2. The PyTorch version (2.13.0+cu130) is not compatible with
+             this version of TorchCodec. Refer to the version compatibility
+             table:
+             https://github.com/pytorch/torchcodec?tab=readme-ov-file#installing-torchcodec.
+          3. Another runtime dependency; see exceptions below.
+
+        The following exceptions were raised as we tried to load libtorchcodec:
+        
+[start of libtorchcodec loading traceback]
+FFmpeg version 8:
+Traceback (most recent call last):
+  File "/home/cs498/cmmh-kv-serving/.venv/lib/python3.12/site-packages/torch/_ops.py", line 1516, in load_library
+    ctypes.CDLL(path)
+  File "/usr/lib/python3.12/ctypes/__init__.py", line 379, in __init__
+    self._handle = _dlopen(self._name, mode)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+OSError: libavutil.so.60: cannot open shared object file: No such file or directory
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/cs498/cmmh-kv-serving/.venv/lib/python3.12/site-packages/torchcodec/_internally_replaced_utils.py", line 93, in load_torchcodec_shared_libraries
+    torch.ops.load_library(core_library_path)
+  File "/home/cs498/cmmh-kv-serving/.venv/lib/python3.12/site-packages/torch/_ops.py", line 1518, in load_library
+    raise OSError(f"Could not load this library: {path}") from e
+OSError: Could not load this library: /home/cs498/cmmh-kv-serving/.venv/lib/python3.12/site-packages/torchcodec/libtorchcodec_core8.so
+
+FFmpeg version 7:
+Traceback (most recent call last):
+  File "/home/cs498/cmmh-kv-serving/.venv/lib/python3.12/site-packages/torch/_ops.py", line 1516, in load_library
+    ctypes.CDLL(path)
+  File "/usr/lib/python3.12/ctypes/__init__.py", line 379, in __init__
+    self._handle = _dlopen(self._name, mode)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+OSError: libavutil.so.59: cannot open shared object file: No such file or directory
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/cs498/cmmh-kv-serving/.venv/lib/python3.12/site-packages/torchcodec/_internally_replaced_utils.py", line 93, in load_torchcodec_shared_libraries
+    torch.ops.load_library(core_library_path)
+  File "/home/cs498/cmmh-kv-serving/.venv/lib/python3.12/site-packages/torch/_ops.py", line 1518, in load_library
+    raise OSError(f"Could not load this library: {path}") from e
+OSError: Could not load this library: /home/cs498/cmmh-kv-serving/.venv/lib/python3.12/site-packages/torchcodec/libtorchcodec_core7.so
+
+FFmpeg version 6:
+Traceback (most recent call last):
+  File "/home/cs498/cmmh-kv-serving/.venv/lib/python3.12/site-packages/torch/_ops.py", line 1516, in load_library
+    ctypes.CDLL(path)
+  File "/usr/lib/python3.12/ctypes/__init__.py", line 379, in __init__
+    self._handle = _dlopen(self._name, mode)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+OSError: libavutil.so.58: cannot open shared object file: No such file or directory
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/cs498/cmmh-kv-serving/.venv/lib/python3.12/site-packages/torchcodec/_internally_replaced_utils.py", line 93, in load_torchcodec_shared_libraries
+    torch.ops.load_library(core_library_path)
+  File "/home/cs498/cmmh-kv-serving/.venv/lib/python3.12/site-packages/torch/_ops.py", line 1518, in load_library
+    raise OSError(f"Could not load this library: {path}") from e
+OSError: Could not load this library: /home/cs498/cmmh-kv-serving/.venv/lib/python3.12/site-packages/torchcodec/libtorchcodec_core6.so
+
+FFmpeg version 5:
+Traceback (most recent call last):
+  File "/home/cs498/cmmh-kv-serving/.venv/lib/python3.12/site-packages/torch/_ops.py", line 1516, in load_library
+    ctypes.CDLL(path)
+  File "/usr/lib/python3.12/ctypes/__init__.py", line 379, in __init__
+    self._handle = _dlopen(self._name, mode)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+OSError: libavutil.so.57: cannot open shared object file: No such file or directory
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/cs498/cmmh-kv-serving/.venv/lib/python3.12/site-packages/torchcodec/_internally_replaced_utils.py", line 93, in load_torchcodec_shared_libraries
+    torch.ops.load_library(core_library_path)
+  File "/home/cs498/cmmh-kv-serving/.venv/lib/python3.12/site-packages/torch/_ops.py", line 1518, in load_library
+    raise OSError(f"Could not load this library: {path}") from e
+OSError: Could not load this library: /home/cs498/cmmh-kv-serving/.venv/lib/python3.12/site-packages/torchcodec/libtorchcodec_core5.so
+
+FFmpeg version 4:
+Traceback (most recent call last):
+  File "/home/cs498/cmmh-kv-serving/.venv/lib/python3.12/site-packages/torch/_ops.py", line 1516, in load_library
+    ctypes.CDLL(path)
+  File "/usr/lib/python3.12/ctypes/__init__.py", line 379, in __init__
+    self._handle = _dlopen(self._name, mode)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+OSError: libavutil.so.56: cannot open shared object file: No such file or directory
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/cs498/cmmh-kv-serving/.venv/lib/python3.12/site-packages/torchcodec/_internally_replaced_utils.py", line 93, in load_torchcodec_shared_libraries
+    torch.ops.load_library(core_library_path)
+  File "/home/cs498/cmmh-kv-serving/.venv/lib/python3.12/site-packages/torch/_ops.py", line 1518, in load_library
+    raise OSError(f"Could not load this library: {path}") from e
+OSError: Could not load this library: /home/cs498/cmmh-kv-serving/.venv/lib/python3.12/site-packages/torchcodec/libtorchcodec_core4.so
+[end of libtorchcodec loading traceback].
+[2026-11-29 21:44:46] Ignore import error when loading sglang.srt.multimodal.processors.mimo_v2: Could not load libtorchcodec. Likely causes:
+          1. FFmpeg is not properly installed in your environment. We support
+             versions 4, 5, 6, 7, and 8, and we attempt to load libtorchcodec
+             for each of those versions. Errors for versions not installed on
+             your system are expected; only the error for your installed FFmpeg
+             version is relevant. On Windows, ensure you've installed the
+             "full-shared" version which ships DLLs.
+          2. The PyTorch version (2.13.0+cu130) is not compatible with
+             this version of TorchCodec. Refer to the version compatibility
+             table:
+             https://github.com/pytorch/torchcodec?tab=readme-ov-file#installing-torchcodec.
+          3. Another runtime dependency; see exceptions below.
+
+        The following exceptions were raised as we tried to load libtorchcodec:
+        
+[start of libtorchcodec loading traceback]
+FFmpeg version 8:
+Traceback (most recent call last):
+  File "/home/cs498/cmmh-kv-serving/.venv/lib/python3.12/site-packages/torch/_ops.py", line 1516, in load_library
+    ctypes.CDLL(path)
+  File "/usr/lib/python3.12/ctypes/__init__.py", line 379, in __init__
+    self._handle = _dlopen(self._name, mode)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+OSError: libavutil.so.60: cannot open shared object file: No such file or directory
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/cs498/cmmh-kv-serving/.venv/lib/python3.12/site-packages/torchcodec/_internally_replaced_utils.py", line 93, in load_torchcodec_shared_libraries
+    torch.ops.load_library(core_library_path)
+  File "/home/cs498/cmmh-kv-serving/.venv/lib/python3.12/site-packages/torch/_ops.py", line 1518, in load_library
+    raise OSError(f"Could not load this library: {path}") from e
+OSError: Could not load this library: /home/cs498/cmmh-kv-serving/.venv/lib/python3.12/site-packages/torchcodec/libtorchcodec_core8.so
+
+FFmpeg version 7:
+Traceback (most recent call last):
+  File "/home/cs498/cmmh-kv-serving/.venv/lib/python3.12/site-packages/torch/_ops.py", line 1516, in load_library
+    ctypes.CDLL(path)
+  File "/usr/lib/python3.12/ctypes/__init__.py", line 379, in __init__
+    self._handle = _dlopen(self._name, mode)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+OSError: libavutil.so.59: cannot open shared object file: No such file or directory
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/cs498/cmmh-kv-serving/.venv/lib/python3.12/site-packages/torchcodec/_internally_replaced_utils.py", line 93, in load_torchcodec_shared_libraries
+    torch.ops.load_library(core_library_path)
+  File "/home/cs498/cmmh-kv-serving/.venv/lib/python3.12/site-packages/torch/_ops.py", line 1518, in load_library
+    raise OSError(f"Could not load this library: {path}") from e
+OSError: Could not load this library: /home/cs498/cmmh-kv-serving/.venv/lib/python3.12/site-packages/torchcodec/libtorchcodec_core7.so
+
+FFmpeg version 6:
+Traceback (most recent call last):
+  File "/home/cs498/cmmh-kv-serving/.venv/lib/python3.12/site-packages/torch/_ops.py", line 1516, in load_library
+    ctypes.CDLL(path)
+  File "/usr/lib/python3.12/ctypes/__init__.py", line 379, in __init__
+    self._handle = _dlopen(self._name, mode)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+OSError: libavutil.so.58: cannot open shared object file: No such file or directory
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/cs498/cmmh-kv-serving/.venv/lib/python3.12/site-packages/torchcodec/_internally_replaced_utils.py", line 93, in load_torchcodec_shared_libraries
+    torch.ops.load_library(core_library_path)
+  File "/home/cs498/cmmh-kv-serving/.venv/lib/python3.12/site-packages/torch/_ops.py", line 1518, in load_library
+    raise OSError(f"Could not load this library: {path}") from e
+OSError: Could not load this library: /home/cs498/cmmh-kv-serving/.venv/lib/python3.12/site-packages/torchcodec/libtorchcodec_core6.so
+
+FFmpeg version 5:
+Traceback (most recent call last):
+  File "/home/cs498/cmmh-kv-serving/.venv/lib/python3.12/site-packages/torch/_ops.py", line 1516, in load_library
+    ctypes.CDLL(path)
+  File "/usr/lib/python3.12/ctypes/__init__.py", line 379, in __init__
+    self._handle = _dlopen(self._name, mode)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+OSError: libavutil.so.57: cannot open shared object file: No such file or directory
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/cs498/cmmh-kv-serving/.venv/lib/python3.12/site-packages/torchcodec/_internally_replaced_utils.py", line 93, in load_torchcodec_shared_libraries
+    torch.ops.load_library(core_library_path)
+  File "/home/cs498/cmmh-kv-serving/.venv/lib/python3.12/site-packages/torch/_ops.py", line 1518, in load_library
+    raise OSError(f"Could not load this library: {path}") from e
+OSError: Could not load this library: /home/cs498/cmmh-kv-serving/.venv/lib/python3.12/site-packages/torchcodec/libtorchcodec_core5.so
+
+FFmpeg version 4:
+Traceback (most recent call last):
+  File "/home/cs498/cmmh-kv-serving/.venv/lib/python3.12/site-packages/torch/_ops.py", line 1516, in load_library
+    ctypes.CDLL(path)
+  File "/usr/lib/python3.12/ctypes/__init__.py", line 379, in __init__
+    self._handle = _dlopen(self._name, mode)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+OSError: libavutil.so.56: cannot open shared object file: No such file or directory
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/cs498/cmmh-kv-serving/.venv/lib/python3.12/site-packages/torchcodec/_internally_replaced_utils.py", line 93, in load_torchcodec_shared_libraries
+    torch.ops.load_library(core_library_path)
+  File "/home/cs498/cmmh-kv-serving/.venv/lib/python3.12/site-packages/torch/_ops.py", line 1518, in load_library
+    raise OSError(f"Could not load this library: {path}") from e
+OSError: Could not load this library: /home/cs498/cmmh-kv-serving/.venv/lib/python3.12/site-packages/torchcodec/libtorchcodec_core4.so
+[end of libtorchcodec loading traceback].
+[2026-11-29 21:44:46] Ignore import error when loading sglang.srt.multimodal.processors.mimo_v2_asr: Could not load libtorchcodec. Likely causes:
+          1. FFmpeg is not properly installed in your environment. We support
+             versions 4, 5, 6, 7, and 8, and we attempt to load libtorchcodec
+             for each of those versions. Errors for versions not installed on
+             your system are expected; only the error for your installed FFmpeg
+             version is relevant. On Windows, ensure you've installed the
+             "full-shared" version which ships DLLs.
+          2. The PyTorch version (2.13.0+cu130) is not compatible with
+             this version of TorchCodec. Refer to the version compatibility
+             table:
+             https://github.com/pytorch/torchcodec?tab=readme-ov-file#installing-torchcodec.
+          3. Another runtime dependency; see exceptions below.
+
+        The following exceptions were raised as we tried to load libtorchcodec:
+        
+[start of libtorchcodec loading traceback]
+FFmpeg version 8:
+Traceback (most recent call last):
+  File "/home/cs498/cmmh-kv-serving/.venv/lib/python3.12/site-packages/torch/_ops.py", line 1516, in load_library
+    ctypes.CDLL(path)
+  File "/usr/lib/python3.12/ctypes/__init__.py", line 379, in __init__
+    self._handle = _dlopen(self._name, mode)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+OSError: libavutil.so.60: cannot open shared object file: No such file or directory
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/cs498/cmmh-kv-serving/.venv/lib/python3.12/site-packages/torchcodec/_internally_replaced_utils.py", line 93, in load_torchcodec_shared_libraries
+    torch.ops.load_library(core_library_path)
+  File "/home/cs498/cmmh-kv-serving/.venv/lib/python3.12/site-packages/torch/_ops.py", line 1518, in load_library
+    raise OSError(f"Could not load this library: {path}") from e
+OSError: Could not load this library: /home/cs498/cmmh-kv-serving/.venv/lib/python3.12/site-packages/torchcodec/libtorchcodec_core8.so
+
+FFmpeg version 7:
+Traceback (most recent call last):
+  File "/home/cs498/cmmh-kv-serving/.venv/lib/python3.12/site-packages/torch/_ops.py", line 1516, in load_library
+    ctypes.CDLL(path)
+  File "/usr/lib/python3.12/ctypes/__init__.py", line 379, in __init__
+    self._handle = _dlopen(self._name, mode)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+OSError: libavutil.so.59: cannot open shared object file: No such file or directory
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/cs498/cmmh-kv-serving/.venv/lib/python3.12/site-packages/torchcodec/_internally_replaced_utils.py", line 93, in load_torchcodec_shared_libraries
+    torch.ops.load_library(core_library_path)
+  File "/home/cs498/cmmh-kv-serving/.venv/lib/python3.12/site-packages/torch/_ops.py", line 1518, in load_library
+    raise OSError(f"Could not load this library: {path}") from e
+OSError: Could not load this library: /home/cs498/cmmh-kv-serving/.venv/lib/python3.12/site-packages/torchcodec/libtorchcodec_core7.so
+
+FFmpeg version 6:
+Traceback (most recent call last):
+  File "/home/cs498/cmmh-kv-serving/.venv/lib/python3.12/site-packages/torch/_ops.py", line 1516, in load_library
+    ctypes.CDLL(path)
+  File "/usr/lib/python3.12/ctypes/__init__.py", line 379, in __init__
+    self._handle = _dlopen(self._name, mode)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+OSError: libavutil.so.58: cannot open shared object file: No such file or directory
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/cs498/cmmh-kv-serving/.venv/lib/python3.12/site-packages/torchcodec/_internally_replaced_utils.py", line 93, in load_torchcodec_shared_libraries
+    torch.ops.load_library(core_library_path)
+  File "/home/cs498/cmmh-kv-serving/.venv/lib/python3.12/site-packages/torch/_ops.py", line 1518, in load_library
+    raise OSError(f"Could not load this library: {path}") from e
+OSError: Could not load this library: /home/cs498/cmmh-kv-serving/.venv/lib/python3.12/site-packages/torchcodec/libtorchcodec_core6.so
+
+FFmpeg version 5:
+Traceback (most recent call last):
+  File "/home/cs498/cmmh-kv-serving/.venv/lib/python3.12/site-packages/torch/_ops.py", line 1516, in load_library
+    ctypes.CDLL(path)
+  File "/usr/lib/python3.12/ctypes/__init__.py", line 379, in __init__
+    self._handle = _dlopen(self._name, mode)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+OSError: libavutil.so.57: cannot open shared object file: No such file or directory
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/cs498/cmmh-kv-serving/.venv/lib/python3.12/site-packages/torchcodec/_internally_replaced_utils.py", line 93, in load_torchcodec_shared_libraries
+    torch.ops.load_library(core_library_path)
+  File "/home/cs498/cmmh-kv-serving/.venv/lib/python3.12/site-packages/torch/_ops.py", line 1518, in load_library
+    raise OSError(f"Could not load this library: {path}") from e
+OSError: Could not load this library: /home/cs498/cmmh-kv-serving/.venv/lib/python3.12/site-packages/torchcodec/libtorchcodec_core5.so
+
+FFmpeg version 4:
+Traceback (most recent call last):
+  File "/home/cs498/cmmh-kv-serving/.venv/lib/python3.12/site-packages/torch/_ops.py", line 1516, in load_library
+    ctypes.CDLL(path)
+  File "/usr/lib/python3.12/ctypes/__init__.py", line 379, in __init__
+    self._handle = _dlopen(self._name, mode)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+OSError: libavutil.so.56: cannot open shared object file: No such file or directory
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/cs498/cmmh-kv-serving/.venv/lib/python3.12/site-packages/torchcodec/_internally_replaced_utils.py", line 93, in load_torchcodec_shared_libraries
+    torch.ops.load_library(core_library_path)
+  File "/home/cs498/cmmh-kv-serving/.venv/lib/python3.12/site-packages/torch/_ops.py", line 1518, in load_library
+    raise OSError(f"Could not load this library: {path}") from e
+OSError: Could not load this library: /home/cs498/cmmh-kv-serving/.venv/lib/python3.12/site-packages/torchcodec/libtorchcodec_core4.so
+[end of libtorchcodec loading traceback].
+[2026-11-29 21:44:46] Multimodal data loading enabled with 16 worker threads (auto).
+[2026-11-29 21:44:46] Init torch distributed begin.
+[2026-11-29 21:44:46] Init torch distributed ends. elapsed=0.02 s, mem usage=0.08 GB
+[2026-11-29 21:44:46] Load weight begin. avail mem=78.54 GB
+[2026-11-29 21:44:47] Multimodal attention backend not set. Use fa3.
+[2026-11-29 21:44:47] Using fa3 as multimodal attention backend.
+[2026-11-29 21:44:47] using attn output gate!
+Multi-thread loading shards:   0% Completed | 0/4 [00:00<?, ?it/s]Multi-thread loading shards:  25% Completed | 1/4 [00:00<00:01,  2.00it/s]Multi-thread loading shards:  50% Completed | 2/4 [00:00<00:00,  2.05it/s]Multi-thread loading shards:  75% Completed | 3/4 [00:01<00:00,  2.03it/s]Multi-thread loading shards: 100% Completed | 4/4 [00:01<00:00,  2.27it/s]Multi-thread loading shards: 100% Completed | 4/4 [00:01<00:00,  2.18it/s]
+[2026-11-29 21:44:48] Load weight end. elapsed=2.00 s, type=Qwen3_5ForConditionalGeneration, avail mem=60.92 GB, mem usage=17.62 GB.
+[2026-11-29 21:44:49] Reserving 0.10 GB of the KV budget for post-sizing multimodal allocations (feature-transport pools + embedding cache).
+[2026-11-29 21:44:49] max_running_requests is capped to 83 by the mamba state cache (max_mamba_cache_size=418, 5 state slots per request). To raise it: increase --mamba-full-memory-ratio or --max-mamba-cache-size, or halve the state size with --mamba-ssm-dtype bfloat16.
+[2026-11-29 21:44:49] Mamba Cache is allocated. max_mamba_cache_size: 418, conv_state size: 0.46GB, ssm_state size: 19.64GB 
+[2026-11-29 21:44:49] KV Cache is allocated. dtype: torch.bfloat16, #tokens: 734080, K size: 11.20 GB, V size: 11.20 GB
+[2026-11-29 21:44:49] Memory pool end. avail mem=18.29 GB
+[2026-11-29 21:44:50] FlashInfer GDN kernels loaded successfully
+[2026-11-29 21:44:50] Defaulting SM90 GDN prefill backend to FlashInfer.
+[2026-11-29 21:44:50] Linear attention kernel backend: decode=triton, prefill=flashinfer, verify=triton
+[2026-11-29 21:44:50] Using hybrid linear attention backend for hybrid GDN models.
+[2026-11-29 21:44:50] Using FlashInfer GDN kernels
+[2026-11-29 21:44:50] GDN kernel dispatcher: decode=TritonGDNKernel, extend=FlashInferGDNKernel, verify=TritonGDNKernel packed_decode=True
+[2026-11-29 21:44:50] Capture target prefill CUDA graph begin. backend=breakable, num_tokens=[4, 8, 12, 16, 20, 24, 28, 32, 48, 64, 80, 96, 112, 128, 144, 160, 176, 192, 208, 224, 240, 256, 288, 320, 352, 384, 416, 448, 480, 512, 576, 640, 704, 768, 832, 896, 960, 1024, 1280, 1536, 1792, 2048, 2304, 2560, 2816, 3072, 3328, 3584, 3840, 4096, 4608, 5120, 5632, 6144, 6656, 7168, 7680, 8192], avail mem=18.16 GB
+  0%|          | 0/58 [00:00<?, ?it/s]Capturing num tokens (num_tokens=8192 avail_mem=18.09 GB):   0%|          | 0/58 [00:00<?, ?it/s]Capturing num tokens (num_tokens=8192 avail_mem=18.09 GB):   2%|▏         | 1/58 [00:07<07:04,  7.44s/it]Capturing num tokens (num_tokens=7680 avail_mem=14.96 GB):   2%|▏         | 1/58 [00:07<07:04,  7.44s/it]Capturing num tokens (num_tokens=7680 avail_mem=14.96 GB):   3%|▎         | 2/58 [00:08<03:14,  3.47s/it]Capturing num tokens (num_tokens=7168 avail_mem=14.96 GB):   3%|▎         | 2/58 [00:08<03:14,  3.47s/it]Capturing num tokens (num_tokens=7168 avail_mem=14.96 GB):   5%|▌         | 3/58 [00:08<01:55,  2.11s/it]Capturing num tokens (num_tokens=6656 avail_mem=14.95 GB):   5%|▌         | 3/58 [00:08<01:55,  2.11s/it]Capturing num tokens (num_tokens=6656 avail_mem=14.95 GB):   7%|▋         | 4/58 [00:09<01:18,  1.45s/it]Capturing num tokens (num_tokens=6144 avail_mem=14.95 GB):   7%|▋         | 4/58 [00:09<01:18,  1.45s/it]Capturing num tokens (num_tokens=6144 avail_mem=14.95 GB):   9%|▊         | 5/58 [00:09<00:56,  1.07s/it]Capturing num tokens (num_tokens=5632 avail_mem=14.94 GB):   9%|▊         | 5/58 [00:09<00:56,  1.07s/it]Capturing num tokens (num_tokens=5632 avail_mem=14.94 GB):  10%|█         | 6/58 [00:09<00:41,  1.25it/s]Capturing num tokens (num_tokens=5120 avail_mem=14.94 GB):  10%|█         | 6/58 [00:09<00:41,  1.25it/s]Capturing num tokens (num_tokens=5120 avail_mem=14.94 GB):  12%|█▏        | 7/58 [00:10<00:35,  1.45it/s]Capturing num tokens (num_tokens=4608 avail_mem=14.94 GB):  12%|█▏        | 7/58 [00:10<00:35,  1.45it/s]Capturing num tokens (num_tokens=4608 avail_mem=14.94 GB):  14%|█▍        | 8/58 [00:10<00:28,  1.75it/s]Capturing num tokens (num_tokens=4096 avail_mem=14.93 GB):  14%|█▍        | 8/58 [00:10<00:28,  1.75it/s]Capturing num tokens (num_tokens=4096 avail_mem=14.93 GB):  16%|█▌        | 9/58 [00:10<00:23,  2.11it/s]Capturing num tokens (num_tokens=3840 avail_mem=14.92 GB):  16%|█▌        | 9/58 [00:10<00:23,  2.11it/s]Capturing num tokens (num_tokens=3840 avail_mem=14.92 GB):  17%|█▋        | 10/58 [00:10<00:18,  2.53it/s]Capturing num tokens (num_tokens=3584 avail_mem=14.92 GB):  17%|█▋        | 10/58 [00:10<00:18,  2.53it/s]Capturing num tokens (num_tokens=3584 avail_mem=14.92 GB):  19%|█▉        | 11/58 [00:11<00:17,  2.70it/s]Capturing num tokens (num_tokens=3328 avail_mem=14.92 GB):  19%|█▉        | 11/58 [00:11<00:17,  2.70it/s]Capturing num tokens (num_tokens=3328 avail_mem=14.92 GB):  21%|██        | 12/58 [00:11<00:15,  2.99it/s]Capturing num tokens (num_tokens=3072 avail_mem=14.91 GB):  21%|██        | 12/58 [00:11<00:15,  2.99it/s]Capturing num tokens (num_tokens=3072 avail_mem=14.91 GB):  22%|██▏       | 13/58 [00:11<00:13,  3.25it/s]Capturing num tokens (num_tokens=2816 avail_mem=14.91 GB):  22%|██▏       | 13/58 [00:11<00:13,  3.25it/s]Capturing num tokens (num_tokens=2816 avail_mem=14.91 GB):  24%|██▍       | 14/58 [00:11<00:11,  3.67it/s]Capturing num tokens (num_tokens=2560 avail_mem=14.90 GB):  24%|██▍       | 14/58 [00:11<00:11,  3.67it/s]Capturing num tokens (num_tokens=2560 avail_mem=14.90 GB):  26%|██▌       | 15/58 [00:12<00:11,  3.90it/s]Capturing num tokens (num_tokens=2304 avail_mem=14.90 GB):  26%|██▌       | 15/58 [00:12<00:11,  3.90it/s]Capturing num tokens (num_tokens=2304 avail_mem=14.90 GB):  28%|██▊       | 16/58 [00:12<00:09,  4.21it/s]Capturing num tokens (num_tokens=2048 avail_mem=14.89 GB):  28%|██▊       | 16/58 [00:12<00:09,  4.21it/s]Capturing num tokens (num_tokens=2048 avail_mem=14.89 GB):  29%|██▉       | 17/58 [00:12<00:08,  4.62it/s]Capturing num tokens (num_tokens=1792 avail_mem=14.89 GB):  29%|██▉       | 17/58 [00:12<00:08,  4.62it/s]Capturing num tokens (num_tokens=1792 avail_mem=14.89 GB):  31%|███       | 18/58 [00:12<00:08,  4.97it/s]Capturing num tokens (num_tokens=1536 avail_mem=14.88 GB):  31%|███       | 18/58 [00:12<00:08,  4.97it/s]Capturing num tokens (num_tokens=1536 avail_mem=14.88 GB):  33%|███▎      | 19/58 [00:12<00:07,  5.35it/s]Capturing num tokens (num_tokens=1280 avail_mem=14.88 GB):  33%|███▎      | 19/58 [00:12<00:07,  5.35it/s]Capturing num tokens (num_tokens=1280 avail_mem=14.88 GB):  34%|███▍      | 20/58 [00:13<00:06,  5.65it/s]Capturing num tokens (num_tokens=1024 avail_mem=14.88 GB):  34%|███▍      | 20/58 [00:13<00:06,  5.65it/s]Capturing num tokens (num_tokens=1024 avail_mem=14.88 GB):  36%|███▌      | 21/58 [00:13<00:06,  5.95it/s]Capturing num tokens (num_tokens=960 avail_mem=14.87 GB):  36%|███▌      | 21/58 [00:13<00:06,  5.95it/s] Capturing num tokens (num_tokens=960 avail_mem=14.87 GB):  38%|███▊      | 22/58 [00:13<00:05,  6.05it/s]Capturing num tokens (num_tokens=896 avail_mem=14.83 GB):  38%|███▊      | 22/58 [00:13<00:05,  6.05it/s]Capturing num tokens (num_tokens=896 avail_mem=14.83 GB):  40%|███▉      | 23/58 [00:13<00:05,  6.11it/s]Capturing num tokens (num_tokens=832 avail_mem=14.82 GB):  40%|███▉      | 23/58 [00:13<00:05,  6.11it/s]Capturing num tokens (num_tokens=832 avail_mem=14.82 GB):  41%|████▏     | 24/58 [00:13<00:05,  6.22it/s]Capturing num tokens (num_tokens=768 avail_mem=14.82 GB):  41%|████▏     | 24/58 [00:13<00:05,  6.22it/s]Capturing num tokens (num_tokens=768 avail_mem=14.82 GB):  43%|████▎     | 25/58 [00:13<00:05,  6.29it/s]Capturing num tokens (num_tokens=704 avail_mem=14.81 GB):  43%|████▎     | 25/58 [00:13<00:05,  6.29it/s]Capturing num tokens (num_tokens=704 avail_mem=14.81 GB):  45%|████▍     | 26/58 [00:13<00:05,  6.27it/s]Capturing num tokens (num_tokens=640 avail_mem=14.80 GB):  45%|████▍     | 26/58 [00:13<00:05,  6.27it/s]Capturing num tokens (num_tokens=640 avail_mem=14.80 GB):  47%|████▋     | 27/58 [00:14<00:04,  6.27it/s]Capturing num tokens (num_tokens=576 avail_mem=14.79 GB):  47%|████▋     | 27/58 [00:14<00:04,  6.27it/s]Capturing num tokens (num_tokens=576 avail_mem=14.79 GB):  48%|████▊     | 28/58 [00:14<00:04,  6.27it/s]Capturing num tokens (num_tokens=512 avail_mem=14.79 GB):  48%|████▊     | 28/58 [00:14<00:04,  6.27it/s]Capturing num tokens (num_tokens=512 avail_mem=14.79 GB):  50%|█████     | 29/58 [00:14<00:04,  6.25it/s]Capturing num tokens (num_tokens=480 avail_mem=14.78 GB):  50%|█████     | 29/58 [00:14<00:04,  6.25it/s]Capturing num tokens (num_tokens=480 avail_mem=14.78 GB):  52%|█████▏    | 30/58 [00:14<00:04,  6.13it/s]Capturing num tokens (num_tokens=448 avail_mem=14.78 GB):  52%|█████▏    | 30/58 [00:14<00:04,  6.13it/s]Capturing num tokens (num_tokens=448 avail_mem=14.78 GB):  53%|█████▎    | 31/58 [00:14<00:04,  5.90it/s]Capturing num tokens (num_tokens=416 avail_mem=14.77 GB):  53%|█████▎    | 31/58 [00:14<00:04,  5.90it/s]Capturing num tokens (num_tokens=416 avail_mem=14.77 GB):  55%|█████▌    | 32/58 [00:14<00:04,  5.98it/s]Capturing num tokens (num_tokens=384 avail_mem=14.76 GB):  55%|█████▌    | 32/58 [00:14<00:04,  5.98it/s]Capturing num tokens (num_tokens=384 avail_mem=14.76 GB):  57%|█████▋    | 33/58 [00:15<00:04,  6.04it/s]Capturing num tokens (num_tokens=352 avail_mem=14.75 GB):  57%|█████▋    | 33/58 [00:15<00:04,  6.04it/s]Capturing num tokens (num_tokens=352 avail_mem=14.75 GB):  59%|█████▊    | 34/58 [00:15<00:03,  6.13it/s]Capturing num tokens (num_tokens=320 avail_mem=14.75 GB):  59%|█████▊    | 34/58 [00:15<00:03,  6.13it/s]Capturing num tokens (num_tokens=320 avail_mem=14.75 GB):  60%|██████    | 35/58 [00:15<00:03,  6.10it/s]Capturing num tokens (num_tokens=288 avail_mem=14.74 GB):  60%|██████    | 35/58 [00:15<00:03,  6.10it/s]Capturing num tokens (num_tokens=288 avail_mem=14.74 GB):  62%|██████▏   | 36/58 [00:15<00:03,  6.17it/s]Capturing num tokens (num_tokens=256 avail_mem=14.73 GB):  62%|██████▏   | 36/58 [00:15<00:03,  6.17it/s]Capturing num tokens (num_tokens=256 avail_mem=14.73 GB):  64%|██████▍   | 37/58 [00:15<00:03,  6.18it/s]Capturing num tokens (num_tokens=240 avail_mem=14.73 GB):  64%|██████▍   | 37/58 [00:15<00:03,  6.18it/s]Capturing num tokens (num_tokens=240 avail_mem=14.73 GB):  66%|██████▌   | 38/58 [00:15<00:03,  6.18it/s]Capturing num tokens (num_tokens=224 avail_mem=14.72 GB):  66%|██████▌   | 38/58 [00:15<00:03,  6.18it/s]Capturing num tokens (num_tokens=224 avail_mem=14.72 GB):  67%|██████▋   | 39/58 [00:16<00:03,  6.25it/s]Capturing num tokens (num_tokens=208 avail_mem=14.71 GB):  67%|██████▋   | 39/58 [00:16<00:03,  6.25it/s]Capturing num tokens (num_tokens=208 avail_mem=14.71 GB):  69%|██████▉   | 40/58 [00:16<00:02,  6.26it/s]Capturing num tokens (num_tokens=192 avail_mem=14.70 GB):  69%|██████▉   | 40/58 [00:16<00:02,  6.26it/s]Capturing num tokens (num_tokens=192 avail_mem=14.70 GB):  71%|███████   | 41/58 [00:16<00:02,  6.22it/s]Capturing num tokens (num_tokens=176 avail_mem=14.70 GB):  71%|███████   | 41/58 [00:16<00:02,  6.22it/s]Capturing num tokens (num_tokens=176 avail_mem=14.70 GB):  72%|███████▏  | 42/58 [00:16<00:02,  6.21it/s]Capturing num tokens (num_tokens=160 avail_mem=14.69 GB):  72%|███████▏  | 42/58 [00:16<00:02,  6.21it/s]Capturing num tokens (num_tokens=160 avail_mem=14.69 GB):  74%|███████▍  | 43/58 [00:16<00:02,  6.20it/s]Capturing num tokens (num_tokens=144 avail_mem=14.69 GB):  74%|███████▍  | 43/58 [00:16<00:02,  6.20it/s]Capturing num tokens (num_tokens=144 avail_mem=14.69 GB):  76%|███████▌  | 44/58 [00:16<00:02,  6.16it/s]Capturing num tokens (num_tokens=128 avail_mem=14.67 GB):  76%|███████▌  | 44/58 [00:16<00:02,  6.16it/s]Capturing num tokens (num_tokens=128 avail_mem=14.67 GB):  78%|███████▊  | 45/58 [00:17<00:02,  6.10it/s]Capturing num tokens (num_tokens=112 avail_mem=14.66 GB):  78%|███████▊  | 45/58 [00:17<00:02,  6.10it/s]Capturing num tokens (num_tokens=112 avail_mem=14.66 GB):  79%|███████▉  | 46/58 [00:17<00:01,  6.17it/s]Capturing num tokens (num_tokens=96 avail_mem=14.65 GB):  79%|███████▉  | 46/58 [00:17<00:01,  6.17it/s] Capturing num tokens (num_tokens=96 avail_mem=14.65 GB):  81%|████████  | 47/58 [00:17<00:01,  6.18it/s]Capturing num tokens (num_tokens=80 avail_mem=14.64 GB):  81%|████████  | 47/58 [00:17<00:01,  6.18it/s]Capturing num tokens (num_tokens=80 avail_mem=14.64 GB):  83%|████████▎ | 48/58 [00:17<00:01,  6.15it/s]Capturing num tokens (num_tokens=64 avail_mem=14.64 GB):  83%|████████▎ | 48/58 [00:17<00:01,  6.15it/s]Capturing num tokens (num_tokens=64 avail_mem=14.64 GB):  84%|████████▍ | 49/58 [00:17<00:01,  6.13it/s]Capturing num tokens (num_tokens=48 avail_mem=14.63 GB):  84%|████████▍ | 49/58 [00:17<00:01,  6.13it/s]Capturing num tokens (num_tokens=48 avail_mem=14.63 GB):  86%|████████▌ | 50/58 [00:17<00:01,  6.14it/s]Capturing num tokens (num_tokens=32 avail_mem=14.62 GB):  86%|████████▌ | 50/58 [00:17<00:01,  6.14it/s]Capturing num tokens (num_tokens=32 avail_mem=14.62 GB):  88%|████████▊ | 51/58 [00:18<00:01,  6.11it/s]Capturing num tokens (num_tokens=28 avail_mem=14.62 GB):  88%|████████▊ | 51/58 [00:18<00:01,  6.11it/s]Capturing num tokens (num_tokens=28 avail_mem=14.62 GB):  90%|████████▉ | 52/58 [00:18<00:00,  6.15it/s]Capturing num tokens (num_tokens=24 avail_mem=14.61 GB):  90%|████████▉ | 52/58 [00:18<00:00,  6.15it/s]Capturing num tokens (num_tokens=24 avail_mem=14.61 GB):  91%|█████████▏| 53/58 [00:18<00:00,  6.14it/s]Capturing num tokens (num_tokens=20 avail_mem=14.60 GB):  91%|█████████▏| 53/58 [00:18<00:00,  6.14it/s]Capturing num tokens (num_tokens=20 avail_mem=14.60 GB):  93%|█████████▎| 54/58 [00:18<00:00,  6.23it/s]Capturing num tokens (num_tokens=16 avail_mem=14.59 GB):  93%|█████████▎| 54/58 [00:18<00:00,  6.23it/s]Capturing num tokens (num_tokens=16 avail_mem=14.59 GB):  95%|█████████▍| 55/58 [00:18<00:00,  6.23it/s]Capturing num tokens (num_tokens=12 avail_mem=14.59 GB):  95%|█████████▍| 55/58 [00:18<00:00,  6.23it/s]Capturing num tokens (num_tokens=12 avail_mem=14.59 GB):  97%|█████████▋| 56/58 [00:18<00:00,  6.28it/s]Capturing num tokens (num_tokens=8 avail_mem=14.58 GB):  97%|█████████▋| 56/58 [00:18<00:00,  6.28it/s] Capturing num tokens (num_tokens=8 avail_mem=14.58 GB):  98%|█████████▊| 57/58 [00:19<00:00,  6.28it/s]Capturing num tokens (num_tokens=4 avail_mem=14.57 GB):  98%|█████████▊| 57/58 [00:19<00:00,  6.28it/s]Capturing num tokens (num_tokens=4 avail_mem=14.57 GB): 100%|██████████| 58/58 [00:19<00:00,  6.28it/s]Capturing num tokens (num_tokens=4 avail_mem=14.57 GB): 100%|██████████| 58/58 [00:19<00:00,  3.03it/s]
+[2026-11-29 21:45:09] Capture target prefill CUDA graph end. elapsed=19.68 s, mem usage=2.08 GB, avail mem=16.08 GB.
+[2026-11-29 21:45:09] Capture target decode CUDA graph begin. backend=full, num_tokens_per_req=1, bs=[1, 2, 4, 8, 12, 16, 24, 32, 40, 48, 56, 64, 72, 80, 83], avail mem=16.08 GB
+  0%|          | 0/15 [00:00<?, ?it/s]Capturing batches (bs=83 avail_mem=16.08 GB):   0%|          | 0/15 [00:00<?, ?it/s][2026-11-29 21:45:09] Using fused GDN decode QKVZ/BA unpack + indexed Conv1D.
+Capturing batches (bs=83 avail_mem=16.08 GB):   7%|▋         | 1/15 [00:00<00:01,  8.86it/s]Capturing batches (bs=80 avail_mem=16.07 GB):   7%|▋         | 1/15 [00:00<00:01,  8.86it/s]Capturing batches (bs=72 avail_mem=16.07 GB):   7%|▋         | 1/15 [00:00<00:01,  8.86it/s]Capturing batches (bs=72 avail_mem=16.07 GB):  20%|██        | 3/15 [00:00<00:01, 11.27it/s]Capturing batches (bs=64 avail_mem=16.07 GB):  20%|██        | 3/15 [00:00<00:01, 11.27it/s]Capturing batches (bs=56 avail_mem=16.07 GB):  20%|██        | 3/15 [00:00<00:01, 11.27it/s]Capturing batches (bs=56 avail_mem=16.07 GB):  33%|███▎      | 5/15 [00:00<00:00, 11.96it/s]Capturing batches (bs=48 avail_mem=16.07 GB):  33%|███▎      | 5/15 [00:00<00:00, 11.96it/s]Capturing batches (bs=40 avail_mem=16.07 GB):  33%|███▎      | 5/15 [00:00<00:00, 11.96it/s]Capturing batches (bs=40 avail_mem=16.07 GB):  47%|████▋     | 7/15 [00:00<00:00, 12.35it/s]Capturing batches (bs=32 avail_mem=16.06 GB):  47%|████▋     | 7/15 [00:00<00:00, 12.35it/s]Capturing batches (bs=24 avail_mem=16.06 GB):  47%|████▋     | 7/15 [00:00<00:00, 12.35it/s]Capturing batches (bs=24 avail_mem=16.06 GB):  60%|██████    | 9/15 [00:00<00:00, 12.74it/s]Capturing batches (bs=16 avail_mem=16.06 GB):  60%|██████    | 9/15 [00:00<00:00, 12.74it/s]Capturing batches (bs=12 avail_mem=16.06 GB):  60%|██████    | 9/15 [00:00<00:00, 12.74it/s]Capturing batches (bs=12 avail_mem=16.06 GB):  73%|███████▎  | 11/15 [00:00<00:00, 12.13it/s]Capturing batches (bs=8 avail_mem=16.06 GB):  73%|███████▎  | 11/15 [00:00<00:00, 12.13it/s] Capturing batches (bs=4 avail_mem=16.06 GB):  73%|███████▎  | 11/15 [00:00<00:00, 12.13it/s]Capturing batches (bs=4 avail_mem=16.06 GB):  87%|████████▋ | 13/15 [00:01<00:00, 12.75it/s]Capturing batches (bs=2 avail_mem=16.06 GB):  87%|████████▋ | 13/15 [00:01<00:00, 12.75it/s]Capturing batches (bs=1 avail_mem=16.05 GB):  87%|████████▋ | 13/15 [00:01<00:00, 12.75it/s]Capturing batches (bs=1 avail_mem=16.05 GB): 100%|██████████| 15/15 [00:01<00:00, 13.00it/s]Capturing batches (bs=1 avail_mem=16.05 GB): 100%|██████████| 15/15 [00:01<00:00, 12.47it/s]
+[2026-11-29 21:45:11] Capture target decode CUDA graph end. elapsed=1.72 s, mem usage=0.03 GB, avail mem=16.05 GB.
+[2026-11-29 21:45:11] max_total_num_tokens=734080, chunked_prefill_size=8192, max_prefill_tokens=16384, max_running_requests=83, context_len=262144, available_gpu_mem=16.05 GB
+[2026-11-29 21:45:11] Init Unified Radix Cache. Components: (<ComponentType.FULL: 0>, <ComponentType.MAMBA: 2>). Tree Core: UnifiedTreeCore
+[2026-11-29 21:45:11] Allocating kv hierarchical KV pool on cpu (NUMA node 1): 5493184 tokens, 180.00 GB.
+[2026-11-29 21:52:49] HiCache host KV pool (311 tokens) is smaller than the device pool (418 tokens);L2 cache effectiveness is reduced.Consider increasing --hicache-ratio (or --hicache-size) for higher L2 cache hit rate.
+[2026-11-29 21:52:49] Allocating 16.02 GB host memory for hierarchical Mamba cache: 311 state slots of 51.51 MB (layout=page_first_direct, NUMA node 0).
+[2026-11-29 21:52:52] Attached hybrid pool stack to UnifiedRadixCache: pools=KV + MAMBA, transfer_layer_num=32
+[2026-11-29 21:52:55] CMM-H write buffer: 4096 slots x 2.0 MiB = 8.00 GiB on NUMA node 0, flush cap 0.250 GB/s
+[2026-11-29 21:52:55] CMM-H runtime on the KV host pool: CmmhConfig(touch_threads=32, touch_cpu_node=0, write_buffer_bytes=8589934592, flush_rate_bytes_per_s=250000000.0, write_buffer_numa_node=0, warm_predictor='quantile', warm_quantile_table='/home/cs498/cmmh-kv-serving/configs/tool_gap_p50_x6.json', warm_budget_bytes=34359738368, warm_rate_bytes_per_s=2000000000.0, warm_lead_extra_s=2.0, warm_expire_s=180.0)
+[2026-11-29 21:52:55] Tree cache initialized: source=default impl=UnifiedRadixCache hybrid_swa=False hybrid_ssm=True hicache_attached=True streaming_wrapped=False
+[2026-11-29 21:52:55] Engine startup timings (s): load_weight=2.00, kv_cache_allocation=0.27, scheduler_e2e=490.68, cuda_graph={prefill=19.68, decode=1.72, target_verify=0.00, draft_prefill=0.00, draft_decode=0.00, draft_extend=0.00}, tokenizer_e2e=497.70
+[2026-11-29 21:52:55] INFO:     Started server process [83897]
+[2026-11-29 21:52:55] INFO:     Waiting for application startup.
+[2026-11-29 21:52:55] INFO:     Application startup complete.
+[2026-11-29 21:52:55] INFO:     Uvicorn running on http://127.0.0.1:30111 (Press CTRL+C to quit)
+[2026-11-29 21:52:56] INFO:     127.0.0.1:40532 - "GET /model_info HTTP/1.1" 200 OK
+/home/cs498/cmmh-kv-serving/.venv/lib/python3.12/site-packages/flashinfer/api_logging.py:2333: RuntimeWarning: CP delta rule heuristic matched but CP dispatch is unavailable: CP delta rule does not support state checkpointing yet; falling back to non-CP delta rule.
+  return _inner(*args, **kwargs)
+[2026-11-29 21:52:58] INFO:     127.0.0.1:40560 - "GET /health HTTP/1.1" 503 Service Unavailable
+[2026-11-29 21:53:00] Prefill batch, #new-seq: 1, #new-token: 128, #cached-token: 0, full token usage: 0.00, mamba usage: 0.01, #running-req: 0, #queue-req: 0, #pending-token: 0, cuda graph: True, input throughput (token/s): 23.00
+[2026-11-29 21:53:00] INFO:     127.0.0.1:40548 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[2026-11-29 21:53:00] Freezing GC in Scheduler process. gen0: 358->0, gen1: 4005->0, gen2: 1039848->0
+[2026-11-29 21:53:00] Freezing GC in Tokenizer Manager process. gen0: 929->0, gen1: 1516->0, gen2: 989485->0
+[2026-11-29 21:53:00] INFO:     127.0.0.1:40570 - "POST /freeze_gc HTTP/1.1" 200 OK
+[2026-11-29 21:53:00] The server is fired up and ready to roll!
+[2026-11-29 21:53:00] Freezing GC in Detokenizer Manager process. gen0: 358->0, gen1: 1197->0, gen2: 815989->0
+[2026-11-29 21:53:01] Prefill batch, #new-seq: 1, #new-token: 64, #cached-token: 0, full token usage: 0.00, mamba usage: 0.00, #running-req: 0, #queue-req: 0, #pending-token: 0, cuda graph: False, input throughput (token/s): 63.17
+[2026-11-29 21:53:02] INFO:     127.0.0.1:40586 - "GET /health HTTP/1.1" 200 OK
+[2026-11-29 21:53:02] Endpoint '/get_server_info' is deprecated and will be removed in a future version. Please use '/server_info' instead.
+[2026-11-29 21:53:02] INFO:     127.0.0.1:40592 - "GET /get_server_info HTTP/1.1" 200 OK
+[2026-11-29 21:53:03] INFO:     127.0.0.1:40600 - "POST /generate HTTP/1.1" 200 OK
+/home/cs498/cmmh-kv-serving/.venv/lib/python3.12/site-packages/flashinfer/api_logging.py:2333: RuntimeWarning: CP delta rule heuristic matched but CP dispatch is unavailable: CP delta rule does not support state checkpointing yet; falling back to non-CP delta rule.
+  return _inner(*args, **kwargs)
+[2026-11-29 21:53:03] Prefill batch, #new-seq: 1, #new-token: 8192, #cached-token: 0, full token usage: 0.02, mamba usage: 0.01, #running-req: 0, #queue-req: 0, #pending-token: 6121, cuda graph: True, input throughput (token/s): 3993.28
+[2026-11-29 21:53:03] Prefill batch, #new-seq: 1, #new-token: 6144, #cached-token: 0, full token usage: 0.02, mamba usage: 0.01, #running-req: 0, #queue-req: 0, #pending-token: 0, cuda graph: True, input throughput (token/s): 25946.99
+[2026-11-29 21:53:04] Decode batch, #running-req: 1, #full token: 14400, full token usage: 0.02, mamba num: 4, mamba usage: 0.01, cuda graph: True, gen throughput (token/s): 4.36, #queue-req: 0
+[2026-11-29 21:53:04] Decode batch, #running-req: 1, #full token: 14400, full token usage: 0.02, mamba num: 4, mamba usage: 0.01, cuda graph: True, gen throughput (token/s): 100.66, #queue-req: 0
+[2026-11-29 21:53:05] Decode batch, #running-req: 1, #full token: 14464, full token usage: 0.02, mamba num: 4, mamba usage: 0.01, cuda graph: True, gen throughput (token/s): 100.69, #queue-req: 0
+[2026-11-29 21:53:05] CMMH_STATS {"loads": 0, "load_bytes_touched": 0, "touch_jobs_done": 0, "touch_busy_s": 0.0, "write_buffer": {"staged_bytes": 469762048, "bypass_bytes": 0, "flushed_bytes": 285212672, "forced_flush_bytes": 0, "dropped_bytes": 0, "load_from_buffer_bytes": 0, "load_from_cmmh_bytes": 0, "peak_slots_used": 223, "occupancy": 0.0232}, "warm": {"hints": 0, "pauses": 0, "warms_scheduled": 0, "warms_urgent": 0, "warm_bytes": 0, "warm_done_before_resume": 0, "resumed_while_warming": 0, "resumed_unwarmed": 0, "expired_bytes": 0, "budget_blocked": 0, "outstanding_bytes": 0, "states": {}}}
+[2026-11-29 21:53:05] INFO:     127.0.0.1:40600 - "POST /session_hint HTTP/1.1" 200 OK
+[2026-11-29 21:53:06] INFO:     127.0.0.1:40600 - "POST /generate HTTP/1.1" 200 OK
+[2026-11-29 21:53:06] Prefill batch, #new-seq: 1, #new-token: 384, #cached-token: 14272, full token usage: 0.02, mamba usage: 0.01, #running-req: 0, #queue-req: 0, #pending-token: 0, cuda graph: True, input throughput (token/s): 168.10
+[2026-11-29 21:53:06] Decode batch, #running-req: 1, #full token: 14720, full token usage: 0.02, mamba num: 4, mamba usage: 0.01, cuda graph: True, gen throughput (token/s): 28.34, #queue-req: 0
+[2026-11-29 21:53:06] Decode batch, #running-req: 1, #full token: 14720, full token usage: 0.02, mamba num: 4, mamba usage: 0.01, cuda graph: True, gen throughput (token/s): 100.65, #queue-req: 0
+[2026-11-29 21:53:07] Decode batch, #running-req: 1, #full token: 14784, full token usage: 0.02, mamba num: 4, mamba usage: 0.01, cuda graph: True, gen throughput (token/s): 101.73, #queue-req: 0
+[2026-11-29 21:53:07] INFO:     127.0.0.1:40600 - "POST /session_hint HTTP/1.1" 200 OK
+[2026-11-29 21:53:07] INFO:     127.0.0.1:40600 - "POST /generate HTTP/1.1" 200 OK
+[2026-11-29 21:53:07] Prefill batch, #new-seq: 1, #new-token: 384, #cached-token: 14592, full token usage: 0.02, mamba usage: 0.01, #running-req: 0, #queue-req: 0, #pending-token: 0, cuda graph: True, input throughput (token/s): 225.89
+[2026-11-29 21:53:08] Decode batch, #running-req: 1, #full token: 14976, full token usage: 0.02, mamba num: 4, mamba usage: 0.01, cuda graph: True, gen throughput (token/s): 48.17, #queue-req: 0
+[2026-11-29 21:53:08] Decode batch, #running-req: 1, #full token: 15040, full token usage: 0.02, mamba num: 4, mamba usage: 0.01, cuda graph: True, gen throughput (token/s): 100.59, #queue-req: 0
+[2026-11-29 21:53:08] Decode batch, #running-req: 1, #full token: 15040, full token usage: 0.02, mamba num: 4, mamba usage: 0.01, cuda graph: True, gen throughput (token/s): 100.57, #queue-req: 0
+[2026-11-29 21:53:09] INFO:     127.0.0.1:40600 - "POST /session_hint HTTP/1.1" 200 OK
+[2026-11-29 21:53:09] INFO:     127.0.0.1:40600 - "POST /generate HTTP/1.1" 200 OK
+[2026-11-29 21:53:09] Prefill batch, #new-seq: 1, #new-token: 2368, #cached-token: 14912, full token usage: 0.02, mamba usage: 0.00, #running-req: 0, #queue-req: 0, #pending-token: 0, cuda graph: True, input throughput (token/s): 1376.37
+[2026-11-29 21:53:09] INFO:     127.0.0.1:40600 - "POST /session_hint HTTP/1.1" 200 OK
+[2026-11-29 21:53:10] INFO:     127.0.0.1:40600 - "POST /generate HTTP/1.1" 200 OK
+[2026-11-29 21:53:10] INFO:     127.0.0.1:55460 - "POST /generate HTTP/1.1" 200 OK
+[2026-11-29 21:53:10] Prefill batch, #new-seq: 1, #new-token: 2496, #cached-token: 17216, full token usage: 0.03, mamba usage: 0.01, #running-req: 0, #queue-req: 0, #pending-token: 0, cuda graph: True, input throughput (token/s): 4704.06
+[2026-11-29 21:53:10] Prefill batch, #new-seq: 1, #new-token: 8192, #cached-token: 0, full token usage: 0.05, mamba usage: 0.02, #running-req: 1, #queue-req: 0, #pending-token: 45717, cuda graph: True, input throughput (token/s): 23864.15
+[2026-11-29 21:53:10] Prefill batch, #new-seq: 1, #new-token: 8192, #cached-token: 0, full token usage: 0.06, mamba usage: 0.02, #running-req: 1, #queue-req: 0, #pending-token: 37525, cuda graph: True, input throughput (token/s): 24371.32
+[2026-11-29 21:53:11] Prefill batch, #new-seq: 1, #new-token: 8192, #cached-token: 0, full token usage: 0.07, mamba usage: 0.02, #running-req: 1, #queue-req: 0, #pending-token: 29333, cuda graph: True, input throughput (token/s): 20941.34
+[2026-11-29 21:53:11] Prefill batch, #new-seq: 1, #new-token: 8192, #cached-token: 0, full token usage: 0.08, mamba usage: 0.02, #running-req: 1, #queue-req: 0, #pending-token: 21141, cuda graph: True, input throughput (token/s): 21017.47
+[2026-11-29 21:53:12] Prefill batch, #new-seq: 1, #new-token: 8192, #cached-token: 0, full token usage: 0.09, mamba usage: 0.02, #running-req: 1, #queue-req: 0, #pending-token: 12949, cuda graph: True, input throughput (token/s): 19767.49
+[2026-11-29 21:53:12] Prefill batch, #new-seq: 1, #new-token: 8192, #cached-token: 0, full token usage: 0.10, mamba usage: 0.02, #running-req: 1, #queue-req: 0, #pending-token: 4757, cuda graph: True, input throughput (token/s): 18151.38
+[2026-11-29 21:53:12] Prefill batch, #new-seq: 1, #new-token: 4800, #cached-token: 0, full token usage: 0.10, mamba usage: 0.03, #running-req: 1, #queue-req: 0, #pending-token: 0, cuda graph: True, input throughput (token/s): 15618.60
+[2026-11-29 21:53:12] Decode batch, #running-req: 2, #full token: 73664, full token usage: 0.10, mamba num: 8, mamba usage: 0.02, cuda graph: True, gen throughput (token/s): 11.28, #queue-req: 0
+[2026-11-29 21:53:13] Decode batch, #running-req: 2, #full token: 73792, full token usage: 0.10, mamba num: 8, mamba usage: 0.02, cuda graph: True, gen throughput (token/s): 180.50, #queue-req: 0
+[2026-11-29 21:53:13] Decode batch, #running-req: 2, #full token: 73792, full token usage: 0.10, mamba num: 8, mamba usage: 0.02, cuda graph: True, gen throughput (token/s): 182.66, #queue-req: 0
+[2026-11-29 21:53:14] Decode batch, #running-req: 2, #full token: 73920, full token usage: 0.10, mamba num: 8, mamba usage: 0.02, cuda graph: True, gen throughput (token/s): 182.40, #queue-req: 0
+[2026-11-29 21:53:14] INFO:     127.0.0.1:40600 - "POST /session_hint HTTP/1.1" 200 OK
+[2026-11-29 21:53:14] INFO:     127.0.0.1:40600 - "POST /generate HTTP/1.1" 200 OK
+[2026-11-29 21:53:14] Prefill batch, #new-seq: 1, #new-token: 8192, #cached-token: 0, full token usage: 0.02, mamba usage: 0.01, #running-req: 0, #queue-req: 0, #pending-token: 5079, cuda graph: True, input throughput (token/s): 4618.39
+[2026-11-29 21:53:14] Prefill batch, #new-seq: 1, #new-token: 5120, #cached-token: 0, full token usage: 0.02, mamba usage: 0.01, #running-req: 0, #queue-req: 0, #pending-token: 0, cuda graph: True, input throughput (token/s): 25511.99
+[2026-11-29 21:53:15] CMMH_STATS {"loads": 0, "load_bytes_touched": 0, "touch_jobs_done": 0, "touch_busy_s": 0.0, "write_buffer": {"staged_bytes": 2854223872, "bypass_bytes": 0, "flushed_bytes": 1226833920, "forced_flush_bytes": 0, "dropped_bytes": 0, "load_from_buffer_bytes": 0, "load_from_cmmh_bytes": 0, "peak_slots_used": 837, "occupancy": 0.1943}, "warm": {"hints": 5, "pauses": 5, "warms_scheduled": 0, "warms_urgent": 0, "warm_bytes": 0, "warm_done_before_resume": 0, "resumed_while_warming": 0, "resumed_unwarmed": 3, "expired_bytes": 0, "budget_blocked": 0, "outstanding_bytes": 0, "states": {"active": 1, "warm": 1}}}
+[2026-11-29 21:53:15] Decode batch, #running-req: 1, #full token: 13312, full token usage: 0.02, mamba num: 4, mamba usage: 0.01, cuda graph: True, gen throughput (token/s): 43.34, #queue-req: 0
+[2026-11-29 21:53:15] INFO:     127.0.0.1:55460 - "POST /generate HTTP/1.1" 200 OK
+[2026-11-29 21:53:15] Decode batch, #running-req: 1, #full token: 41216, full token usage: 0.06, mamba num: 8, mamba usage: 0.02, cuda graph: True, gen throughput (token/s): 94.22, #queue-req: 0
+[2026-11-29 21:53:15] Prefill batch, #new-seq: 1, #new-token: 8192, #cached-token: 19648, full token usage: 0.06, mamba usage: 0.02, #running-req: 1, #queue-req: 0, #pending-token: 3415, cuda graph: True, input throughput (token/s): 7069.53
+[2026-11-29 21:53:16] Prefill batch, #new-seq: 1, #new-token: 3456, #cached-token: 0, full token usage: 0.06, mamba usage: 0.02, #running-req: 1, #queue-req: 0, #pending-token: 0, cuda graph: True, input throughput (token/s): 22280.67
+[2026-11-29 21:53:16] Decode batch, #running-req: 2, #full token: 44736, full token usage: 0.06, mamba num: 8, mamba usage: 0.02, cuda graph: True, gen throughput (token/s): 84.69, #queue-req: 0
+[2026-11-29 21:53:16] INFO:     127.0.0.1:40600 - "POST /session_hint HTTP/1.1" 200 OK
+[2026-11-29 21:53:16] INFO:     127.0.0.1:40600 - "POST /generate HTTP/1.1" 200 OK
+[2026-11-29 21:53:16] Decode batch, #running-req: 1, #full token: 39552, full token usage: 0.05, mamba num: 7, mamba usage: 0.02, cuda graph: True, gen throughput (token/s): 115.70, #queue-req: 0
+[2026-11-29 21:53:17] Prefill batch, #new-seq: 1, #new-token: 8192, #cached-token: 0, full token usage: 0.07, mamba usage: 0.02, #running-req: 1, #queue-req: 0, #pending-token: 60650, cuda graph: True, input throughput (token/s): 6941.57
+[2026-11-29 21:53:17] Prefill batch, #new-seq: 1, #new-token: 8192, #cached-token: 0, full token usage: 0.08, mamba usage: 0.02, #running-req: 1, #queue-req: 0, #pending-token: 52458, cuda graph: True, input throughput (token/s): 22755.80
+[2026-11-29 21:53:18] Prefill batch, #new-seq: 1, #new-token: 8192, #cached-token: 0, full token usage: 0.09, mamba usage: 0.02, #running-req: 1, #queue-req: 0, #pending-token: 44266, cuda graph: True, input throughput (token/s): 21447.26
+[2026-11-29 21:53:18] Prefill batch, #new-seq: 1, #new-token: 8192, #cached-token: 0, full token usage: 0.10, mamba usage: 0.02, #running-req: 1, #queue-req: 0, #pending-token: 36074, cuda graph: True, input throughput (token/s): 21167.90
+[2026-11-29 21:53:18] Prefill batch, #new-seq: 1, #new-token: 8192, #cached-token: 0, full token usage: 0.11, mamba usage: 0.02, #running-req: 1, #queue-req: 0, #pending-token: 27882, cuda graph: True, input throughput (token/s): 19072.63
+[2026-11-29 21:53:19] Prefill batch, #new-seq: 1, #new-token: 8192, #cached-token: 0, full token usage: 0.12, mamba usage: 0.02, #running-req: 1, #queue-req: 0, #pending-token: 19690, cuda graph: True, input throughput (token/s): 19022.04
+[2026-11-29 21:53:19] Prefill batch, #new-seq: 1, #new-token: 8192, #cached-token: 0, full token usage: 0.13, mamba usage: 0.02, #running-req: 1, #queue-req: 0, #pending-token: 11498, cuda graph: True, input throughput (token/s): 17215.65
+[2026-11-29 21:53:20] INFO:     127.0.0.1:41550 - "POST /generate HTTP/1.1" 200 OK
+[2026-11-29 21:53:20] Prefill batch, #new-seq: 1, #new-token: 8192, #cached-token: 0, full token usage: 0.14, mamba usage: 0.02, #running-req: 1, #queue-req: 0, #pending-token: 3306, cuda graph: True, input throughput (token/s): 16768.59
+[2026-11-29 21:53:20] Prefill batch, #new-seq: 1, #new-token: 3328, #cached-token: 0, full token usage: 0.16, mamba usage: 0.05, #running-req: 1, #queue-req: 0, #pending-token: 0, cuda graph: True, input throughput (token/s): 5449.95
+[2026-11-29 21:53:20] Prefill batch, #new-seq: 1, #new-token: 8192, #cached-token: 8192, full token usage: 0.16, mamba usage: 0.03, #running-req: 2, #queue-req: 0, #pending-token: 1700, cuda graph: True, input throughput (token/s): 214798.95
+[2026-11-29 21:53:20] Prefill batch, #new-seq: 1, #new-token: 1728, #cached-token: 0, full token usage: 0.16, mamba usage: 0.03, #running-req: 2, #queue-req: 0, #pending-token: 0, cuda graph: True, input throughput (token/s): 35507.68
+[2026-11-29 21:53:21] Decode batch, #running-req: 3, #full token: 118528, full token usage: 0.16, mamba num: 12, mamba usage: 0.03, cuda graph: True, gen throughput (token/s): 26.98, #queue-req: 0
+[2026-11-29 21:53:21] INFO:     127.0.0.1:55460 - "POST /session_hint HTTP/1.1" 200 OK
+[2026-11-29 21:53:21] Decode batch, #running-req: 2, #full token: 87104, full token usage: 0.12, mamba num: 8, mamba usage: 0.02, cuda graph: True, gen throughput (token/s): 194.23, #queue-req: 0
+[2026-11-29 21:53:21] INFO:     127.0.0.1:55460 - "POST /generate HTTP/1.1" 200 OK
+[2026-11-29 21:53:21] Prefill batch, #new-seq: 1, #new-token: 960, #cached-token: 31232, full token usage: 0.16, mamba usage: 0.03, #running-req: 2, #queue-req: 0, #pending-token: 0, cuda graph: True, input throughput (token/s): 900.87
+[2026-11-29 21:53:22] INFO:     127.0.0.1:40600 - "POST /session_hint HTTP/1.1" 200 OK
+[2026-11-29 21:53:22] Decode batch, #running-req: 2, #full token: 50432, full token usage: 0.07, mamba num: 8, mamba usage: 0.02, cuda graph: True, gen throughput (token/s): 209.97, #queue-req: 0
+[2026-11-29 21:53:22] INFO:     127.0.0.1:40600 - "POST /session_hint HTTP/1.1" 200 OK
+[2026-11-29 21:53:22] INFO:     127.0.0.1:41550 - "POST /generate HTTP/1.1" 200 OK
+[2026-11-29 21:53:22] Prefill batch, #new-seq: 1, #new-token: 192, #cached-token: 68800, full token usage: 0.14, mamba usage: 0.02, #running-req: 1, #queue-req: 0, #pending-token: 0, cuda graph: True, input throughput (token/s): 294.33
+[2026-11-29 21:53:22] Decode batch, #running-req: 2, #full token: 101248, full token usage: 0.14, mamba num: 8, mamba usage: 0.02, cuda graph: True, gen throughput (token/s): 141.72, #queue-req: 0
+[2026-11-29 21:53:23] Decode batch, #running-req: 2, #full token: 101312, full token usage: 0.14, mamba num: 8, mamba usage: 0.02, cuda graph: True, gen throughput (token/s): 173.23, #queue-req: 0
+[2026-11-29 21:53:23] INFO:     127.0.0.1:40600 - "POST /session_hint HTTP/1.1" 200 OK
+[2026-11-29 21:53:23] INFO:     127.0.0.1:55460 - "POST /generate HTTP/1.1" 200 OK
+[2026-11-29 21:53:23] INFO:     127.0.0.1:40600 - "POST /generate HTTP/1.1" 200 OK
+[2026-11-29 21:53:23] Prefill batch, #new-seq: 1, #new-token: 8192, #cached-token: 0, full token usage: 0.12, mamba usage: 0.02, #running-req: 1, #queue-req: 0, #pending-token: 31545, cuda graph: True, input throughput (token/s): 5983.23
+[2026-11-29 21:53:24] Prefill batch, #new-seq: 1, #new-token: 8192, #cached-token: 0, full token usage: 0.13, mamba usage: 0.02, #running-req: 1, #queue-req: 1, #pending-token: 23353, cuda graph: True, input throughput (token/s): 23122.81
+[2026-11-29 21:53:24] Prefill batch, #new-seq: 1, #new-token: 8192, #cached-token: 0, full token usage: 0.14, mamba usage: 0.02, #running-req: 1, #queue-req: 1, #pending-token: 49230, cuda graph: True, input throughput (token/s): 21617.33
+[2026-11-29 21:53:25] Prefill batch, #new-seq: 1, #new-token: 8192, #cached-token: 0, full token usage: 0.19, mamba usage: 0.03, #running-req: 1, #queue-req: 0, #pending-token: 41038, cuda graph: True, input throughput (token/s): 20357.44
+[2026-11-29 21:53:25] CMMH_STATS {"loads": 0, "load_bytes_touched": 0, "touch_jobs_done": 0, "touch_busy_s": 0.0, "write_buffer": {"staged_bytes": 5693767680, "bypass_bytes": 0, "flushed_bytes": 3743416320, "forced_flush_bytes": 0, "dropped_bytes": 0, "load_from_buffer_bytes": 0, "load_from_cmmh_bytes": 0, "peak_slots_used": 1412, "occupancy": 0.2522}, "warm": {"hints": 10, "pauses": 10, "warms_scheduled": 0, "warms_urgent": 0, "warm_bytes": 0, "warm_done_before_resume": 0, "resumed_while_warming": 0, "resumed_unwarmed": 4, "expired_bytes": 0, "budget_blocked": 0, "outstanding_bytes": 0, "states": {"active": 1, "resuming": 2, "warm": 1}}}
+[2026-11-29 21:53:25] Prefill batch, #new-seq: 2, #new-token: 8192, #cached-token: 32128, full token usage: 0.19, mamba usage: 0.04, #running-req: 1, #queue-req: 0, #pending-token: 725, cuda graph: True, input throughput (token/s): 17301.68
+[2026-11-29 21:53:25] Prefill batch, #new-seq: 1, #new-token: 768, #cached-token: 0, full token usage: 0.19, mamba usage: 0.03, #running-req: 2, #queue-req: 0, #pending-token: 0, cuda graph: True, input throughput (token/s): 87951.19
+[2026-11-29 21:53:25] Decode batch, #running-req: 3, #full token: 143040, full token usage: 0.19, mamba num: 12, mamba usage: 0.03, cuda graph: True, gen throughput (token/s): 31.57, #queue-req: 0
+[2026-11-29 21:53:25] INFO:     127.0.0.1:41550 - "POST /session_hint HTTP/1.1" 200 OK
+[2026-11-29 21:53:26] Decode batch, #running-req: 2, #full token: 73984, full token usage: 0.10, mamba num: 8, mamba usage: 0.02, cuda graph: True, gen throughput (token/s): 203.60, #queue-req: 0
+[2026-11-29 21:53:26] INFO:     127.0.0.1:41550 - "POST /generate HTTP/1.1" 200 OK
+[2026-11-29 21:53:26] Prefill batch, #new-seq: 1, #new-token: 192, #cached-token: 68928, full token usage: 0.19, mamba usage: 0.03, #running-req: 2, #queue-req: 0, #pending-token: 0, cuda graph: True, input throughput (token/s): 287.95
+[2026-11-29 21:53:26] Decode batch, #running-req: 3, #full token: 143232, full token usage: 0.20, mamba num: 12, mamba usage: 0.03, cuda graph: True, gen throughput (token/s): 219.28, #queue-req: 0
+[2026-11-29 21:53:26] INFO:     127.0.0.1:46064 - "POST /generate HTTP/1.1" 200 OK
+[2026-11-29 21:53:27] Prefill batch, #new-seq: 1, #new-token: 6080, #cached-token: 13184, full token usage: 0.22, mamba usage: 0.04, #running-req: 3, #queue-req: 0, #pending-token: 0, cuda graph: True, input throughput (token/s): 6470.15
+[2026-11-29 21:53:27] INFO:     127.0.0.1:55460 - "POST /session_hint HTTP/1.1" 200 OK
+[2026-11-29 21:53:27] INFO:     127.0.0.1:40600 - "POST /session_hint HTTP/1.1" 200 OK
+[2026-11-29 21:53:27] Decode batch, #running-req: 2, #full token: 88448, full token usage: 0.12, mamba num: 8, mamba usage: 0.02, cuda graph: True, gen throughput (token/s): 175.02, #queue-req: 0
+[2026-11-29 21:53:27] INFO:     127.0.0.1:55460 - "POST /generate HTTP/1.1" 200 OK
+[2026-11-29 21:53:27] Prefill batch, #new-seq: 1, #new-token: 1280, #cached-token: 34048, full token usage: 0.17, mamba usage: 0.03, #running-req: 2, #queue-req: 0, #pending-token: 0, cuda graph: True, input throughput (token/s): 2033.86
+[2026-11-29 21:53:27] INFO:     127.0.0.1:40600 - "POST /session_hint HTTP/1.1" 200 OK
+[2026-11-29 21:53:27] INFO:     127.0.0.1:55460 - "POST /session_hint HTTP/1.1" 200 OK
+[2026-11-29 21:53:28] Decode batch, #running-req: 1, #full token: 19328, full token usage: 0.03, mamba num: 4, mamba usage: 0.01, cuda graph: True, gen throughput (token/s): 148.63, #queue-req: 0
+[2026-11-29 21:53:28] INFO:     127.0.0.1:40600 - "POST /generate HTTP/1.1" 200 OK
+[2026-11-29 21:53:28] Prefill batch, #new-seq: 1, #new-token: 192, #cached-token: 69056, full token usage: 0.12, mamba usage: 0.02, #running-req: 1, #queue-req: 0, #pending-token: 0, cuda graph: True, input throughput (token/s): 431.36
+[2026-11-29 21:53:28] Decode batch, #running-req: 2, #full token: 88576, full token usage: 0.12, mamba num: 8, mamba usage: 0.02, cuda graph: True, gen throughput (token/s): 128.79, #queue-req: 0
+[2026-11-29 21:53:28] INFO:     127.0.0.1:41550 - "POST /generate HTTP/1.1" 200 OK
+[2026-11-29 21:53:29] Prefill batch, #new-seq: 1, #new-token: 8192, #cached-token: 32768, full token usage: 0.19, mamba usage: 0.03, #running-req: 2, #queue-req: 0, #pending-token: 10788, cuda graph: True, input throughput (token/s): 9193.81
+[2026-11-29 21:53:29] Prefill batch, #new-seq: 1, #new-token: 8192, #cached-token: 0, full token usage: 0.19, mamba usage: 0.03, #running-req: 2, #queue-req: 0, #pending-token: 2596, cuda graph: True, input throughput (token/s): 17922.42
+[2026-11-29 21:53:29] Prefill batch, #new-seq: 1, #new-token: 2624, #cached-token: 0, full token usage: 0.19, mamba usage: 0.03, #running-req: 2, #queue-req: 0, #pending-token: 0, cuda graph: True, input throughput (token/s): 19498.75
+[2026-11-29 21:53:29] INFO:     127.0.0.1:55460 - "POST /session_hint HTTP/1.1" 200 OK
+[2026-11-29 21:53:30] Decode batch, #running-req: 2, #full token: 121088, full token usage: 0.16, mamba num: 8, mamba usage: 0.02, cuda graph: True, gen throughput (token/s): 55.82, #queue-req: 0
+[2026-11-29 21:53:30] INFO:     127.0.0.1:46064 - "POST /generate HTTP/1.1" 200 OK
+[2026-11-29 21:53:30] Prefill batch, #new-seq: 1, #new-token: 8192, #cached-token: 0, full token usage: 0.19, mamba usage: 0.03, #running-req: 2, #queue-req: 0, #pending-token: 34813, cuda graph: True, input throughput (token/s): 8371.67
+[2026-11-29 21:53:31] Prefill batch, #new-seq: 1, #new-token: 8192, #cached-token: 0, full token usage: 0.20, mamba usage: 0.03, #running-req: 2, #queue-req: 0, #pending-token: 26621, cuda graph: True, input throughput (token/s): 22811.53
+[2026-11-29 21:53:31] Prefill batch, #new-seq: 1, #new-token: 8192, #cached-token: 0, full token usage: 0.21, mamba usage: 0.03, #running-req: 2, #queue-req: 0, #pending-token: 18429, cuda graph: True, input throughput (token/s): 21698.65
+[2026-11-29 21:53:31] Prefill batch, #new-seq: 1, #new-token: 8192, #cached-token: 0, full token usage: 0.22, mamba usage: 0.03, #running-req: 2, #queue-req: 0, #pending-token: 10237, cuda graph: True, input throughput (token/s): 20452.30
+[2026-11-29 21:53:32] Prefill batch, #new-seq: 1, #new-token: 8192, #cached-token: 0, full token usage: 0.22, mamba usage: 0.03, #running-req: 2, #queue-req: 0, #pending-token: 2045, cuda graph: True, input throughput (token/s): 19161.33
+[2026-11-29 21:53:32] Prefill batch, #new-seq: 1, #new-token: 2048, #cached-token: 0, full token usage: 0.22, mamba usage: 0.04, #running-req: 2, #queue-req: 0, #pending-token: 0, cuda graph: True, input throughput (token/s): 15269.39
+[2026-11-29 21:53:32] Decode batch, #running-req: 3, #full token: 164224, full token usage: 0.22, mamba num: 12, mamba usage: 0.03, cuda graph: True, gen throughput (token/s): 34.68, #queue-req: 0
+[2026-11-29 21:53:32] INFO:     127.0.0.1:55460 - "POST /session_hint HTTP/1.1" 200 OK
+[2026-11-29 21:53:32] INFO:     127.0.0.1:40600 - "POST /generate HTTP/1.1" 200 OK
+[2026-11-29 21:53:33] Prefill batch, #new-seq: 1, #new-token: 192, #cached-token: 69184, full token usage: 0.22, mamba usage: 0.03, #running-req: 2, #queue-req: 0, #pending-token: 0, cuda graph: True, input throughput (token/s): 347.58
+[2026-11-29 21:53:33] Decode batch, #running-req: 3, #full token: 164352, full token usage: 0.22, mamba num: 12, mamba usage: 0.03, cuda graph: True, gen throughput (token/s): 181.45, #queue-req: 0
+[2026-11-29 21:53:33] INFO:     127.0.0.1:55460 - "POST /session_hint HTTP/1.1" 200 OK
+[2026-11-29 21:53:33] Decode batch, #running-req: 2, #full token: 112512, full token usage: 0.15, mamba num: 8, mamba usage: 0.02, cuda graph: True, gen throughput (token/s): 215.14, #queue-req: 0
+[2026-11-29 21:53:34] INFO:     127.0.0.1:41550 - "POST /session_hint HTTP/1.1" 200 OK
+[2026-11-29 21:53:34] Decode batch, #running-req: 2, #full token: 112448, full token usage: 0.15, mamba num: 5, mamba usage: 0.01, cuda graph: True, gen throughput (token/s): 170.67, #queue-req: 0
+[2026-11-29 21:53:34] INFO:     127.0.0.1:55460 - "POST /session_hint HTTP/1.1" 200 OK
+[2026-11-29 21:53:34] INFO:     127.0.0.1:46064 - "POST /generate HTTP/1.1" 200 OK
+[2026-11-29 21:53:34] INFO:     127.0.0.1:41550 - "POST /generate HTTP/1.1" 200 OK
+[2026-11-29 21:53:34] Prefill batch, #new-seq: 1, #new-token: 256, #cached-token: 69184, full token usage: 0.15, mamba usage: 0.02, #running-req: 0, #queue-req: 0, #pending-token: 0, cuda graph: True, input throughput (token/s): 158.52
+[2026-11-29 21:53:34] Prefill batch, #new-seq: 1, #new-token: 320, #cached-token: 42944, full token usage: 0.15, mamba usage: 0.02, #running-req: 1, #queue-req: 0, #pending-token: 0, cuda graph: True, input throughput (token/s): 64900.02
+[2026-11-29 21:53:34] Decode batch, #running-req: 2, #full token: 112768, full token usage: 0.15, mamba num: 8, mamba usage: 0.02, cuda graph: True, gen throughput (token/s): 71.03, #queue-req: 0
+[2026-11-29 21:53:35] CMMH_STATS {"loads": 0, "load_bytes_touched": 0, "touch_jobs_done": 0, "touch_busy_s": 0.0, "write_buffer": {"staged_bytes": 8938061824, "bypass_bytes": 0, "flushed_bytes": 6234832896, "forced_flush_bytes": 0, "dropped_bytes": 0, "load_from_buffer_bytes": 0, "load_from_cmmh_bytes": 0, "peak_slots_used": 1597, "occupancy": 0.324}, "warm": {"hints": 20, "pauses": 20, "warms_scheduled": 0, "warms_urgent": 0, "warm_bytes": 0, "warm_done_before_resume": 0, "resumed_while_warming": 0, "resumed_unwarmed": 8, "expired_bytes": 0, "budget_blocked": 0, "outstanding_bytes": 0, "states": {"active": 1, "warm": 3, "resuming": 2}}}
+[2026-11-29 21:53:35] Decode batch, #running-req: 2, #full token: 112832, full token usage: 0.15, mamba num: 8, mamba usage: 0.02, cuda graph: True, gen throughput (token/s): 172.43, #queue-req: 0
+[2026-11-29 21:53:35] Decode batch, #running-req: 2, #full token: 112960, full token usage: 0.15, mamba num: 8, mamba usage: 0.02, cuda graph: True, gen throughput (token/s): 170.87, #queue-req: 0
+[2026-11-29 21:53:35] INFO:     127.0.0.1:40600 - "POST /generate HTTP/1.1" 200 OK
+[2026-11-29 21:53:35] INFO:     127.0.0.1:55460 - "POST /session_hint HTTP/1.1" 200 OK
+[2026-11-29 21:53:36] INFO:     127.0.0.1:46064 - "POST /generate HTTP/1.1" 200 OK
+[2026-11-29 21:53:36] Prefill batch, #new-seq: 1, #new-token: 8192, #cached-token: 49152, full token usage: 0.14, mamba usage: 0.02, #running-req: 2, #queue-req: 0, #pending-token: 1068, cuda graph: True, input throughput (token/s): 4531.00
+[2026-11-29 21:53:36] Prefill batch, #new-seq: 1, #new-token: 1088, #cached-token: 0, full token usage: 0.23, mamba usage: 0.03, #running-req: 2, #queue-req: 0, #pending-token: 0, cuda graph: True, input throughput (token/s): 11164.18
+[2026-11-29 21:53:36] Prefill batch, #new-seq: 1, #new-token: 320, #cached-token: 69248, full token usage: 0.23, mamba usage: 0.03, #running-req: 3, #queue-req: 0, #pending-token: 0, cuda graph: True, input throughput (token/s): 55957.53
+[2026-11-29 21:53:36] INFO:     127.0.0.1:55460 - "POST /session_hint HTTP/1.1" 200 OK
+[2026-11-29 21:53:36] Decode batch, #running-req: 2, #full token: 128128, full token usage: 0.17, mamba num: 8, mamba usage: 0.02, cuda graph: True, gen throughput (token/s): 87.60, #queue-req: 0
+[2026-11-29 21:53:36] INFO:     127.0.0.1:41550 - "POST /generate HTTP/1.1" 200 OK
+[2026-11-29 21:53:37] Prefill batch, #new-seq: 1, #new-token: 2112, #cached-token: 17792, full token usage: 0.20, mamba usage: 0.03, #running-req: 2, #queue-req: 0, #pending-token: 0, cuda graph: True, input throughput (token/s): 3806.04
+[2026-11-29 21:53:37] INFO:     127.0.0.1:55460 - "POST /generate HTTP/1.1" 200 OK
+[2026-11-29 21:53:37] INFO:     127.0.0.1:50450 - "POST /generate HTTP/1.1" 200 OK
+[2026-11-29 21:53:37] Prefill batch, #new-seq: 1, #new-token: 8192, #cached-token: 0, full token usage: 0.22, mamba usage: 0.04, #running-req: 3, #queue-req: 0, #pending-token: 112124, cuda graph: True, input throughput (token/s): 17613.25
+[2026-11-29 21:53:37] Prefill batch, #new-seq: 1, #new-token: 8192, #cached-token: 0, full token usage: 0.24, mamba usage: 0.04, #running-req: 3, #queue-req: 1, #pending-token: 103932, cuda graph: True, input throughput (token/s): 22434.34
+[2026-11-29 21:53:38] Prefill batch, #new-seq: 1, #new-token: 8192, #cached-token: 0, full token usage: 0.25, mamba usage: 0.04, #running-req: 3, #queue-req: 1, #pending-token: 139426, cuda graph: True, input throughput (token/s): 21551.54
+[2026-11-29 21:53:38] Prefill batch, #new-seq: 1, #new-token: 8192, #cached-token: 0, full token usage: 0.26, mamba usage: 0.04, #running-req: 3, #queue-req: 1, #pending-token: 131234, cuda graph: True, input throughput (token/s): 20055.67
+[2026-11-29 21:53:39] Prefill batch, #new-seq: 1, #new-token: 8192, #cached-token: 0, full token usage: 0.27, mamba usage: 0.04, #running-req: 3, #queue-req: 1, #pending-token: 123042, cuda graph: True, input throughput (token/s): 19278.77
+[2026-11-29 21:53:39] Prefill batch, #new-seq: 1, #new-token: 8192, #cached-token: 0, full token usage: 0.28, mamba usage: 0.04, #running-req: 3, #queue-req: 1, #pending-token: 114850, cuda graph: True, input throughput (token/s): 18285.76
+[2026-11-29 21:53:40] Prefill batch, #new-seq: 1, #new-token: 8192, #cached-token: 0, full token usage: 0.29, mamba usage: 0.04, #running-req: 3, #queue-req: 1, #pending-token: 106658, cuda graph: True, input throughput (token/s): 17368.70
+[2026-11-29 21:53:40] Prefill batch, #new-seq: 1, #new-token: 8192, #cached-token: 0, full token usage: 0.30, mamba usage: 0.04, #running-req: 3, #queue-req: 1, #pending-token: 98466, cuda graph: True, input throughput (token/s): 16655.59
+[2026-11-29 21:53:41] Prefill batch, #new-seq: 1, #new-token: 8192, #cached-token: 0, full token usage: 0.31, mamba usage: 0.04, #running-req: 3, #queue-req: 1, #pending-token: 90274, cuda graph: True, input throughput (token/s): 15917.87
+[2026-11-29 21:53:41] Prefill batch, #new-seq: 1, #new-token: 8192, #cached-token: 0, full token usage: 0.32, mamba usage: 0.04, #running-req: 3, #queue-req: 1, #pending-token: 82082, cuda graph: True, input throughput (token/s): 15310.74
+[2026-11-29 21:53:42] Prefill batch, #new-seq: 1, #new-token: 8192, #cached-token: 0, full token usage: 0.34, mamba usage: 0.04, #running-req: 3, #queue-req: 1, #pending-token: 73890, cuda graph: True, input throughput (token/s): 14766.73
+[2026-11-29 21:53:42] Prefill batch, #new-seq: 1, #new-token: 8192, #cached-token: 0, full token usage: 0.35, mamba usage: 0.04, #running-req: 3, #queue-req: 1, #pending-token: 65698, cuda graph: True, input throughput (token/s): 14146.42
+[2026-11-29 21:53:43] Prefill batch, #new-seq: 1, #new-token: 8192, #cached-token: 0, full token usage: 0.36, mamba usage: 0.04, #running-req: 3, #queue-req: 1, #pending-token: 57506, cuda graph: True, input throughput (token/s): 13656.30
+[2026-11-29 21:53:43] INFO:     127.0.0.1:50458 - "POST /generate HTTP/1.1" 200 OK
+[2026-11-29 21:53:43] Prefill batch, #new-seq: 1, #new-token: 8192, #cached-token: 0, full token usage: 0.43, mamba usage: 0.05, #running-req: 3, #queue-req: 0, #pending-token: 49314, cuda graph: True, input throughput (token/s): 13074.59
+[2026-11-29 21:53:44] Prefill batch, #new-seq: 2, #new-token: 6144, #cached-token: 43200, full token usage: 0.44, mamba usage: 0.09, #running-req: 3, #queue-req: 0, #pending-token: 0, cuda graph: True, input throughput (token/s): 6739.01
+[2026-11-29 21:53:44] Prefill batch, #new-seq: 1, #new-token: 8192, #cached-token: 0, full token usage: 0.45, mamba usage: 0.06, #running-req: 5, #queue-req: 0, #pending-token: 12172, cuda graph: True, input throughput (token/s): 264192.89
+[2026-11-29 21:53:45] Prefill batch, #new-seq: 1, #new-token: 8192, #cached-token: 0, full token usage: 0.45, mamba usage: 0.06, #running-req: 5, #queue-req: 0, #pending-token: 3980, cuda graph: True, input throughput (token/s): 23854.48
+[2026-11-29 21:53:45] CMMH_STATS {"loads": 0, "load_bytes_touched": 0, "touch_jobs_done": 0, "touch_busy_s": 0.0, "write_buffer": {"staged_bytes": 13193183232, "bypass_bytes": 0, "flushed_bytes": 8761901056, "forced_flush_bytes": 0, "dropped_bytes": 0, "load_from_buffer_bytes": 0, "load_from_cmmh_bytes": 0, "peak_slots_used": 2158, "occupancy": 0.5269}, "warm": {"hints": 22, "pauses": 22, "warms_scheduled": 0, "warms_urgent": 0, "warm_bytes": 0, "warm_done_before_resume": 0, "resumed_while_warming": 0, "resumed_unwarmed": 9, "expired_bytes": 0, "budget_blocked": 0, "outstanding_bytes": 0, "states": {"active": 1, "warm": 1, "resuming": 4}}}
+[2026-11-29 21:53:45] Prefill batch, #new-seq: 1, #new-token: 4032, #cached-token: 0, full token usage: 0.45, mamba usage: 0.06, #running-req: 5, #queue-req: 0, #pending-token: 0, cuda graph: True, input throughput (token/s): 23253.04
+[2026-11-29 21:53:45] INFO:     127.0.0.1:40600 - "POST /session_hint HTTP/1.1" 200 OK
+[2026-11-29 21:53:45] Decode batch, #running-req: 5, #full token: 274048, full token usage: 0.37, mamba num: 20, mamba usage: 0.05, cuda graph: True, gen throughput (token/s): 16.69, #queue-req: 0
+[2026-11-29 21:53:45] INFO:     127.0.0.1:40600 - "POST /session_hint HTTP/1.1" 200 OK
+[2026-11-29 21:53:46] Decode batch, #running-req: 4, #full token: 254336, full token usage: 0.35, mamba num: 16, mamba usage: 0.04, cuda graph: True, gen throughput (token/s): 284.73, #queue-req: 0
+[2026-11-29 21:53:46] INFO:     127.0.0.1:41550 - "POST /session_hint HTTP/1.1" 200 OK
+[2026-11-29 21:53:46] INFO:     127.0.0.1:40600 - "POST /generate HTTP/1.1" 200 OK
+[2026-11-29 21:53:46] INFO:     127.0.0.1:46064 - "POST /generate HTTP/1.1" 200 OK
+[2026-11-29 21:53:47] Prefill batch, #new-seq: 1, #new-token: 7872, #cached-token: 51584, full token usage: 0.33, mamba usage: 0.04, #running-req: 3, #queue-req: 0, #pending-token: 0, cuda graph: True, input throughput (token/s): 4874.43
+[2026-11-29 21:53:47] Prefill batch, #new-seq: 1, #new-token: 192, #cached-token: 69504, full token usage: 0.43, mamba usage: 0.05, #running-req: 4, #queue-req: 0, #pending-token: 0, cuda graph: True, input throughput (token/s): 3400.45
+[2026-11-29 21:53:47] Decode batch, #running-req: 5, #full token: 313984, full token usage: 0.43, mamba num: 20, mamba usage: 0.05, cuda graph: True, gen throughput (token/s): 148.12, #queue-req: 0
+[2026-11-29 21:53:47] INFO:     127.0.0.1:41550 - "POST /session_hint HTTP/1.1" 200 OK
+[2026-11-29 21:53:47] INFO:     127.0.0.1:55460 - "POST /session_hint HTTP/1.1" 200 OK
+[2026-11-29 21:53:47] INFO:     127.0.0.1:50450 - "POST /session_hint HTTP/1.1" 200 OK
+[2026-11-29 21:53:47] Decode batch, #running-req: 2, #full token: 129280, full token usage: 0.18, mamba num: 8, mamba usage: 0.02, cuda graph: True, gen throughput (token/s): 284.88, #queue-req: 0
+[2026-11-29 21:53:48] Decode batch, #running-req: 2, #full token: 129408, full token usage: 0.18, mamba num: 8, mamba usage: 0.02, cuda graph: True, gen throughput (token/s): 167.56, #queue-req: 0
+[2026-11-29 21:53:48] INFO:     127.0.0.1:50458 - "POST /session_hint HTTP/1.1" 200 OK
+[2026-11-29 21:53:48] INFO:     127.0.0.1:41550 - "POST /generate HTTP/1.1" 200 OK
+[2026-11-29 21:53:48] INFO:     127.0.0.1:55460 - "POST /session_hint HTTP/1.1" 200 OK
+[2026-11-29 21:53:48] Prefill batch, #new-seq: 1, #new-token: 1344, #cached-token: 120320, full token usage: 0.17, mamba usage: 0.01, #running-req: 1, #queue-req: 0, #pending-token: 0, cuda graph: True, input throughput (token/s): 740.67
+[2026-11-29 21:53:48] INFO:     127.0.0.1:50450 - "POST /generate HTTP/1.1" 200 OK
+[2026-11-29 21:53:49] Prefill batch, #new-seq: 1, #new-token: 1600, #cached-token: 20480, full token usage: 0.20, mamba usage: 0.02, #running-req: 1, #queue-req: 0, #pending-token: 0, cuda graph: True, input throughput (token/s): 12293.86
+[2026-11-29 21:53:49] Decode batch, #running-req: 2, #full token: 143744, full token usage: 0.20, mamba num: 8, mamba usage: 0.02, cuda graph: True, gen throughput (token/s): 80.27, #queue-req: 0
+[2026-11-29 21:53:49] INFO:     127.0.0.1:40600 - "POST /generate HTTP/1.1" 200 OK
+[2026-11-29 21:53:49] Prefill batch, #new-seq: 1, #new-token: 2176, #cached-token: 58240, full token usage: 0.28, mamba usage: 0.03, #running-req: 2, #queue-req: 0, #pending-token: 0, cuda graph: True, input throughput (token/s): 3108.96
+[2026-11-29 21:53:49] Decode batch, #running-req: 3, #full token: 204288, full token usage: 0.28, mamba num: 12, mamba usage: 0.03, cuda graph: True, gen throughput (token/s): 131.04, #queue-req: 0
+[2026-11-29 21:53:50] Decode batch, #running-req: 3, #full token: 204416, full token usage: 0.28, mamba num: 12, mamba usage: 0.03, cuda graph: True, gen throughput (token/s): 220.91, #queue-req: 0
+[2026-11-29 21:53:50] INFO:     127.0.0.1:50458 - "POST /generate HTTP/1.1" 200 OK
+[2026-11-29 21:53:50] Prefill batch, #new-seq: 1, #new-token: 1216, #cached-token: 69632, full token usage: 0.37, mamba usage: 0.03, #running-req: 3, #queue-req: 0, #pending-token: 0, cuda graph: True, input throughput (token/s): 1673.45
+[2026-11-29 21:53:50] INFO:     127.0.0.1:46064 - "POST /session_hint HTTP/1.1" 200 OK
+[2026-11-29 21:53:50] INFO:     127.0.0.1:55460 - "POST /generate HTTP/1.1" 200 OK
+[2026-11-29 21:53:50] INFO:     127.0.0.1:50458 - "POST /generate HTTP/1.1" 200 OK
+[2026-11-29 21:53:51] Prefill batch, #new-seq: 1, #new-token: 8192, #cached-token: 0, full token usage: 0.30, mamba usage: 0.04, #running-req: 3, #queue-req: 1, #pending-token: 77119, cuda graph: True, input throughput (token/s): 14021.00
+[2026-11-29 21:53:51] Prefill batch, #new-seq: 1, #new-token: 8192, #cached-token: 0, full token usage: 0.31, mamba usage: 0.04, #running-req: 3, #queue-req: 1, #pending-token: 140023, cuda graph: True, input throughput (token/s): 22473.30
+[2026-11-29 21:53:51] Prefill batch, #new-seq: 1, #new-token: 8192, #cached-token: 0, full token usage: 0.32, mamba usage: 0.04, #running-req: 3, #queue-req: 1, #pending-token: 131831, cuda graph: True, input throughput (token/s): 21295.69
+[2026-11-29 21:53:52] Prefill batch, #new-seq: 1, #new-token: 8192, #cached-token: 0, full token usage: 0.33, mamba usage: 0.04, #running-req: 3, #queue-req: 1, #pending-token: 123639, cuda graph: True, input throughput (token/s): 19746.43
+[2026-11-29 21:53:52] Prefill batch, #new-seq: 1, #new-token: 8192, #cached-token: 0, full token usage: 0.35, mamba usage: 0.04, #running-req: 3, #queue-req: 1, #pending-token: 115447, cuda graph: True, input throughput (token/s): 19423.93
+[2026-11-29 21:53:53] Prefill batch, #new-seq: 1, #new-token: 8192, #cached-token: 0, full token usage: 0.36, mamba usage: 0.04, #running-req: 3, #queue-req: 1, #pending-token: 107255, cuda graph: True, input throughput (token/s): 17991.97
+[2026-11-29 21:53:53] Prefill batch, #new-seq: 1, #new-token: 8192, #cached-token: 0, full token usage: 0.37, mamba usage: 0.04, #running-req: 3, #queue-req: 1, #pending-token: 99063, cuda graph: True, input throughput (token/s): 17230.78
+[2026-11-29 21:53:54] Prefill batch, #new-seq: 1, #new-token: 8192, #cached-token: 0, full token usage: 0.38, mamba usage: 0.04, #running-req: 3, #queue-req: 1, #pending-token: 90871, cuda graph: True, input throughput (token/s): 16405.00
+[2026-11-29 21:53:54] Prefill batch, #new-seq: 1, #new-token: 8192, #cached-token: 0, full token usage: 0.39, mamba usage: 0.04, #running-req: 3, #queue-req: 1, #pending-token: 82679, cuda graph: True, input throughput (token/s): 16073.12
+[2026-11-29 21:53:55] Prefill batch, #new-seq: 1, #new-token: 8192, #cached-token: 0, full token usage: 0.49, mamba usage: 0.05, #running-req: 3, #queue-req: 0, #pending-token: 74487, cuda graph: True, input throughput (token/s): 14989.44
+[2026-11-29 21:53:55] Prefill batch, #new-seq: 2, #new-token: 3712, #cached-token: 70784, full token usage: 0.49, mamba usage: 0.07, #running-req: 3, #queue-req: 0, #pending-token: 0, cuda graph: True, input throughput (token/s): 11394.36
+[2026-11-29 21:53:55] CMMH_STATS {"loads": 0, "load_bytes_touched": 0, "touch_jobs_done": 0, "touch_busy_s": 0.0, "write_buffer": {"staged_bytes": 16879976448, "bypass_bytes": 0, "flushed_bytes": 11309940736, "forced_flush_bytes": 0, "dropped_bytes": 0, "load_from_buffer_bytes": 0, "load_from_cmmh_bytes": 0, "peak_slots_used": 2656, "occupancy": 0.6484}, "warm": {"hints": 31, "pauses": 31, "warms_scheduled": 0, "warms_urgent": 0, "warm_bytes": 0, "warm_done_before_resume": 0, "resumed_while_warming": 0, "resumed_unwarmed": 9, "expired_bytes": 0, "budget_blocked": 0, "outstanding_bytes": 0, "states": {"active": 1, "warm": 1, "paused": 2, "resuming": 4}}}
+[2026-11-29 21:53:55] INFO:     127.0.0.1:41550 - "POST /session_hint HTTP/1.1" 200 OK
+[2026-11-29 21:53:55] INFO:     127.0.0.1:41550 - "POST /session_hint HTTP/1.1" 200 OK
+[2026-11-29 21:53:55] Decode batch, #running-req: 3, #full token: 217024, full token usage: 0.30, mamba num: 12, mamba usage: 0.03, cuda graph: True, gen throughput (token/s): 29.10, #queue-req: 0
+[2026-11-29 21:53:56] Decode batch, #running-req: 3, #full token: 217088, full token usage: 0.30, mamba num: 12, mamba usage: 0.03, cuda graph: True, gen throughput (token/s): 218.27, #queue-req: 0
+[2026-11-29 21:53:56] INFO:     127.0.0.1:50450 - "POST /session_hint HTTP/1.1" 200 OK
+[2026-11-29 21:53:56] INFO:     127.0.0.1:41550 - "POST /generate HTTP/1.1" 200 OK
+[2026-11-29 21:53:56] INFO:     127.0.0.1:40600 - "POST /generate HTTP/1.1" 200 OK
+[2026-11-29 21:53:57] Prefill batch, #new-seq: 1, #new-token: 2432, #cached-token: 58240, full token usage: 0.31, mamba usage: 0.04, #running-req: 2, #queue-req: 0, #pending-token: 0, cuda graph: True, input throughput (token/s): 1395.71
+[2026-11-29 21:53:57] Prefill batch, #new-seq: 1, #new-token: 8192, #cached-token: 0, full token usage: 0.31, mamba usage: 0.04, #running-req: 3, #queue-req: 0, #pending-token: 5465, cuda graph: True, input throughput (token/s): 200594.50
+[2026-11-29 21:53:57] INFO:     127.0.0.1:50450 - "POST /generate HTTP/1.1" 200 OK
+[2026-11-29 21:53:57] Prefill batch, #new-seq: 1, #new-token: 5504, #cached-token: 0, full token usage: 0.31, mamba usage: 0.04, #running-req: 3, #queue-req: 0, #pending-token: 0, cuda graph: True, input throughput (token/s): 23990.90
+[2026-11-29 21:53:57] Prefill batch, #new-seq: 1, #new-token: 8192, #cached-token: 0, full token usage: 0.34, mamba usage: 0.05, #running-req: 4, #queue-req: 0, #pending-token: 11007, cuda graph: True, input throughput (token/s): 21861.82
+[2026-11-29 21:53:58] Prefill batch, #new-seq: 1, #new-token: 8192, #cached-token: 0, full token usage: 0.34, mamba usage: 0.05, #running-req: 4, #queue-req: 0, #pending-token: 2815, cuda graph: True, input throughput (token/s): 22891.71
+[2026-11-29 21:53:58] INFO:     127.0.0.1:38368 - "POST /generate HTTP/1.1" 200 OK
+[2026-11-29 21:53:58] Prefill batch, #new-seq: 1, #new-token: 2816, #cached-token: 0, full token usage: 0.34, mamba usage: 0.05, #running-req: 4, #queue-req: 0, #pending-token: 0, cuda graph: True, input throughput (token/s): 21951.30
+[2026-11-29 21:53:58] Prefill batch, #new-seq: 1, #new-token: 8192, #cached-token: 22016, full token usage: 0.39, mamba usage: 0.06, #running-req: 5, #queue-req: 0, #pending-token: 3180, cuda graph: True, input throughput (token/s): 18863.49
+[2026-11-29 21:53:58] Prefill batch, #new-seq: 1, #new-token: 3200, #cached-token: 0, full token usage: 0.39, mamba usage: 0.06, #running-req: 5, #queue-req: 0, #pending-token: 0, cuda graph: True, input throughput (token/s): 20634.03
+[2026-11-29 21:53:59] Decode batch, #running-req: 6, #full token: 283712, full token usage: 0.39, mamba num: 24, mamba usage: 0.06, cuda graph: True, gen throughput (token/s): 47.73, #queue-req: 0
+[2026-11-29 21:53:59] INFO:     127.0.0.1:50458 - "POST /session_hint HTTP/1.1" 200 OK
+[2026-11-29 21:53:59] INFO:     127.0.0.1:50458 - "POST /session_hint HTTP/1.1" 200 OK
+[2026-11-29 21:53:59] Decode batch, #running-req: 4, #full token: 127232, full token usage: 0.17, mamba num: 16, mamba usage: 0.04, cuda graph: True, gen throughput (token/s): 366.23, #queue-req: 0
+[2026-11-29 21:53:59] INFO:     127.0.0.1:55460 - "POST /generate HTTP/1.1" 200 OK
+[2026-11-29 21:53:59] INFO:     127.0.0.1:50458 - "POST /generate HTTP/1.1" 200 OK
+[2026-11-29 21:53:59] Prefill batch, #new-seq: 1, #new-token: 2112, #cached-token: 85248, full token usage: 0.39, mamba usage: 0.06, #running-req: 4, #queue-req: 0, #pending-token: 0, cuda graph: True, input throughput (token/s): 2011.84
+[2026-11-29 21:53:59] Prefill batch, #new-seq: 1, #new-token: 192, #cached-token: 71040, full token usage: 0.39, mamba usage: 0.06, #running-req: 5, #queue-req: 0, #pending-token: 0, cuda graph: True, input throughput (token/s): 32189.70
+[2026-11-29 21:54:00] Decode batch, #running-req: 6, #full token: 286016, full token usage: 0.39, mamba num: 24, mamba usage: 0.06, cuda graph: True, gen throughput (token/s): 277.14, #queue-req: 0
+[2026-11-29 21:54:00] INFO:     127.0.0.1:41550 - "POST /session_hint HTTP/1.1" 200 OK
+[2026-11-29 21:54:00] INFO:     127.0.0.1:40600 - "POST /session_hint HTTP/1.1" 200 OK
+[2026-11-29 21:54:00] INFO:     127.0.0.1:41550 - "POST /session_hint HTTP/1.1" 200 OK
+[2026-11-29 21:54:00] INFO:     127.0.0.1:40600 - "POST /session_hint HTTP/1.1" 200 OK
+[2026-11-29 21:54:01] Decode batch, #running-req: 2, #full token: 158784, full token usage: 0.22, mamba num: 8, mamba usage: 0.02, cuda graph: True, gen throughput (token/s): 371.75, #queue-req: 0
+[2026-11-29 21:54:01] INFO:     127.0.0.1:50450 - "POST /generate HTTP/1.1" 200 OK
+[2026-11-29 21:54:01] INFO:     127.0.0.1:41550 - "POST /generate HTTP/1.1" 200 OK
+[2026-11-29 21:54:01] Prefill batch, #new-seq: 1, #new-token: 960, #cached-token: 19200, full token usage: 0.24, mamba usage: 0.03, #running-req: 2, #queue-req: 0, #pending-token: 0, cuda graph: True, input throughput (token/s): 701.04
+[2026-11-29 21:54:01] Prefill batch, #new-seq: 1, #new-token: 896, #cached-token: 60288, full token usage: 0.33, mamba usage: 0.04, #running-req: 3, #queue-req: 0, #pending-token: 0, cuda graph: True, input throughput (token/s): 10487.27
+[2026-11-29 21:54:01] Decode batch, #running-req: 4, #full token: 240128, full token usage: 0.33, mamba num: 16, mamba usage: 0.04, cuda graph: True, gen throughput (token/s): 180.18, #queue-req: 0
+[2026-11-29 21:54:01] INFO:     127.0.0.1:38368 - "POST /session_hint HTTP/1.1" 200 OK
+[2026-11-29 21:54:01] INFO:     127.0.0.1:40600 - "POST /session_hint HTTP/1.1" 200 OK
+[2026-11-29 21:54:02] INFO:     127.0.0.1:50458 - "POST /generate HTTP/1.1" 200 OK
+[2026-11-29 21:54:02] INFO:     127.0.0.1:38368 - "POST /generate HTTP/1.1" 200 OK
+[2026-11-29 21:54:02] Prefill batch, #new-seq: 1, #new-token: 192, #cached-token: 71168, full token usage: 0.21, mamba usage: 0.03, #running-req: 2, #queue-req: 0, #pending-token: 0, cuda graph: True, input throughput (token/s): 280.65
+[2026-11-29 21:54:02] INFO:     127.0.0.1:55460 - "POST /generate HTTP/1.1" 200 OK
+[2026-11-29 21:54:02] Prefill batch, #new-seq: 1, #new-token: 3200, #cached-token: 87296, full token usage: 0.33, mamba usage: 0.04, #running-req: 3, #queue-req: 0, #pending-token: 0, cuda graph: True, input throughput (token/s): 13061.52
+[2026-11-29 21:54:02] INFO:     127.0.0.1:40600 - "POST /session_hint HTTP/1.1" 200 OK
+[2026-11-29 21:54:02] Prefill batch, #new-seq: 1, #new-token: 8192, #cached-token: 33344, full token usage: 0.27, mamba usage: 0.04, #running-req: 4, #queue-req: 0, #pending-token: 254, cuda graph: True, input throughput (token/s): 17390.44
+[2026-11-29 21:54:02] Prefill batch, #new-seq: 1, #new-token: 256, #cached-token: 0, full token usage: 0.27, mamba usage: 0.04, #running-req: 4, #queue-req: 0, #pending-token: 0, cuda graph: True, input throughput (token/s): 13994.26
+[2026-11-29 21:54:02] Decode batch, #running-req: 4, #full token: 194688, full token usage: 0.27, mamba num: 16, mamba usage: 0.04, cuda graph: True, gen throughput (token/s): 94.79, #queue-req: 0
+[2026-11-29 21:54:03] Decode batch, #running-req: 4, #full token: 194816, full token usage: 0.27, mamba num: 16, mamba usage: 0.04, cuda graph: True, gen throughput (token/s): 297.89, #queue-req: 0
+[2026-11-29 21:54:03] INFO:     127.0.0.1:38368 - "POST /generate HTTP/1.1" 200 OK
+[2026-11-29 21:54:03] INFO:     127.0.0.1:40600 - "POST /session_hint HTTP/1.1" 200 OK
+[2026-11-29 21:54:03] Prefill batch, #new-seq: 1, #new-token: 320, #cached-token: 90432, full token usage: 0.36, mamba usage: 0.03, #running-req: 3, #queue-req: 0, #pending-token: 0, cuda graph: True, input throughput (token/s): 304.49
+[2026-11-29 21:54:03] INFO:     127.0.0.1:50450 - "POST /session_hint HTTP/1.1" 200 OK
+[2026-11-29 21:54:03] INFO:     127.0.0.1:40600 - "POST /generate HTTP/1.1" 200 OK
+[2026-11-29 21:54:03] INFO:     127.0.0.1:41550 - "POST /session_hint HTTP/1.1" 200 OK
+[2026-11-29 21:54:04] Prefill batch, #new-seq: 1, #new-token: 192, #cached-token: 20224, full token usage: 0.25, mamba usage: 0.03, #running-req: 2, #queue-req: 0, #pending-token: 0, cuda graph: True, input throughput (token/s): 1631.37
+[2026-11-29 21:54:04] Decode batch, #running-req: 3, #full token: 182656, full token usage: 0.25, mamba num: 12, mamba usage: 0.03, cuda graph: True, gen throughput (token/s): 242.33, #queue-req: 0
+[2026-11-29 21:54:04] INFO:     127.0.0.1:50450 - "POST /generate HTTP/1.1" 200 OK
+[2026-11-29 21:54:04] INFO:     127.0.0.1:55460 - "POST /generate HTTP/1.1" 200 OK
+[2026-11-29 21:54:04] INFO:     127.0.0.1:41550 - "POST /generate HTTP/1.1" 200 OK
+[2026-11-29 21:54:04] Prefill batch, #new-seq: 1, #new-token: 8192, #cached-token: 0, full token usage: 0.27, mamba usage: 0.04, #running-req: 3, #queue-req: 0, #pending-token: 94833, cuda graph: True, input throughput (token/s): 15507.37
+[2026-11-29 21:54:04] Prefill batch, #new-seq: 1, #new-token: 8192, #cached-token: 0, full token usage: 0.28, mamba usage: 0.04, #running-req: 3, #queue-req: 2, #pending-token: 86641, cuda graph: True, input throughput (token/s): 22368.96
+[2026-11-29 21:54:05] Prefill batch, #new-seq: 1, #new-token: 8192, #cached-token: 0, full token usage: 0.29, mamba usage: 0.04, #running-req: 3, #queue-req: 2, #pending-token: 160986, cuda graph: True, input throughput (token/s): 21769.50
+[2026-11-29 21:54:05] INFO:     127.0.0.1:48036 - "POST /generate HTTP/1.1" 200 OK
+[2026-11-29 21:54:05] Prefill batch, #new-seq: 1, #new-token: 8192, #cached-token: 0, full token usage: 0.30, mamba usage: 0.04, #running-req: 3, #queue-req: 2, #pending-token: 152794, cuda graph: True, input throughput (token/s): 20303.19
+[2026-11-29 21:54:05] CMMH_STATS {"loads": 0, "load_bytes_touched": 0, "touch_jobs_done": 0, "touch_busy_s": 0.0, "write_buffer": {"staged_bytes": 18874368000, "bypass_bytes": 0, "flushed_bytes": 13868466176, "forced_flush_bytes": 0, "dropped_bytes": 0, "load_from_buffer_bytes": 0, "load_from_cmmh_bytes": 0, "peak_slots_used": 2933, "occupancy": 0.6025}, "warm": {"hints": 46, "pauses": 46, "warms_scheduled": 0, "warms_urgent": 0, "warm_bytes": 0, "warm_done_before_resume": 0, "resumed_while_warming": 0, "resumed_unwarmed": 10, "expired_bytes": 0, "budget_blocked": 0, "outstanding_bytes": 0, "states": {"active": 1, "warm": 2, "paused": 2, "resuming": 6}}}
+[2026-11-29 21:54:06] Prefill batch, #new-seq: 1, #new-token: 8192, #cached-token: 0, full token usage: 0.32, mamba usage: 0.04, #running-req: 3, #queue-req: 3, #pending-token: 144602, cuda graph: True, input throughput (token/s): 18885.98
+[2026-11-29 21:54:06] Prefill batch, #new-seq: 1, #new-token: 8192, #cached-token: 0, full token usage: 0.33, mamba usage: 0.04, #running-req: 3, #queue-req: 3, #pending-token: 179147, cuda graph: True, input throughput (token/s): 18562.68
+[2026-11-29 21:54:07] Prefill batch, #new-seq: 1, #new-token: 8192, #cached-token: 0, full token usage: 0.34, mamba usage: 0.04, #running-req: 3, #queue-req: 3, #pending-token: 170955, cuda graph: True, input throughput (token/s): 17160.84
+[2026-11-29 21:54:07] Prefill batch, #new-seq: 1, #new-token: 8192, #cached-token: 0, full token usage: 0.35, mamba usage: 0.04, #running-req: 3, #queue-req: 3, #pending-token: 162763, cuda graph: True, input throughput (token/s): 16635.03
+[2026-11-29 21:54:08] Prefill batch, #new-seq: 1, #new-token: 8192, #cached-token: 0, full token usage: 0.36, mamba usage: 0.04, #running-req: 3, #queue-req: 3, #pending-token: 154571, cuda graph: True, input throughput (token/s): 15957.66
+[2026-11-29 21:54:08] Prefill batch, #new-seq: 1, #new-token: 8192, #cached-token: 0, full token usage: 0.37, mamba usage: 0.04, #running-req: 3, #queue-req: 3, #pending-token: 146379, cuda graph: True, input throughput (token/s): 15497.15
+[2026-11-29 21:54:09] Prefill batch, #new-seq: 1, #new-token: 8192, #cached-token: 0, full token usage: 0.38, mamba usage: 0.04, #running-req: 3, #queue-req: 3, #pending-token: 138187, cuda graph: True, input throughput (token/s): 14596.77
+[2026-11-29 21:54:09] Prefill batch, #new-seq: 1, #new-token: 8192, #cached-token: 0, full token usage: 0.49, mamba usage: 0.06, #running-req: 3, #queue-req: 1, #pending-token: 129995, cuda graph: True, input throughput (token/s): 13935.19
+[2026-11-29 21:54:10] Prefill batch, #new-seq: 3, #new-token: 8192, #cached-token: 73920, full token usage: 0.56, mamba usage: 0.10, #running-req: 3, #queue-req: 0, #pending-token: 47935, cuda graph: True, input throughput (token/s): 9028.92
+[2026-11-29 21:54:10] Prefill batch, #new-seq: 2, #new-token: 6272, #cached-token: 41728, full token usage: 0.56, mamba usage: 0.07, #running-req: 5, #queue-req: 0, #pending-token: 0, cuda graph: True, input throughput (token/s): 378913.21
+[2026-11-29 21:54:10] INFO:     127.0.0.1:50458 - "POST /session_hint HTTP/1.1" 200 OK
+[2026-11-29 21:54:10] INFO:     127.0.0.1:50458 - "POST /generate HTTP/1.1" 200 OK
+[2026-11-29 21:54:11] INFO:     127.0.0.1:48050 - "POST /generate HTTP/1.1" 200 OK
+[2026-11-29 21:54:11] Prefill batch, #new-seq: 1, #new-token: 8192, #cached-token: 0, full token usage: 0.49, mamba usage: 0.07, #running-req: 6, #queue-req: 0, #pending-token: 41168, cuda graph: True, input throughput (token/s): 13518.67
+[2026-11-29 21:54:11] Prefill batch, #new-seq: 1, #new-token: 8192, #cached-token: 0, full token usage: 0.50, mamba usage: 0.07, #running-req: 6, #queue-req: 1, #pending-token: 32976, cuda graph: True, input throughput (token/s): 22444.81
+[2026-11-29 21:54:12] Prefill batch, #new-seq: 1, #new-token: 8192, #cached-token: 0, full token usage: 0.51, mamba usage: 0.07, #running-req: 6, #queue-req: 1, #pending-token: 96242, cuda graph: True, input throughput (token/s): 20622.09
+[2026-11-29 21:54:12] Prefill batch, #new-seq: 1, #new-token: 8192, #cached-token: 0, full token usage: 0.52, mamba usage: 0.07, #running-req: 6, #queue-req: 1, #pending-token: 88050, cuda graph: True, input throughput (token/s): 20789.30
+[2026-11-29 21:54:12] Prefill batch, #new-seq: 1, #new-token: 8192, #cached-token: 0, full token usage: 0.53, mamba usage: 0.07, #running-req: 6, #queue-req: 1, #pending-token: 79858, cuda graph: True, input throughput (token/s): 18177.08
+[2026-11-29 21:54:13] Prefill batch, #new-seq: 1, #new-token: 8192, #cached-token: 0, full token usage: 0.63, mamba usage: 0.08, #running-req: 6, #queue-req: 0, #pending-token: 71666, cuda graph: True, input throughput (token/s): 18413.70
+[2026-11-29 21:54:13] Prefill batch, #new-seq: 2, #new-token: 448, #cached-token: 71296, full token usage: 0.63, mamba usage: 0.09, #running-req: 6, #queue-req: 0, #pending-token: 0, cuda graph: True, input throughput (token/s): 7373.93
+[2026-11-29 21:54:13] Decode batch, #running-req: 8, #full token: 460672, full token usage: 0.63, mamba num: 32, mamba usage: 0.08, cuda graph: True, gen throughput (token/s): 26.33, #queue-req: 0
+[2026-11-29 21:54:14] Decode batch, #running-req: 8, #full token: 461056, full token usage: 0.63, mamba num: 32, mamba usage: 0.08, cuda graph: True, gen throughput (token/s): 416.19, #queue-req: 0
+[2026-11-29 21:54:14] INFO:     127.0.0.1:50458 - "POST /session_hint HTTP/1.1" 200 OK
+[2026-11-29 21:54:14] INFO:     127.0.0.1:50458 - "POST /generate HTTP/1.1" 200 OK
+[2026-11-29 21:54:14] Prefill batch, #new-seq: 1, #new-token: 768, #cached-token: 49344, full token usage: 0.63, mamba usage: 0.08, #running-req: 7, #queue-req: 0, #pending-token: 0, cuda graph: True, input throughput (token/s): 480.86
+[2026-11-29 21:54:15] INFO:     127.0.0.1:38368 - "POST /session_hint HTTP/1.1" 200 OK
+[2026-11-29 21:54:15] Decode batch, #running-req: 7, #full token: 371200, full token usage: 0.51, mamba num: 28, mamba usage: 0.07, cuda graph: True, gen throughput (token/s): 389.28, #queue-req: 0
+[2026-11-29 21:54:15] INFO:     127.0.0.1:38368 - "POST /session_hint HTTP/1.1" 200 OK
+[2026-11-29 21:54:15] INFO:     127.0.0.1:40600 - "POST /session_hint HTTP/1.1" 200 OK
+[2026-11-29 21:54:15] INFO:     127.0.0.1:38368 - "POST /session_hint HTTP/1.1" 200 OK
+[2026-11-29 21:54:15] INFO:     127.0.0.1:48050 - "POST /session_hint HTTP/1.1" 200 OK
+[2026-11-29 21:54:15] INFO:     127.0.0.1:40600 - "POST /session_hint HTTP/1.1" 200 OK
+[2026-11-29 21:54:15] INFO:     127.0.0.1:50450 - "POST /session_hint HTTP/1.1" 200 OK
+[2026-11-29 21:54:15] INFO:     127.0.0.1:55460 - "POST /generate HTTP/1.1" 200 OK
+[2026-11-29 21:54:15] INFO:     127.0.0.1:41550 - "POST /generate HTTP/1.1" 200 OK
+[2026-11-29 21:54:15] Prefill batch, #new-seq: 1, #new-token: 896, #cached-token: 20480, full token usage: 0.20, mamba usage: 0.03, #running-req: 1, #queue-req: 0, #pending-token: 0, cuda graph: True, input throughput (token/s): 1213.96
+[2026-11-29 21:54:15] CMMH_STATS {"loads": 0, "load_bytes_touched": 0, "touch_jobs_done": 0, "touch_busy_s": 0.0, "write_buffer": {"staged_bytes": 24234688512, "bypass_bytes": 0, "flushed_bytes": 16353591296, "forced_flush_bytes": 587202560, "dropped_bytes": 0, "load_from_buffer_bytes": 0, "load_from_cmmh_bytes": 0, "peak_slots_used": 3993, "occupancy": 0.9175}, "warm": {"hints": 55, "pauses": 55, "warms_scheduled": 0, "warms_urgent": 0, "warm_bytes": 0, "warm_done_before_resume": 0, "resumed_while_warming": 0, "resumed_unwarmed": 11, "expired_bytes": 0, "budget_blocked": 0, "outstanding_bytes": 0, "states": {"active": 1, "warm": 7, "paused": 2, "resuming": 3}}}
+[2026-11-29 21:54:15] Prefill batch, #new-seq: 1, #new-token: 192, #cached-token: 71424, full token usage: 0.20, mamba usage: 0.03, #running-req: 2, #queue-req: 0, #pending-token: 0, cuda graph: True, input throughput (token/s): 36140.36
+[2026-11-29 21:54:15] INFO:     127.0.0.1:48036 - "POST /generate HTTP/1.1" 200 OK
+[2026-11-29 21:54:15] INFO:     127.0.0.1:38368 - "POST /generate HTTP/1.1" 200 OK
+[2026-11-29 21:54:15] INFO:     127.0.0.1:48050 - "POST /generate HTTP/1.1" 200 OK
+[2026-11-29 21:54:16] Prefill batch, #new-seq: 1, #new-token: 3520, #cached-token: 60800, full token usage: 0.28, mamba usage: 0.04, #running-req: 3, #queue-req: 0, #pending-token: 0, cuda graph: True, input throughput (token/s): 10413.64
+[2026-11-29 21:54:16] Decode batch, #running-req: 4, #full token: 330880, full token usage: 0.45, mamba num: 24, mamba usage: 0.06, cuda graph: True, gen throughput (token/s): 166.64, #queue-req: 0
+[2026-11-29 21:54:16] Prefill batch, #new-seq: 2, #new-token: 576, #cached-token: 122816, full token usage: 0.45, mamba usage: 0.06, #running-req: 4, #queue-req: 0, #pending-token: 0, cuda graph: True, input throughput (token/s): 8871.00
+[2026-11-29 21:54:16] INFO:     127.0.0.1:40600 - "POST /generate HTTP/1.1" 200 OK
+[2026-11-29 21:54:16] Prefill batch, #new-seq: 1, #new-token: 512, #cached-token: 90688, full token usage: 0.58, mamba usage: 0.07, #running-req: 6, #queue-req: 0, #pending-token: 0, cuda graph: True, input throughput (token/s): 3080.75
+[2026-11-29 21:54:16] Decode batch, #running-req: 7, #full token: 422464, full token usage: 0.58, mamba num: 28, mamba usage: 0.07, cuda graph: True, gen throughput (token/s): 347.86, #queue-req: 0
+[2026-11-29 21:54:17] INFO:     127.0.0.1:50450 - "POST /generate HTTP/1.1" 200 OK
+[2026-11-29 21:54:17] Prefill batch, #new-seq: 1, #new-token: 1408, #cached-token: 42752, full token usage: 0.64, mamba usage: 0.08, #running-req: 7, #queue-req: 0, #pending-token: 0, cuda graph: True, input throughput (token/s): 1614.10
+[2026-11-29 21:54:17] INFO:     127.0.0.1:38368 - "POST /session_hint HTTP/1.1" 200 OK
+[2026-11-29 21:54:17] INFO:     127.0.0.1:38368 - "POST /generate HTTP/1.1" 200 OK
+[2026-11-29 21:54:17] Prefill batch, #new-seq: 1, #new-token: 384, #cached-token: 19840, full token usage: 0.64, mamba usage: 0.08, #running-req: 7, #queue-req: 0, #pending-token: 0, cuda graph: True, input throughput (token/s): 1597.21
+[2026-11-29 21:54:17] INFO:     127.0.0.1:50458 - "POST /session_hint HTTP/1.1" 200 OK
+[2026-11-29 21:54:17] INFO:     127.0.0.1:57882 - "POST /generate HTTP/1.1" 200 OK
+[2026-11-29 21:54:18] Prefill batch, #new-seq: 1, #new-token: 8192, #cached-token: 0, full token usage: 0.59, mamba usage: 0.08, #running-req: 7, #queue-req: 0, #pending-token: 119635, cuda graph: True, input throughput (token/s): 12088.66
+[2026-11-29 21:54:18] Prefill batch, #new-seq: 1, #new-token: 8192, #cached-token: 0, full token usage: 0.60, mamba usage: 0.08, #running-req: 7, #queue-req: 0, #pending-token: 111443, cuda graph: True, input throughput (token/s): 22112.22
+[2026-11-29 21:54:18] INFO:     127.0.0.1:50458 - "POST /generate HTTP/1.1" 200 OK
+[2026-11-29 21:54:18] Prefill batch, #new-seq: 1, #new-token: 8192, #cached-token: 0, full token usage: 0.61, mamba usage: 0.08, #running-req: 7, #queue-req: 0, #pending-token: 103251, cuda graph: True, input throughput (token/s): 21548.31
+[2026-11-29 21:54:19] Prefill batch, #new-seq: 1, #new-token: 8192, #cached-token: 0, full token usage: 0.62, mamba usage: 0.08, #running-req: 7, #queue-req: 0, #pending-token: 95059, cuda graph: True, input throughput (token/s): 19989.86
+[2026-11-29 21:54:19] Prefill batch, #new-seq: 1, #new-token: 8192, #cached-token: 0, full token usage: 0.63, mamba usage: 0.08, #running-req: 7, #queue-req: 1, #pending-token: 86867, cuda graph: True, input throughput (token/s): 19021.91
+[2026-11-29 21:54:20] Prefill batch, #new-seq: 1, #new-token: 8192, #cached-token: 0, full token usage: 0.65, mamba usage: 0.08, #running-req: 7, #queue-req: 1, #pending-token: 105830, cuda graph: True, input throughput (token/s): 18437.66
+[2026-11-29 21:54:20] Prefill batch, #new-seq: 1, #new-token: 8192, #cached-token: 0, full token usage: 0.66, mamba usage: 0.08, #running-req: 7, #queue-req: 1, #pending-token: 97638, cuda graph: True, input throughput (token/s): 17057.12
+[2026-11-29 21:54:21] Prefill batch, #new-seq: 1, #new-token: 8192, #cached-token: 0, full token usage: 0.67, mamba usage: 0.08, #running-req: 7, #queue-req: 1, #pending-token: 89446, cuda graph: True, input throughput (token/s): 16796.50
+[2026-11-29 21:54:21] Prefill batch, #new-seq: 1, #new-token: 8192, #cached-token: 0, full token usage: 0.68, mamba usage: 0.08, #running-req: 7, #queue-req: 1, #pending-token: 81254, cuda graph: True, input throughput (token/s): 15639.77
+[2026-11-29 21:54:22] Prefill batch, #new-seq: 1, #new-token: 8192, #cached-token: 0, full token usage: 0.69, mamba usage: 0.08, #running-req: 7, #queue-req: 1, #pending-token: 73062, cuda graph: True, input throughput (token/s): 15260.58
+[2026-11-29 21:54:22] Prefill batch, #new-seq: 1, #new-token: 8192, #cached-token: 0, full token usage: 0.70, mamba usage: 0.08, #running-req: 7, #queue-req: 1, #pending-token: 64870, cuda graph: True, input throughput (token/s): 14599.88
+[2026-11-29 21:54:23] Prefill batch, #new-seq: 1, #new-token: 8192, #cached-token: 0, full token usage: 0.71, mamba usage: 0.08, #running-req: 7, #queue-req: 1, #pending-token: 56678, cuda graph: True, input throughput (token/s): 14086.02
+[2026-11-29 21:54:23] Prefill batch, #new-seq: 1, #new-token: 8192, #cached-token: 0, full token usage: 0.72, mamba usage: 0.08, #running-req: 7, #queue-req: 1, #pending-token: 48486, cuda graph: True, input throughput (token/s): 13578.81
+[2026-11-29 21:54:24] INFO:     127.0.0.1:57888 - "POST /generate HTTP/1.1" 200 OK
+[2026-11-29 21:54:24] Prefill batch, #new-seq: 1, #new-token: 8192, #cached-token: 0, full token usage: 0.73, mamba usage: 0.08, #running-req: 7, #queue-req: 1, #pending-token: 40294, cuda graph: True, input throughput (token/s): 13117.07
+[2026-11-29 21:54:25] Prefill batch, #new-seq: 1, #new-token: 8192, #cached-token: 0, full token usage: 0.76, mamba usage: 0.09, #running-req: 7, #queue-req: 1, #pending-token: 32102, cuda graph: True, input throughput (token/s): 12578.74
+[2026-11-29 21:54:27] Prefill batch, #new-seq: 2, #new-token: 8192, #cached-token: 8192, full token usage: 0.77, mamba usage: 0.12, #running-req: 7, #queue-req: 1, #pending-token: 98007, cuda graph: True, input throughput (token/s): 3845.66
+[2026-11-29 21:54:27] CMMH_STATS {"loads": 0, "load_bytes_touched": 0, "touch_jobs_done": 0, "touch_busy_s": 0.0, "write_buffer": {"staged_bytes": 27611103232, "bypass_bytes": 903872512, "flushed_bytes": 19021168640, "forced_flush_bytes": 994050048, "dropped_bytes": 0, "load_from_buffer_bytes": 0, "load_from_cmmh_bytes": 0, "peak_slots_used": 4096, "occupancy": 1.0}, "warm": {"hints": 57, "pauses": 57, "warms_scheduled": 0, "warms_urgent": 0, "warm_bytes": 0, "warm_done_before_resume": 0, "resumed_while_warming": 0, "resumed_unwarmed": 12, "expired_bytes": 0, "budget_blocked": 0, "outstanding_bytes": 0, "states": {"active": 1, "warm": 2, "paused": 2, "resuming": 8}}}
+[2026-11-29 21:54:27] Prefill batch, #new-seq: 1, #new-token: 8192, #cached-token: 0, full token usage: 0.78, mamba usage: 0.09, #running-req: 8, #queue-req: 0, #pending-token: 89815, cuda graph: True, input throughput (token/s): 33837.72
+[2026-11-29 21:54:28] Prefill batch, #new-seq: 2, #new-token: 8192, #cached-token: 0, full token usage: 0.79, mamba usage: 0.10, #running-req: 8, #queue-req: 0, #pending-token: 81668, cuda graph: True, input throughput (token/s): 9352.73
+[2026-11-29 21:54:28] Prefill batch, #new-seq: 1, #new-token: 8192, #cached-token: 0, full token usage: 0.80, mamba usage: 0.10, #running-req: 9, #queue-req: 0, #pending-token: 73476, cuda graph: True, input throughput (token/s): 19113.70
+[2026-11-29 21:54:29] Prefill batch, #new-seq: 1, #new-token: 8192, #cached-token: 0, full token usage: 0.81, mamba usage: 0.10, #running-req: 9, #queue-req: 0, #pending-token: 65284, cuda graph: True, input throughput (token/s): 24287.26
+[2026-11-29 21:54:29] Prefill batch, #new-seq: 1, #new-token: 8192, #cached-token: 0, full token usage: 0.82, mamba usage: 0.10, #running-req: 9, #queue-req: 0, #pending-token: 57092, cuda graph: True, input throughput (token/s): 22590.75
+[2026-11-29 21:54:29] Prefill batch, #new-seq: 1, #new-token: 8192, #cached-token: 0, full token usage: 0.84, mamba usage: 0.10, #running-req: 9, #queue-req: 0, #pending-token: 48900, cuda graph: True, input throughput (token/s): 19315.91
+[2026-11-29 21:54:30] Prefill batch, #new-seq: 1, #new-token: 8192, #cached-token: 0, full token usage: 0.85, mamba usage: 0.10, #running-req: 9, #queue-req: 0, #pending-token: 40708, cuda graph: True, input throughput (token/s): 19124.11
+[2026-11-29 21:54:30] Prefill batch, #new-seq: 1, #new-token: 8192, #cached-token: 0, full token usage: 0.86, mamba usage: 0.10, #running-req: 9, #queue-req: 0, #pending-token: 32516, cuda graph: True, input throughput (token/s): 18176.43
+[2026-11-29 21:54:31] INFO:     127.0.0.1:34420 - "POST /generate HTTP/1.1" 200 OK
+[2026-11-29 21:54:31] Prefill batch, #new-seq: 1, #new-token: 8192, #cached-token: 0, full token usage: 0.87, mamba usage: 0.10, #running-req: 9, #queue-req: 0, #pending-token: 24324, cuda graph: True, input throughput (token/s): 17040.67
+[2026-11-29 21:54:31] Prefill batch, #new-seq: 1, #new-token: 8192, #cached-token: 0, full token usage: 0.88, mamba usage: 0.10, #running-req: 9, #queue-req: 1, #pending-token: 16132, cuda graph: True, input throughput (token/s): 16740.54
+[2026-11-29 21:54:32] Prefill batch, #new-seq: 1, #new-token: 8192, #cached-token: 0, full token usage: 0.89, mamba usage: 0.10, #running-req: 9, #queue-req: 0, #pending-token: 57369, cuda graph: True, input throughput (token/s): 15424.60
+[2026-11-29 21:54:35] Prefill batch, #new-seq: 2, #new-token: 8192, #cached-token: 0, full token usage: 0.90, mamba usage: 0.13, #running-req: 9, #queue-req: 0, #pending-token: 49237, cuda graph: True, input throughput (token/s): 2896.81
+[2026-11-29 21:54:35] Prefill batch, #new-seq: 1, #new-token: 8192, #cached-token: 0, full token usage: 0.91, mamba usage: 0.11, #running-req: 10, #queue-req: 0, #pending-token: 41045, cuda graph: True, input throughput (token/s): 20930.20
+[2026-11-29 21:54:35] Prefill batch, #new-seq: 1, #new-token: 8192, #cached-token: 0, full token usage: 0.92, mamba usage: 0.11, #running-req: 10, #queue-req: 0, #pending-token: 32853, cuda graph: True, input throughput (token/s): 24406.69
+[2026-11-29 21:54:36] Prefill batch, #new-seq: 1, #new-token: 8192, #cached-token: 0, full token usage: 0.94, mamba usage: 0.11, #running-req: 10, #queue-req: 0, #pending-token: 24661, cuda graph: True, input throughput (token/s): 22740.20
+[2026-11-29 21:54:36] Prefill batch, #new-seq: 1, #new-token: 8192, #cached-token: 0, full token usage: 0.95, mamba usage: 0.11, #running-req: 10, #queue-req: 0, #pending-token: 16469, cuda graph: True, input throughput (token/s): 19898.92
+[2026-11-29 21:54:37] Prefill batch, #new-seq: 1, #new-token: 8192, #cached-token: 0, full token usage: 0.96, mamba usage: 0.11, #running-req: 10, #queue-req: 0, #pending-token: 8277, cuda graph: True, input throughput (token/s): 18998.49
+[2026-11-29 21:54:37] Prefill batch, #new-seq: 1, #new-token: 8192, #cached-token: 0, full token usage: 0.96, mamba usage: 0.11, #running-req: 10, #queue-req: 0, #pending-token: 85, cuda graph: True, input throughput (token/s): 18045.91
+[2026-11-29 21:54:37] CMMH_STATS {"loads": 0, "load_bytes_touched": 0, "touch_jobs_done": 0, "touch_busy_s": 0.0, "write_buffer": {"staged_bytes": 29041360896, "bypass_bytes": 2738880512, "flushed_bytes": 20975714304, "forced_flush_bytes": 2799697920, "dropped_bytes": 0, "load_from_buffer_bytes": 0, "load_from_cmmh_bytes": 0, "peak_slots_used": 4096, "occupancy": 0.9683}, "warm": {"hints": 57, "pauses": 57, "warms_scheduled": 0, "warms_urgent": 0, "warm_bytes": 0, "warm_done_before_resume": 0, "resumed_while_warming": 0, "resumed_unwarmed": 12, "expired_bytes": 0, "budget_blocked": 0, "outstanding_bytes": 0, "states": {"active": 1, "warm": 2, "paused": 2, "resuming": 8}}}
+[2026-11-29 21:54:37] INFO:     127.0.0.1:49664 - "POST /generate HTTP/1.1" 200 OK
+[2026-11-29 21:54:39] Prefill batch, #new-seq: 1, #new-token: 128, #cached-token: 0, full token usage: 0.96, mamba usage: 0.12, #running-req: 10, #queue-req: 0, #pending-token: 0, cuda graph: True, input throughput (token/s): 76.90
+[2026-11-29 21:54:39] Decode batch, #running-req: 11, #full token: 703488, full token usage: 0.96, mamba num: 44, mamba usage: 0.11, cuda graph: True, gen throughput (token/s): 13.68, #queue-req: 1
+[2026-11-29 21:54:39] INFO:     127.0.0.1:48036 - "POST /session_hint HTTP/1.1" 200 OK
+[2026-11-29 21:54:39] Prefill batch, #new-seq: 1, #new-token: 8192, #cached-token: 0, full token usage: 0.89, mamba usage: 0.11, #running-req: 10, #queue-req: 0, #pending-token: 32324, cuda graph: True, input throughput (token/s): 13400.24
+[2026-11-29 21:54:40] Prefill batch, #new-seq: 1, #new-token: 8192, #cached-token: 0, full token usage: 0.90, mamba usage: 0.11, #running-req: 10, #queue-req: 0, #pending-token: 24132, cuda graph: True, input throughput (token/s): 22788.30
+[2026-11-29 21:54:40] INFO:     127.0.0.1:48036 - "POST /generate HTTP/1.1" 200 OK
+[2026-11-29 21:54:40] Prefill batch, #new-seq: 1, #new-token: 8192, #cached-token: 0, full token usage: 0.92, mamba usage: 0.11, #running-req: 10, #queue-req: 0, #pending-token: 15940, cuda graph: True, input throughput (token/s): 20668.72
+[2026-11-29 21:54:40] Prefill batch, #new-seq: 1, #new-token: 8192, #cached-token: 0, full token usage: 0.93, mamba usage: 0.11, #running-req: 10, #queue-req: 1, #pending-token: 7748, cuda graph: True, input throughput (token/s): 20560.64
+[2026-11-29 21:54:42] Prefill batch, #new-seq: 1, #new-token: 7808, #cached-token: 0, full token usage: 0.93, mamba usage: 0.11, #running-req: 10, #queue-req: 1, #pending-token: 65852, cuda graph: True, input throughput (token/s): 6615.95
+[2026-11-29 21:54:42] INFO:     127.0.0.1:41550 - "POST /session_hint HTTP/1.1" 200 OK
+[2026-11-29 21:54:43] INFO:     127.0.0.1:41550 - "POST /generate HTTP/1.1" 200 OK
+[2026-11-29 21:54:43] Prefill batch, #new-seq: 1, #new-token: 4544, #cached-token: 61312, full token usage: 0.92, mamba usage: 0.11, #running-req: 10, #queue-req: 0, #pending-token: 0, cuda graph: True, input throughput (token/s): 4791.68
+[2026-11-29 21:54:43] INFO:     127.0.0.1:38368 - "POST /session_hint HTTP/1.1" 200 OK
+[2026-11-29 21:54:43] Prefill batch, #new-seq: 1, #new-token: 192, #cached-token: 71552, full token usage: 0.99, mamba usage: 0.11, #running-req: 10, #queue-req: 0, #pending-token: 0, cuda graph: True, input throughput (token/s): 1163.03
+[2026-11-29 21:54:43] INFO:     127.0.0.1:38368 - "POST /session_hint HTTP/1.1" 200 OK
+[2026-11-29 21:54:43] Decode batch, #running-req: 10, #full token: 704128, full token usage: 0.96, mamba num: 40, mamba usage: 0.10, cuda graph: True, gen throughput (token/s): 99.86, #queue-req: 0
+[2026-11-29 21:54:43] INFO:     127.0.0.1:55460 - "POST /session_hint HTTP/1.1" 200 OK
+[2026-11-29 21:54:43] INFO:     127.0.0.1:38368 - "POST /session_hint HTTP/1.1" 200 OK
+[2026-11-29 21:54:43] INFO:     127.0.0.1:48050 - "POST /generate HTTP/1.1" 200 OK
+[2026-11-29 21:54:44] Prefill batch, #new-seq: 1, #new-token: 512, #cached-token: 21312, full token usage: 0.72, mamba usage: 0.09, #running-req: 8, #queue-req: 0, #pending-token: 0, cuda graph: True, input throughput (token/s): 651.15
+[2026-11-29 21:54:44] INFO:     127.0.0.1:55460 - "POST /generate HTTP/1.1" 200 OK
+[2026-11-29 21:54:44] Prefill batch, #new-seq: 1, #new-token: 1792, #cached-token: 103232, full token usage: 0.87, mamba usage: 0.10, #running-req: 9, #queue-req: 0, #pending-token: 0, cuda graph: True, input throughput (token/s): 4938.55
+[2026-11-29 21:54:44] INFO:     127.0.0.1:40600 - "POST /session_hint HTTP/1.1" 200 OK
+[2026-11-29 21:54:44] Decode batch, #running-req: 9, #full token: 570624, full token usage: 0.78, mamba num: 36, mamba usage: 0.09, cuda graph: True, gen throughput (token/s): 349.96, #queue-req: 0
+[2026-11-29 21:54:44] INFO:     127.0.0.1:38368 - "POST /generate HTTP/1.1" 200 OK
+[2026-11-29 21:54:45] Prefill batch, #new-seq: 1, #new-token: 8192, #cached-token: 0, full token usage: 0.80, mamba usage: 0.10, #running-req: 9, #queue-req: 0, #pending-token: 74011, cuda graph: True, input throughput (token/s): 12673.33
+[2026-11-29 21:54:45] Prefill batch, #new-seq: 1, #new-token: 8192, #cached-token: 0, full token usage: 0.81, mamba usage: 0.10, #running-req: 9, #queue-req: 0, #pending-token: 65819, cuda graph: True, input throughput (token/s): 22069.21
+[2026-11-29 21:54:45] INFO:     127.0.0.1:48036 - "POST /generate HTTP/1.1" 200 OK
+[2026-11-29 21:54:45] INFO:     127.0.0.1:40600 - "POST /generate HTTP/1.1" 200 OK
+[2026-11-29 21:54:45] Prefill batch, #new-seq: 1, #new-token: 8192, #cached-token: 0, full token usage: 0.82, mamba usage: 0.10, #running-req: 9, #queue-req: 0, #pending-token: 57627, cuda graph: True, input throughput (token/s): 21474.69
+[2026-11-29 21:54:46] Prefill batch, #new-seq: 1, #new-token: 8192, #cached-token: 0, full token usage: 0.83, mamba usage: 0.10, #running-req: 9, #queue-req: 2, #pending-token: 49435, cuda graph: True, input throughput (token/s): 20142.13
+[2026-11-29 21:54:46] Prefill batch, #new-seq: 1, #new-token: 8192, #cached-token: 0, full token usage: 0.84, mamba usage: 0.10, #running-req: 9, #queue-req: 2, #pending-token: 200041, cuda graph: True, input throughput (token/s): 19245.01
+[2026-11-29 21:54:47] Prefill batch, #new-seq: 1, #new-token: 8192, #cached-token: 0, full token usage: 0.86, mamba usage: 0.10, #running-req: 9, #queue-req: 2, #pending-token: 191849, cuda graph: True, input throughput (token/s): 18223.95
+[2026-11-29 21:54:47] Prefill batch, #new-seq: 1, #new-token: 8192, #cached-token: 0, full token usage: 0.87, mamba usage: 0.10, #running-req: 9, #queue-req: 2, #pending-token: 183657, cuda graph: True, input throughput (token/s): 16992.12
+[2026-11-29 21:54:47] CMMH_STATS {"loads": 2, "load_bytes_touched": 1348468736, "touch_jobs_done": 2, "touch_busy_s": 0.131294411, "write_buffer": {"staged_bytes": 30477910016, "bypass_bytes": 4477419520, "flushed_bytes": 22944940032, "forced_flush_bytes": 4706009088, "dropped_bytes": 0, "load_from_buffer_bytes": 52428800, "load_from_cmmh_bytes": 1348468736, "peak_slots_used": 4096, "occupancy": 0.8843}, "warm": {"hints": 64, "pauses": 64, "warms_scheduled": 0, "warms_urgent": 0, "warm_bytes": 0, "warm_done_before_resume": 0, "resumed_while_warming": 0, "resumed_unwarmed": 12, "expired_bytes": 0, "budget_blocked": 0, "outstanding_bytes": 0, "states": {"active": 1, "warm": 2, "paused": 3, "resuming": 7}}}
+[2026-11-29 21:54:48] Prefill batch, #new-seq: 1, #new-token: 8192, #cached-token: 0, full token usage: 0.88, mamba usage: 0.10, #running-req: 9, #queue-req: 2, #pending-token: 175465, cuda graph: True, input throughput (token/s): 16689.17
+[2026-11-29 21:54:48] Prefill batch, #new-seq: 1, #new-token: 8192, #cached-token: 0, full token usage: 0.89, mamba usage: 0.10, #running-req: 9, #queue-req: 2, #pending-token: 167273, cuda graph: True, input throughput (token/s): 15821.28
+[2026-11-29 21:54:49] Prefill batch, #new-seq: 1, #new-token: 8192, #cached-token: 0, full token usage: 0.98, mamba usage: 0.11, #running-req: 9, #queue-req: 1, #pending-token: 159081, cuda graph: True, input throughput (token/s): 15121.69
+[2026-11-29 21:54:51] Prefill batch, #new-seq: 2, #new-token: 5888, #cached-token: 61312, full token usage: 0.98, mamba usage: 0.13, #running-req: 9, #queue-req: 1, #pending-token: 91931, cuda graph: True, input throughput (token/s): 3048.58
+[2026-11-29 21:54:51] INFO:     127.0.0.1:50450 - "POST /session_hint HTTP/1.1" 200 OK
+[2026-11-29 21:54:51] INFO:     127.0.0.1:53262 - "POST /generate HTTP/1.1" 200 OK
+[2026-11-29 21:54:51] Decode batch, #running-req: 10, #full token: 675904, full token usage: 0.92, mamba num: 40, mamba usage: 0.10, cuda graph: True, gen throughput (token/s): 56.40, #queue-req: 2
+[2026-11-29 21:54:52] INFO:     127.0.0.1:50450 - "POST /session_hint HTTP/1.1" 200 OK
+[2026-11-29 21:54:52] INFO:     127.0.0.1:57882 - "POST /session_hint HTTP/1.1" 200 OK
+[2026-11-29 21:54:52] INFO:     127.0.0.1:50458 - "POST /session_hint HTTP/1.1" 200 OK
+[2026-11-29 21:54:52] INFO:     127.0.0.1:57888 - "POST /session_hint HTTP/1.1" 200 OK
+[2026-11-29 21:54:52] INFO:     127.0.0.1:34420 - "POST /generate HTTP/1.1" 200 OK
+[2026-11-29 21:54:52] INFO:     127.0.0.1:50450 - "POST /generate HTTP/1.1" 200 OK
+[2026-11-29 21:54:52] INFO:     127.0.0.1:57882 - "POST /generate HTTP/1.1" 200 OK
+[2026-11-29 21:54:52] Prefill batch, #new-seq: 2, #new-token: 8192, #cached-token: 91136, full token usage: 0.68, mamba usage: 0.08, #running-req: 6, #queue-req: 0, #pending-token: 104592, cuda graph: True, input throughput (token/s): 4257.33
+[2026-11-29 21:54:53] Prefill batch, #new-seq: 1, #new-token: 8192, #cached-token: 0, full token usage: 0.86, mamba usage: 0.08, #running-req: 7, #queue-req: 3, #pending-token: 96400, cuda graph: True, input throughput (token/s): 141791.39
+[2026-11-29 21:54:53] Prefill batch, #new-seq: 1, #new-token: 8192, #cached-token: 0, full token usage: 0.87, mamba usage: 0.08, #running-req: 7, #queue-req: 3, #pending-token: 312966, cuda graph: True, input throughput (token/s): 20049.62
+[2026-11-29 21:54:53] Prefill batch, #new-seq: 1, #new-token: 8192, #cached-token: 0, full token usage: 0.71, mamba usage: 0.08, #running-req: 7, #queue-req: 3, #pending-token: 304774, cuda graph: True, input throughput (token/s): 20602.88
+[2026-11-29 21:54:54] Prefill batch, #new-seq: 1, #new-token: 8192, #cached-token: 0, full token usage: 0.72, mamba usage: 0.08, #running-req: 7, #queue-req: 3, #pending-token: 296582, cuda graph: True, input throughput (token/s): 19091.41
+[2026-11-29 21:54:54] Prefill batch, #new-seq: 1, #new-token: 8192, #cached-token: 0, full token usage: 0.73, mamba usage: 0.08, #running-req: 7, #queue-req: 3, #pending-token: 288390, cuda graph: True, input throughput (token/s): 18033.44
+[2026-11-29 21:54:55] Prefill batch, #new-seq: 1, #new-token: 8192, #cached-token: 0, full token usage: 0.74, mamba usage: 0.08, #running-req: 7, #queue-req: 3, #pending-token: 280198, cuda graph: True, input throughput (token/s): 17419.99
+[2026-11-29 21:54:55] Prefill batch, #new-seq: 1, #new-token: 8192, #cached-token: 0, full token usage: 0.75, mamba usage: 0.08, #running-req: 7, #queue-req: 3, #pending-token: 272006, cuda graph: True, input throughput (token/s): 16503.21
+[2026-11-29 21:54:56] Prefill batch, #new-seq: 1, #new-token: 8192, #cached-token: 0, full token usage: 0.77, mamba usage: 0.08, #running-req: 7, #queue-req: 3, #pending-token: 263814, cuda graph: True, input throughput (token/s): 15944.57
+[2026-11-29 21:54:56] INFO:     127.0.0.1:50458 - "POST /generate HTTP/1.1" 200 OK
+[2026-11-29 21:54:56] Prefill batch, #new-seq: 1, #new-token: 8192, #cached-token: 0, full token usage: 0.78, mamba usage: 0.08, #running-req: 7, #queue-req: 3, #pending-token: 255622, cuda graph: True, input throughput (token/s): 15276.07
+[2026-11-29 21:54:57] Prefill batch, #new-seq: 1, #new-token: 8192, #cached-token: 0, full token usage: 0.79, mamba usage: 0.08, #running-req: 7, #queue-req: 4, #pending-token: 247430, cuda graph: True, input throughput (token/s): 14502.35
+[2026-11-29 21:54:57] Prefill batch, #new-seq: 1, #new-token: 8192, #cached-token: 0, full token usage: 0.80, mamba usage: 0.08, #running-req: 7, #queue-req: 4, #pending-token: 281157, cuda graph: True, input throughput (token/s): 14222.98
+[2026-11-29 21:54:57] CMMH_STATS {"loads": 4, "load_bytes_touched": 5838471168, "touch_jobs_done": 4, "touch_busy_s": 0.41207233600000004, "write_buffer": {"staged_bytes": 32132562944, "bypass_bytes": 5540675584, "flushed_bytes": 25230835712, "forced_flush_bytes": 5704253440, "dropped_bytes": 0, "load_from_buffer_bytes": 52428800, "load_from_cmmh_bytes": 5838471168, "peak_slots_used": 4096, "occupancy": 0.8069}, "warm": {"hints": 69, "pauses": 69, "warms_scheduled": 0, "warms_urgent": 0, "warm_bytes": 0, "warm_done_before_resume": 0, "resumed_while_warming": 0, "resumed_unwarmed": 12, "expired_bytes": 0, "budget_blocked": 0, "outstanding_bytes": 0, "states": {"active": 1, "warm": 3, "paused": 3, "resuming": 9}}}
+[2026-11-29 21:54:58] INFO:     127.0.0.1:45896 - "POST /generate HTTP/1.1" 200 OK
+[2026-11-29 21:54:58] Prefill batch, #new-seq: 1, #new-token: 8192, #cached-token: 0, full token usage: 0.98, mamba usage: 0.09, #running-req: 7, #queue-req: 3, #pending-token: 272965, cuda graph: True, input throughput (token/s): 13368.44
+[2026-11-29 21:55:00] Prefill batch, #new-seq: 2, #new-token: 7360, #cached-token: 127808, full token usage: 0.98, mamba usage: 0.12, #running-req: 7, #queue-req: 4, #pending-token: 137873, cuda graph: True, input throughput (token/s): 3034.87
+[2026-11-29 21:55:00] INFO:     127.0.0.1:41550 - "POST /session_hint HTTP/1.1" 200 OK
+[2026-11-29 21:55:01] Prefill batch, #new-seq: 1, #new-token: 1216, #cached-token: 49408, full token usage: 0.95, mamba usage: 0.09, #running-req: 8, #queue-req: 3, #pending-token: 133306, cuda graph: True, input throughput (token/s): 5009.02
+[2026-11-29 21:55:01] INFO:     127.0.0.1:41550 - "POST /generate HTTP/1.1" 200 OK
+[2026-11-29 21:55:01] INFO:     127.0.0.1:49664 - "POST /session_hint HTTP/1.1" 200 OK
+[2026-11-29 21:55:01] INFO:     127.0.0.1:49664 - "POST /generate HTTP/1.1" 200 OK
+[2026-11-29 21:55:01] Prefill batch, #new-seq: 1, #new-token: 1280, #cached-token: 44096, full token usage: 0.96, mamba usage: 0.09, #running-req: 8, #queue-req: 3, #pending-token: 159755, cuda graph: True, input throughput (token/s): 2310.46
+[2026-11-29 21:55:02] INFO:     127.0.0.1:45904 - "POST /generate HTTP/1.1" 200 OK
+[2026-11-29 21:55:02] Decode batch, #running-req: 9, #full token: 705280, full token usage: 0.96, mamba num: 36, mamba usage: 0.09, cuda graph: True, gen throughput (token/s): 35.05, #queue-req: 5
+[2026-11-29 21:55:02] INFO:     127.0.0.1:48050 - "POST /session_hint HTTP/1.1" 200 OK
+[2026-11-29 21:55:03] INFO:     127.0.0.1:48050 - "POST /generate HTTP/1.1" 200 OK
+[2026-11-29 21:55:03] Prefill batch, #new-seq: 1, #new-token: 8192, #cached-token: 27136, full token usage: 0.99, mamba usage: 0.09, #running-req: 8, #queue-req: 4, #pending-token: 248265, cuda graph: True, input throughput (token/s): 4775.82
+[2026-11-29 21:55:03] Prefill batch, #new-seq: 1, #new-token: 6592, #cached-token: 0, full token usage: 0.99, mamba usage: 0.09, #running-req: 8, #queue-req: 5, #pending-token: 241674, cuda graph: True, input throughput (token/s): 19654.09
+[2026-11-29 21:55:04] INFO:     127.0.0.1:55460 - "POST /generate HTTP/1.1" 200 OK
+[2026-11-29 21:55:04] Prefill batch, #new-seq: 1, #new-token: 8192, #cached-token: 0, full token usage: 0.97, mamba usage: 0.09, #running-req: 8, #queue-req: 5, #pending-token: 260933, cuda graph: True, input throughput (token/s): 12718.80
+[2026-11-29 21:55:05] INFO:     127.0.0.1:45912 - "POST /generate HTTP/1.1" 200 OK
+[2026-11-29 21:55:05] Prefill batch, #new-seq: 1, #new-token: 8192, #cached-token: 0, full token usage: 0.98, mamba usage: 0.09, #running-req: 8, #queue-req: 5, #pending-token: 293008, cuda graph: True, input throughput (token/s): 7904.92
+[2026-11-29 21:55:05] Prefill batch, #new-seq: 1, #new-token: 8192, #cached-token: 0, full token usage: 0.89, mamba usage: 0.09, #running-req: 8, #queue-req: 6, #pending-token: 284816, cuda graph: True, input throughput (token/s): 22854.63
+[2026-11-29 21:55:06] Prefill batch, #new-seq: 1, #new-token: 8192, #cached-token: 0, full token usage: 0.90, mamba usage: 0.09, #running-req: 8, #queue-req: 6, #pending-token: 319622, cuda graph: True, input throughput (token/s): 20080.71
+[2026-11-29 21:55:06] Prefill batch, #new-seq: 1, #new-token: 8192, #cached-token: 0, full token usage: 0.91, mamba usage: 0.09, #running-req: 8, #queue-req: 6, #pending-token: 311430, cuda graph: True, input throughput (token/s): 18678.52
+[2026-11-29 21:55:07] Prefill batch, #new-seq: 1, #new-token: 5120, #cached-token: 0, full token usage: 0.91, mamba usage: 0.10, #running-req: 8, #queue-req: 6, #pending-token: 306354, cuda graph: True, input throughput (token/s): 6725.67
+[2026-11-29 21:55:07] Decode batch, #running-req: 9, #full token: 666560, full token usage: 0.91, mamba num: 36, mamba usage: 0.09, cuda graph: True, gen throughput (token/s): 68.88, #queue-req: 6
+[2026-11-29 21:55:07] INFO:     127.0.0.1:38368 - "POST /session_hint HTTP/1.1" 200 OK
+[2026-11-29 21:55:07] INFO:     127.0.0.1:48036 - "POST /session_hint HTTP/1.1" 200 OK
+[2026-11-29 21:55:08] INFO:     127.0.0.1:38368 - "POST /generate HTTP/1.1" 200 OK
+[2026-11-29 21:55:08] INFO:     127.0.0.1:48036 - "POST /generate HTTP/1.1" 200 OK
+[2026-11-29 21:55:08] CMMH_STATS {"loads": 9, "load_bytes_touched": 16018046976, "touch_jobs_done": 9, "touch_busy_s": 1.954795507, "write_buffer": {"staged_bytes": 35737567232, "bypass_bytes": 7702839296, "flushed_bytes": 27325890560, "forced_flush_bytes": 7497318400, "dropped_bytes": 0, "load_from_buffer_bytes": 123731968, "load_from_cmmh_bytes": 16018046976, "peak_slots_used": 4096, "occupancy": 0.9993}, "warm": {"hints": 74, "pauses": 74, "warms_scheduled": 0, "warms_urgent": 0, "warm_bytes": 0, "warm_done_before_resume": 0, "resumed_while_warming": 0, "resumed_unwarmed": 15, "expired_bytes": 0, "budget_blocked": 0, "outstanding_bytes": 0, "states": {"active": 2, "warm": 2, "paused": 3, "resuming": 11}}}
+[2026-11-29 21:55:08] Prefill batch, #new-seq: 3, #new-token: 1280, #cached-token: 194432, full token usage: 0.97, mamba usage: 0.10, #running-req: 7, #queue-req: 5, #pending-token: 110716, cuda graph: True, input throughput (token/s): 1193.38
+[2026-11-29 21:55:09] Decode batch, #running-req: 10, #full token: 713280, full token usage: 0.97, mamba num: 40, mamba usage: 0.10, cuda graph: True, gen throughput (token/s): 221.27, #queue-req: 5
+[2026-11-29 21:55:09] INFO:     127.0.0.1:40600 - "POST /session_hint HTTP/1.1" 200 OK
+[2026-11-29 21:55:09] INFO:     127.0.0.1:53262 - "POST /session_hint HTTP/1.1" 200 OK
+[2026-11-29 21:55:09] INFO:     127.0.0.1:34420 - "POST /session_hint HTTP/1.1" 200 OK
+[2026-11-29 21:55:09] INFO:     127.0.0.1:40600 - "POST /generate HTTP/1.1" 200 OK
+[2026-11-29 21:55:10] INFO:     127.0.0.1:53262 - "POST /generate HTTP/1.1" 200 OK
+[2026-11-29 21:55:11] INFO:     127.0.0.1:34420 - "POST /generate HTTP/1.1" 200 OK
+[2026-11-29 21:55:12] Prefill batch, #new-seq: 1, #new-token: 8192, #cached-token: 19200, full token usage: 0.57, mamba usage: 0.08, #running-req: 7, #queue-req: 3, #pending-token: 234878, cuda graph: True, input throughput (token/s): 1936.11
+[2026-11-29 21:55:13] Prefill batch, #new-seq: 2, #new-token: 8192, #cached-token: 0, full token usage: 0.58, mamba usage: 0.09, #running-req: 7, #queue-req: 6, #pending-token: 226691, cuda graph: True, input throughput (token/s): 27199.70
+[2026-11-29 21:55:13] INFO:     127.0.0.1:60924 - "POST /generate HTTP/1.1" 200 OK
+[2026-11-29 21:55:13] Prefill batch, #new-seq: 1, #new-token: 8192, #cached-token: 0, full token usage: 0.59, mamba usage: 0.09, #running-req: 8, #queue-req: 6, #pending-token: 522077, cuda graph: True, input throughput (token/s): 24364.66
+[2026-11-29 21:55:13] Prefill batch, #new-seq: 1, #new-token: 8192, #cached-token: 0, full token usage: 0.60, mamba usage: 0.09, #running-req: 8, #queue-req: 7, #pending-token: 513885, cuda graph: True, input throughput (token/s): 21183.35
+[2026-11-29 21:55:14] Prefill batch, #new-seq: 1, #new-token: 8192, #cached-token: 0, full token usage: 0.61, mamba usage: 0.09, #running-req: 8, #queue-req: 6, #pending-token: 525969, cuda graph: True, input throughput (token/s): 19562.60
+[2026-11-29 21:55:15] Prefill batch, #new-seq: 2, #new-token: 8192, #cached-token: 0, full token usage: 0.73, mamba usage: 0.11, #running-req: 8, #queue-req: 6, #pending-token: 517830, cuda graph: True, input throughput (token/s): 9191.30
+[2026-11-29 21:55:15] Prefill batch, #new-seq: 1, #new-token: 8192, #cached-token: 0, full token usage: 0.63, mamba usage: 0.10, #running-req: 9, #queue-req: 6, #pending-token: 509638, cuda graph: True, input throughput (token/s): 38367.47
+[2026-11-29 21:55:15] INFO:     127.0.0.1:52464 - "POST /generate HTTP/1.1" 200 OK
+[2026-11-29 21:55:15] Prefill batch, #new-seq: 1, #new-token: 8192, #cached-token: 0, full token usage: 0.64, mamba usage: 0.10, #running-req: 9, #queue-req: 6, #pending-token: 501446, cuda graph: True, input throughput (token/s): 24431.34
+[2026-11-29 21:55:15] Prefill batch, #new-seq: 1, #new-token: 8192, #cached-token: 0, full token usage: 0.66, mamba usage: 0.10, #running-req: 9, #queue-req: 7, #pending-token: 493254, cuda graph: True, input throughput (token/s): 22634.53
+[2026-11-29 21:55:16] Prefill batch, #new-seq: 1, #new-token: 8192, #cached-token: 0, full token usage: 0.67, mamba usage: 0.10, #running-req: 9, #queue-req: 7, #pending-token: 580113, cuda graph: True, input throughput (token/s): 20011.89
+[2026-11-29 21:55:16] Prefill batch, #new-seq: 1, #new-token: 8192, #cached-token: 0, full token usage: 0.88, mamba usage: 0.11, #running-req: 9, #queue-req: 5, #pending-token: 571921, cuda graph: True, input throughput (token/s): 17782.63
+[2026-11-29 21:55:18] INFO:     127.0.0.1:52468 - "POST /generate HTTP/1.1" 200 OK
+[2026-11-29 21:55:18] Prefill batch, #new-seq: 3, #new-token: 5504, #cached-token: 147584, full token usage: 0.88, mamba usage: 0.13, #running-req: 9, #queue-req: 5, #pending-token: 418905, cuda graph: True, input throughput (token/s): 2607.72
+[2026-11-29 21:55:18] CMMH_STATS {"loads": 12, "load_bytes_touched": 20820525056, "touch_jobs_done": 11, "touch_busy_s": 2.689480472, "write_buffer": {"staged_bytes": 37463523328, "bypass_bytes": 8866758656, "flushed_bytes": 28873588736, "forced_flush_bytes": 9045016576, "dropped_bytes": 0, "load_from_buffer_bytes": 786432000, "load_from_cmmh_bytes": 20820525056, "peak_slots_used": 4096, "occupancy": 1.0}, "warm": {"hints": 77, "pauses": 77, "warms_scheduled": 1, "warms_urgent": 0, "warm_bytes": 228589568, "warm_done_before_resume": 1, "resumed_while_warming": 0, "resumed_unwarmed": 15, "expired_bytes": 0, "budget_blocked": 0, "outstanding_bytes": 0, "states": {"active": 2, "warm": 2, "paused": 2, "resuming": 13}}}
+[2026-11-29 21:55:19] INFO:     127.0.0.1:50450 - "POST /session_hint HTTP/1.1" 200 OK
+[2026-11-29 21:55:19] Prefill batch, #new-seq: 1, #new-token: 1088, #cached-token: 128768, full token usage: 0.98, mamba usage: 0.12, #running-req: 11, #queue-req: 5, #pending-token: 326257, cuda graph: True, input throughput (token/s): 2245.19
+[2026-11-29 21:55:19] INFO:     127.0.0.1:50450 - "POST /generate HTTP/1.1" 200 OK
+[2026-11-29 21:55:19] INFO:     127.0.0.1:57882 - "POST /session_hint HTTP/1.1" 200 OK
+[2026-11-29 21:55:19] Decode batch, #running-req: 11, #full token: 676608, full token usage: 0.92, mamba num: 44, mamba usage: 0.11, cuda graph: True, gen throughput (token/s): 40.23, #queue-req: 6
+[2026-11-29 21:55:20] INFO:     127.0.0.1:57882 - "POST /session_hint HTTP/1.1" 200 OK
+[2026-11-29 21:55:20] INFO:     127.0.0.1:45896 - "POST /generate HTTP/1.1" 200 OK
+[2026-11-29 21:55:20] INFO:     127.0.0.1:57882 - "POST /session_hint HTTP/1.1" 200 OK
+[2026-11-29 21:55:21] Prefill batch, #new-seq: 1, #new-token: 704, #cached-token: 111936, full token usage: 0.96, mamba usage: 0.10, #running-req: 9, #queue-req: 6, #pending-token: 312371, cuda graph: True, input throughput (token/s): 396.69
+[2026-11-29 21:55:21] INFO:     127.0.0.1:50458 - "POST /session_hint HTTP/1.1" 200 OK
+[2026-11-29 21:55:21] Decode batch, #running-req: 10, #full token: 629440, full token usage: 0.86, mamba num: 36, mamba usage: 0.09, cuda graph: True, gen throughput (token/s): 294.27, #queue-req: 6
+[2026-11-29 21:55:21] INFO:     127.0.0.1:57882 - "POST /generate HTTP/1.1" 200 OK
+[2026-11-29 21:55:21] Prefill batch, #new-seq: 1, #new-token: 8192, #cached-token: 0, full token usage: 0.91, mamba usage: 0.10, #running-req: 9, #queue-req: 5, #pending-token: 304179, cuda graph: True, input throughput (token/s): 18828.55
+[2026-11-29 21:55:21] Prefill batch, #new-seq: 1, #new-token: 8192, #cached-token: 0, full token usage: 0.92, mamba usage: 0.10, #running-req: 9, #queue-req: 6, #pending-token: 295987, cuda graph: True, input throughput (token/s): 23812.92
+[2026-11-29 21:55:22] Prefill batch, #new-seq: 1, #new-token: 8192, #cached-token: 0, full token usage: 0.90, mamba usage: 0.10, #running-req: 9, #queue-req: 6, #pending-token: 359709, cuda graph: True, input throughput (token/s): 21022.83
+[2026-11-29 21:55:22] Prefill batch, #new-seq: 1, #new-token: 8192, #cached-token: 0, full token usage: 0.91, mamba usage: 0.10, #running-req: 9, #queue-req: 6, #pending-token: 351517, cuda graph: True, input throughput (token/s): 20370.43
+[2026-11-29 21:55:23] Prefill batch, #new-seq: 1, #new-token: 8192, #cached-token: 0, full token usage: 0.92, mamba usage: 0.10, #running-req: 9, #queue-req: 6, #pending-token: 343325, cuda graph: True, input throughput (token/s): 19389.31
+[2026-11-29 21:55:23] Prefill batch, #new-seq: 1, #new-token: 8192, #cached-token: 0, full token usage: 0.94, mamba usage: 0.10, #running-req: 9, #queue-req: 6, #pending-token: 335133, cuda graph: True, input throughput (token/s): 18160.63
+[2026-11-29 21:55:24] Prefill batch, #new-seq: 1, #new-token: 8192, #cached-token: 0, full token usage: 0.97, mamba usage: 0.11, #running-req: 9, #queue-req: 5, #pending-token: 326941, cuda graph: True, input throughput (token/s): 17342.87
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       

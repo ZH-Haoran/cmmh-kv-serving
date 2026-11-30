@@ -36,6 +36,7 @@ import trace_sessions  # noqa: E402
 from serverlib import VOCAB_HI, VOCAB_LO  # noqa: E402
 
 FIELDS = [
+    "slot",
     "session",
     "trace_sid",
     "round",
@@ -55,6 +56,7 @@ FIELDS = [
     "gap_before_s",
     "tool_before",
     "error",
+    "ff",
 ]
 
 
@@ -63,8 +65,17 @@ def parse_args():
     p.add_argument("--url", default="http://127.0.0.1:30111")
     p.add_argument("--trace", default="data/tracelab/syfi_coding_trace.jsonl.gz")
     p.add_argument("--split", default="eval", choices=["eval", "fit", "all"])
-    p.add_argument("--rate", type=float, required=True, help="session arrivals per second")
-    p.add_argument("--num-sessions", type=int, required=True)
+    p.add_argument("--rate", type=float, default=None, help="session arrivals per second (Poisson mode)")
+    p.add_argument("--num-sessions", type=int, default=None)
+    p.add_argument("--slots", type=int, default=None,
+                   help="slot mode: N slots, each replays eval sessions back to back until --duration")
+    p.add_argument("--ramp", type=float, default=60.0, help="slot mode: slot starts spread over this many seconds")
+    p.add_argument("--warmup", type=float, default=0.0, help="recorded in meta; analysis drops rows sent earlier")
+    p.add_argument("--grace", type=float, default=120.0,
+                   help="slot mode: cancel requests still running this long after --duration")
+    p.add_argument("--fast-forward", action="store_true",
+                   help="slot mode: each slot's first session starts at a random round (one prefill of its prefix)")
+    p.add_argument("--sample-interval", type=float, default=5.0, help="slot mode: paused-KV sampling period (s)")
     p.add_argument("--duration", type=float, default=None, help="stop sending new rounds after this many seconds")
     p.add_argument("--seed", type=int, default=0)
     p.add_argument("--token-scale", type=float, default=1.0)
@@ -82,14 +93,14 @@ def parse_args():
     return p.parse_args()
 
 
-def pick_sessions(args):
+def pick_sessions(args, limit=None):
     sessions = trace_sessions.load(args.trace)
     if args.split != "all":
         sessions = [s for s in sessions if trace_sessions.split_of(s["sid"]) == args.split]
     sessions = [s for s in sessions if len(s["rounds"]) >= args.min_rounds]
     rng = random.Random(args.seed)
     rng.shuffle(sessions)
-    return sessions[: args.num_sessions]
+    return sessions[:limit] if limit else sessions
 
 
 def scaled(n, args):
@@ -139,13 +150,30 @@ async def hint(http, url, session_id, event, tool=None, expected=None):
             raise RuntimeError(f"session_hint {r.status}: {await r.text()}")
 
 
-async def run_session(i, sess, args, http, writer, t_start, stats):
-    rng = random.Random(f"{args.seed}:{sess['sid']}")
+async def _sleep_until_deadline(seconds, args, t_start):
+    """Sleep; False if --duration passes first (the round would start after it)."""
+    if args.duration is not None and time.time() + seconds > t_start + args.duration:
+        await asyncio.sleep(max(0.0, t_start + args.duration - time.time()))
+        return False
+    await asyncio.sleep(seconds)
+    return True
+
+
+async def run_session(i, sess, args, http, writer, t_start, stats, slot="", live=None, start_round=0):
+    rng = random.Random(f"{args.seed}:{sess['sid']}:{i}")
     session_id = f"s{i}"
+    st = dict(state="active", tokens=0, since=time.time())
+    if live is not None:
+        live[session_id] = st
     context = []
     gap_before, tool_before = None, None
     rounds = sess["rounds"][: args.max_rounds] if args.max_rounds else sess["rounds"]
     for k, rd in enumerate(rounds):
+        if k < start_round:
+            continue
+        ff = k == start_round and k > 0
+        if ff:  # the skipped rounds' context, as random tokens
+            context = [rng.randrange(VOCAB_LO, VOCAB_HI) for _ in range(scaled(rd["prefix"], args))]
         if args.duration is not None and time.time() - t_start > args.duration:
             break
         reuse = min(len(context), scaled(rd["prefix"], args)) if k > 0 else 0
@@ -159,9 +187,10 @@ async def run_session(i, sess, args, http, writer, t_start, stats):
         if len(ids) + out_n > args.max_context:
             stats["truncated"] += 1
             break
-        row = dict(session=session_id, trace_sid=sess["sid"], round=k, prompt_tokens=len(ids),
+        st.update(state="active", tokens=len(ids), since=time.time())
+        row = dict(slot=slot, session=session_id, trace_sid=sess["sid"], round=k, prompt_tokens=len(ids),
                    reused_tokens=reuse, new_tokens=new, output_tokens=out_n,
-                   gap_before_s=gap_before, tool_before=tool_before, error="")
+                   gap_before_s=gap_before, tool_before=tool_before, error="", ff=int(ff))
         try:
             t0, t1, t2, meta, out = await generate(http, args.url, ids, session_id, out_n)
         except Exception as e:  # keep the run going; the row records it
@@ -184,25 +213,96 @@ async def run_session(i, sess, args, http, writer, t_start, stats):
         if rd["gap_s"] is None:
             break
         gap = rd["gap_s"] if args.max_gap is None else min(rd["gap_s"], args.max_gap)
+        stats["gaps"] += 1
+        stats["gaps_capped"] += int(args.max_gap is not None and rd["gap_s"] > args.max_gap)
         gap *= args.time_scale
+        st.update(state="paused", tokens=len(context), since=time.time())
         if not args.no_hints:
             await hint(http, args.url, session_id, "pause", rd["tool"], gap)
         lead = args.tool_done_lead
         if lead is not None and not args.no_hints and gap > lead:
-            await asyncio.sleep(gap - lead)
+            if not await _sleep_until_deadline(gap - lead, args, t_start):
+                break
             await hint(http, args.url, session_id, "tool_done", rd["tool"])
-            await asyncio.sleep(lead)
-        else:
-            await asyncio.sleep(gap)
+            if not await _sleep_until_deadline(lead, args, t_start):
+                break
+        elif not await _sleep_until_deadline(gap, args, t_start):
+            break
         gap_before, tool_before = round(gap, 4), rd["tool"]
+    if live is not None:
+        live.pop(session_id, None)
     stats["sessions_done"] += 1
 
 
-async def main_async(args):
+async def run_slot(j, sessions, args, http, writer, t_start, stats, live, used):
+    await asyncio.sleep(j * args.ramp / args.slots)
+    k = j
+    rng = random.Random(f"{args.seed}:slot{j}")
+    while time.time() - t_start < args.duration:
+        sess = sessions[k % len(sessions)]
+        used.append(sess["sid"])
+        start = 0
+        if args.fast_forward and k == j:
+            n = min(len(sess["rounds"]), args.max_rounds or len(sess["rounds"]))
+            fits = [r for r in range(n) if scaled(sess["rounds"][r]["prefix"], args) + scaled(sess["rounds"][r]["new"], args)
+                    + min(max(1, sess["rounds"][r]["output"]), args.max_output or 1 << 30) <= args.max_context]
+            start = rng.choice(fits) if fits else 0
+        await run_session(f"{j}_{k // args.slots}", sess, args, http, writer, t_start, stats, slot=j, live=live,
+                          start_round=start)
+        k += args.slots
+
+
+async def sample_paused(path, args, t_start, live):
+    with open(path, "w", newline="") as fh:
+        w = csv.writer(fh)
+        w.writerow(["t", "n_paused", "paused_tokens", "paused5_tokens", "n_active", "active_tokens"])
+        while True:
+            now = time.time()
+            p = [v for v in live.values() if v["state"] == "paused"]
+            a = [v for v in live.values() if v["state"] == "active"]
+            w.writerow([round(now - t_start, 1), len(p), sum(v["tokens"] for v in p),
+                        sum(v["tokens"] for v in p if now - v["since"] >= 5.0), len(a), sum(v["tokens"] for v in a)])
+            fh.flush()
+            await asyncio.sleep(args.sample_interval)
+
+
+async def main_slots(args):
     sessions = pick_sessions(args)
     os.makedirs(args.out, exist_ok=True)
     writer = Writer(os.path.join(args.out, f"{args.tag}.csv"))
-    stats = dict(requests=0, errors=0, truncated=0, sessions_done=0)
+    stats = dict(requests=0, errors=0, truncated=0, sessions_done=0, gaps=0, gaps_capped=0)
+    live, used = {}, []
+    timeout = aiohttp.ClientTimeout(total=None, sock_read=3600)
+    async with aiohttp.ClientSession(timeout=timeout, connector=aiohttp.TCPConnector(limit=0)) as http:
+        t_start = time.time()
+        sampler = asyncio.create_task(sample_paused(os.path.join(args.out, f"paused_{args.tag}.csv"), args, t_start, live))
+        tasks = [asyncio.create_task(run_slot(j, sessions, args, http, writer, t_start, stats, live, used))
+                 for j in range(args.slots)]
+        done, pending = await asyncio.wait(tasks, timeout=args.duration + args.grace)
+        for t in pending:
+            t.cancel()
+        stats["cancelled_slots"] = len(pending)
+        await asyncio.gather(*pending, return_exceptions=True)
+        sampler.cancel()
+        wall = time.time() - t_start
+    meta = dict(argv=sys.argv, args=vars(args), trace_sha256=trace_sessions.sha256_file(args.trace),
+                sessions=used, wall_s=round(wall, 3), **stats)
+    with open(os.path.join(args.out, f"meta_replay_{args.tag}.json"), "w") as f:
+        json.dump(meta, f, indent=1)
+    print(json.dumps({k: v for k, v in meta.items() if k not in ("sessions", "argv", "args")}))
+
+
+async def main_async(args):
+    if args.slots is not None:
+        if args.duration is None:
+            raise SystemExit("--slots needs --duration")
+        return await main_slots(args)
+    if args.rate is None or args.num_sessions is None:
+        raise SystemExit("Poisson mode needs --rate and --num-sessions")
+    sessions = pick_sessions(args, args.num_sessions)
+    os.makedirs(args.out, exist_ok=True)
+    writer = Writer(os.path.join(args.out, f"{args.tag}.csv"))
+    stats = dict(requests=0, errors=0, truncated=0, sessions_done=0, gaps=0, gaps_capped=0)
     rng = random.Random(args.seed)
     timeout = aiohttp.ClientTimeout(total=None, sock_read=3600)
     async with aiohttp.ClientSession(timeout=timeout, connector=aiohttp.TCPConnector(limit=0)) as http:
