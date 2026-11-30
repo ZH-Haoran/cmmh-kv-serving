@@ -9,7 +9,7 @@ GDN state in DDR, attention KV on CMM-H, and a scheduler that orders all CMM-H t
 so resumes find their KV in the CMM-H device cache. Host-side only; unmodified device.
 
 ## Facts the design relies on (gnr2, 2026-11-29)
-- In-cache GPU read ~25-28 GB/s (copy engine / `direct`); cold ~2 GB/s (CPU touch-ahead, no recent writes),
+- Device cache ~64 GiB, LRU-like (retention check). In-cache GPU read ~25-28 GB/s (copy engine / `direct`); cold ~2 GB/s (CPU touch-ahead, no recent writes),
   ~1 GB/s for up to ~55 min after a 32 GiB write. GPU reading cold CMM-H itself: 0.23-0.63 GB/s.
 - `kernel` backend (page_first) reads in-cache CMM-H at only 8.4 GB/s -> use `direct` + page_first_direct.
 - Break-even vs recompute: 0.5-1.0 GB/s (M1). Resume is load-bound, not compute-bound.
@@ -42,7 +42,7 @@ Predictors (selectable): `oracle` (true tool duration from the trace), `quantile
 - Touch-ahead library (`feat/touch-ahead`): `warm(ptr, nbytes, threads)`, `wait`, `copy_with_lookahead`.
 
 ## Defaults (change if justified; record the reason in the results README)
-- Warm budget C = 16 GiB until the retention test sets it; warm rate W = 2 GB/s; lead = bytes / W + 2 s.
+- Warm budget C = 32 GiB (retention test: effective device cache ~64 GiB, take half; was 16 GiB); warm rate W = 2 GB/s (measured 2.21); lead = bytes / W + 2 s.
 - Flush cap R = 0.25 GB/s (eval sweeps 0.1 / 0.25 / 0.5). DDR total <= 24 GB (state 16 + buffer 8).
 - Touch-ahead: 32 threads pinned to node 0.
 - All features behind default-off flags; upstream default behavior unchanged.
@@ -51,8 +51,8 @@ Predictors (selectable): `oracle` (true tool duration from the trace), `quantile
 1. Done: `cmmh/main` = `f32f059f8c` has the per-pool NUMA and size flags, the touch-ahead library (`mem_cache/cmmh/`), and the debug layer-load trace (`SGLANG_HICACHE_LAYER_LOAD_TRACE`).
 2. Done: `feat/touch-ahead-load` = `0109e66fab`. `--cmmh-touch-threads N --cmmh-touch-cpu-node 0`.
 3. Done: `feat/write-buffer` = `d434a957cf` (on top of 2). `--cmmh-write-buffer-size 8 --cmmh-flush-rate 0.25 --cmmh-write-buffer-numa-node 0`.
-4. Done: `feat/session-warm` = `64b7c06252` (on top of 3). `POST /session_hint`; `--cmmh-warm-predictor {oracle,quantile,reactive}`,
-   `--cmmh-warm-budget 16 --cmmh-warm-rate 2 --cmmh-warm-lead-extra 2 --cmmh-warm-expire 30 --cmmh-warm-quantile-table configs/tool_gap_p50.json`.
+4. Done: `feat/session-warm` = `64b7c06252` (on top of 3); `cmmh/main` = `0bd64b9079` adds the C = 32 GiB default. `POST /session_hint`; `--cmmh-warm-predictor {oracle,quantile,reactive}`,
+   `--cmmh-warm-budget 32 --cmmh-warm-rate 2 --cmmh-warm-lead-extra 2 --cmmh-warm-expire 30 --cmmh-warm-quantile-table configs/tool_gap_p50.json`.
 5. Done: this repo `replay/` (`agent_replay.py`, `trace_sessions.py`, `build_tool_table.py`; see `replay/README.md`).
 
 All `--cmmh-*` flags default off; with none set no runtime is attached and upstream behavior is unchanged.
@@ -79,7 +79,18 @@ All `--cmmh-*` flags default off; with none set no runtime is attached and upstr
 - Experiment caveat: the host pools are anonymous `MAP_POPULATE` mappings, so every server start zero-fills the
   whole KV pool on CMM-H (`--hicache-size` GB of writes), which puts the device in its post-write slow state.
 
-## Bring-up checks (before evaluation)
+## Bring-up checks (before evaluation): done 2026-11-29
+- Retention (`results/20261129_retention_64b7c06_gnr2-cmmh-node1`): warmed X GiB is fully kept while X + other
+  traffic <= 48 GiB, 97% at 64 GiB, gone at >= 72 GiB (LRU-like; writes count like reads); idle 300 s loses nothing.
+  -> C = 32 GiB; lead unchanged (time does not evict, only traffic does).
+- Two-point M3 (`results/20261129_m3cmmh_64b7c06_qwen35-9b-pf64-n32k128k-m1k`), TTFT ms at m = 1k:
+  32k: GPU 65, warm 118, cold 551 (no touch-ahead 5071), recompute 1563;
+  128k: GPU 123, warm 220, cold 2201 (no touch-ahead 20110), recompute 8302. Cold load 2.0 GB/s with touch-ahead,
+  0.21 without. Outputs identical to the GPU condition.
+- Unit tests: `test/registered/unit/mem_cache/test_cmmh_{touch_ahead,kv_ranges,write_buffer,session_warm}.py`
+  (CPU-only except one CUDA stream-wait case, skipped without CUDA).
+
+Original plan of the checks:
 - Retention: warm X in {8, 16, 24, 32} GiB, apply Y GiB of other traffic (reads / writes), measure the fraction still
   in cache by timing. Sets C and the lead time.
 - Two-point M3 on CMM-H (`direct`): n in {32k, 128k}, m = 1k; warm = right after eviction, cold = after streaming

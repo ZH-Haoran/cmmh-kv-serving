@@ -34,7 +34,7 @@ State reuse is exact-match only (checkpoint at the reuse position), unlike KV.
 ## CMM-H facts (gnr2 re-check 2026-11-29; current device state)
 | Regime | Numbers |
 |---|---|
-| In-cache read | CPU 16-25 GB/s; GPU copy engine 28 GB/s, `direct` (page_first_direct) 25.5 GB/s, `kernel` (page_first) 8.4 GB/s. Effective cache 24-32 GiB (midterm, not re-measured); 4 KiB blocks, 8-way, write-back |
+| In-cache read | CPU 16-25 GB/s; GPU copy engine 28 GB/s, `direct` (page_first_direct) 25.5 GB/s, `kernel` (page_first) 8.4 GB/s. Effective cache ~64 GiB (gnr2 retention probe 2026-11-29; midterm said 24-32), LRU-like, writes occupy it too; idle data is not dropped (300 s); 4 KiB blocks, 8-way, write-back |
 | Cold read (NAND) | CPU touch-ahead 32 threads ~2.1 GB/s with no recent writes, ~1 GB/s after writes; GPU reading cold data itself 0.23-0.63 GB/s, with CPU touch-ahead ahead of it 2.19 GB/s |
 | Write | after a 32 GiB write, reads stay ~1 GB/s for ~55 min; M2 (janux): 0.085 GB/s of writes halves the median resume read bandwidth |
 

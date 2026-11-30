@@ -1,0 +1,48 @@
+[18:50:35] {"step": "fill", "region": "warm", "gib": 32, "gbps": 5.936, "node": 1, "t": 5.8}
+[18:51:50] {"step": "fill", "region": "read", "gib": 64, "gbps": 0.925, "node": 1, "t": 80.1}
+[18:52:39] {"step": "fill", "region": "write", "gib": 32, "gbps": 0.701, "node": 1, "t": 129.1}
+[18:55:07] {"step": "fill", "region": "reset", "gib": 96, "gbps": 0.697, "node": 1, "t": 277.1}
+[18:55:10] {"step": "fill", "region": "calib", "gib": 2, "gbps": 0.699, "node": 1, "t": 280.2}
+[18:56:52] {"step": "calibrate", "hit_p50_us": 0.3, "hit_p99_us": 1.021, "miss_p50_us": 47.835, "miss_p10_us": 0.023, "threshold_us": 3.788205379859967, "miss_frac_of_cold": 0.7390251159667969, "hit_frac_of_warm": 0.9995613098144531, "t": 382.0}
+[18:57:42] X=8 read Y=0: retained 1.000 (first q 0.999, last q 1.000) warm 2.21 GB/s
+[18:58:37] X=8 read Y=8: retained 0.999 (first q 0.999, last q 1.000) warm 2.21 GB/s
+[18:59:35] X=8 read Y=16: retained 0.999 (first q 0.999, last q 0.999) warm 2.21 GB/s
+[19:00:42] X=8 read Y=32: retained 0.999 (first q 0.999, last q 0.999) warm 2.21 GB/s
+[19:02:04] X=8 read Y=64: retained 0.055 (first q 0.060, last q 0.059) warm 2.21 GB/s
+[19:03:08] X=8 write Y=8: retained 0.999 (first q 0.999, last q 0.998) warm 2.20 GB/s
+[19:04:38] X=8 write Y=16: retained 0.999 (first q 0.999, last q 0.999) warm 2.21 GB/s
+[19:06:44] X=8 write Y=32: retained 0.999 (first q 0.999, last q 0.999) warm 2.21 GB/s
+[19:09:14] X=8 idle Y=60: retained 0.999 (first q 0.999, last q 0.998) warm 2.21 GB/s
+[19:15:04] X=8 idle Y=300: retained 0.999 (first q 0.999, last q 0.998) warm 2.21 GB/s
+[19:15:59] X=16 read Y=0: retained 0.999 (first q 0.999, last q 0.999) warm 2.21 GB/s
+[19:16:57] X=16 read Y=8: retained 0.999 (first q 0.999, last q 1.000) warm 2.21 GB/s
+[19:18:00] X=16 read Y=16: retained 0.999 (first q 0.999, last q 1.000) warm 2.21 GB/s
+[19:19:10] X=16 read Y=32: retained 0.999 (first q 0.999, last q 0.999) warm 2.21 GB/s
+[19:20:37] X=16 read Y=64: retained 0.023 (first q 0.008, last q 0.032) warm 2.21 GB/s
+[19:21:46] X=16 write Y=8: retained 0.999 (first q 0.999, last q 0.999) warm 2.22 GB/s
+[19:23:19] X=16 write Y=16: retained 0.999 (first q 0.999, last q 0.999) warm 2.21 GB/s
+[19:25:30] X=16 write Y=32: retained 0.999 (first q 0.999, last q 0.999) warm 2.21 GB/s
+[19:28:03] X=16 idle Y=60: retained 0.999 (first q 0.999, last q 0.999) warm 2.21 GB/s
+[19:33:57] X=16 idle Y=300: retained 0.999 (first q 0.999, last q 0.999) warm 2.21 GB/s
+[19:34:56] X=24 read Y=0: retained 1.000 (first q 1.000, last q 1.000) warm 2.21 GB/s
+[19:35:58] X=24 read Y=8: retained 1.000 (first q 0.999, last q 1.000) warm 2.21 GB/s
+[19:37:05] X=24 read Y=16: retained 1.000 (first q 1.000, last q 1.000) warm 2.21 GB/s
+[19:38:19] X=24 read Y=32: retained 0.990 (first q 0.984, last q 0.993) warm 2.21 GB/s
+[19:39:50] X=24 read Y=64: retained 0.009 (first q 0.000, last q 0.022) warm 2.21 GB/s
+[19:41:03] X=24 write Y=8: retained 0.999 (first q 0.999, last q 0.999) warm 2.21 GB/s
+[19:42:40] X=24 write Y=16: retained 0.999 (first q 0.999, last q 0.999) warm 2.21 GB/s
+[19:44:55] X=24 write Y=32: retained 0.996 (first q 0.994, last q 0.997) warm 2.22 GB/s
+[19:47:32] X=24 idle Y=60: retained 0.999 (first q 0.999, last q 0.999) warm 2.22 GB/s
+[19:53:30] X=24 idle Y=300: retained 0.999 (first q 0.999, last q 0.999) warm 2.21 GB/s
+[19:54:33] X=32 read Y=0: retained 0.999 (first q 0.999, last q 0.999) warm 2.21 GB/s
+[19:55:39] X=32 read Y=8: retained 1.000 (first q 1.000, last q 1.000) warm 2.21 GB/s
+[19:56:50] X=32 read Y=16: retained 0.999 (first q 0.999, last q 0.999) warm 2.21 GB/s
+[19:58:08] X=32 read Y=32: retained 0.971 (first q 0.924, last q 0.999) warm 2.21 GB/s
+[19:59:44] X=32 read Y=64: retained 0.002 (first q 0.000, last q 0.009) warm 2.21 GB/s
+[20:01:01] X=32 write Y=8: retained 0.999 (first q 0.999, last q 0.999) warm 2.21 GB/s
+[20:02:41] X=32 write Y=16: retained 0.999 (first q 0.999, last q 0.999) warm 2.21 GB/s
+[20:05:00] X=32 write Y=32: retained 0.954 (first q 0.889, last q 0.995) warm 2.21 GB/s
+[20:07:41] X=32 idle Y=60: retained 0.999 (first q 0.999, last q 0.999) warm 2.21 GB/s
+[20:13:44] X=32 idle Y=300: retained 0.999 (first q 0.999, last q 0.999) warm 2.21 GB/s
+[20:14:31] {"step": "calibrate", "hit_p50_us": 0.296, "hit_p99_us": 1.058, "miss_p50_us": 47.6445, "miss_p10_us": 0.023, "threshold_us": 3.755365761147641, "miss_frac_of_cold": 0.740081787109375, "hit_frac_of_warm": 0.999481201171875, "t": 5041.8}
+[20:14:31] {"step": "done", "t": 5041.8}
