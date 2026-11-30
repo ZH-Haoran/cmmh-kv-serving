@@ -91,6 +91,36 @@ unwarmed, 17 urgent warms. Top-ups moved 108 GiB, against 661 GiB loaded from CM
 - Implication (not changed tonight): the decision point is wrong for short tool gaps. A warm should trigger on
   eviction from the GPU, or be scheduled from the predicted resume time after eviction, not once at pause time.
 
+## Check after B7: warms happen on the fix
+
+With the fix, B7 (oracle) scheduled 266 warms and 58 top-ups and warmed 598 GiB. In c3 (B6, old rule) it was 10
+warms and 108 GiB. Warmed bytes rose from 16% to 32% of the bytes loaded from CMM-H (1883 GiB in B7).
+172 warms finished before the resume, and 135 resumes arrived while their session was still warming.
+Source: `results/20261130_eval_d5abdd6_B7_N70`, `analysis/warm_breakdown.py --predictor oracle`.
+`resumed_unwarmed` (1221) now also counts sessions whose KV never left the GPU: they stay PAUSED instead of going to a
+0-byte WARM state. Use the client CSV for the split.
+
+Measured resume turns (t = 1200-2100 s) by gap and by where the prefix came from (TTFT p50):
+
+| Gap before the resume | From GPU: n, TTFT | From host: n, TTFT |
+|---|---|---|
+| < 2 s | 245, 165 ms | 289, 19.1 s |
+| 2-10 s | 39, 0.67 s | 94, 9.4 s |
+| 10-60 s | 14, 6.4 s | 122, 3.6 s |
+| >= 60 s | 36, 14.6 s | 21, 7.9 s |
+
+- Most host resumes follow gaps under 2 s: the GPU evicts a paused session within ~1 s of its pause. Warming
+  ~2 GiB at ~2 GB/s cannot finish in that time, so these resumes stay slow whatever the predictor. They are
+  the main TTFT cost at this load.
+- Host resumes after 10-60 s gaps (time to warm) are faster than the short-gap ones: 3.6 s vs 19.1 s.
+
 ## Results
 
-(pending)
+Interim (L1, N = 70): `results/eval_summary/L1.md`.
+
+| Config | Turns/min | Resume turns | Resume TTFT p50 | p95 | Paused KV (GiB) | Live KV (GiB) |
+|---|---|---|---|---|---|---|
+| B1 (DDR only, 16+8 GB) | 10.9 | 71 | 155.6 s | 175.3 s | 56 | 151 |
+| B7 (oracle, warm fix) | 58.0 | 244 | 6.8 s | 38.3 s | 111 | 151 |
+
+B1 cannot keep up: with 16 GB of host KV, most prefixes are recomputed, and the queue never drains.
