@@ -1,6 +1,6 @@
 # 02 Phase-3 evaluation results
 
-Status (2026-11-30): **running** on gnr2. B1 done (01:04-01:42). Queue `scripts/gnr2/eval_rest.sh` (unit `cmmh-eval-rest`) from 01:48 on the warm fix: B7, B4, B6, B2, B5, B0, B3, then L2 and sensitivity, deadline 08:40. Plan: `docs/03-evaluation.md`.
+Status (2026-11-30 08:50): **stopped**. Done at L1: B1, B7, B4, B6, B2. The machine crashed a third time during B5 (~05:30, 8 min into the replay) and the queue died with it. Not run: B5, B0, B3, L2, sensitivity. Plan: `docs/03-evaluation.md`.
 Results land in `results/<date>_eval_<sha>_<config>_N<slots>/`; summaries in `results/eval_summary/`.
 
 ## Setup
@@ -121,6 +121,11 @@ Interim (L1, N = 70): `results/eval_summary/L1.md`.
 | Config | Turns/min | Resume turns | Resume TTFT p50 | p95 | Paused KV (GiB) | Live KV (GiB) |
 |---|---|---|---|---|---|---|
 | B1 (DDR only, 16+8 GB) | 10.9 | 71 | 155.6 s | 175.3 s | 56 | 151 |
+| B2 (naive: KV + Mamba on CMM-H) | 3.1 | 22 | 401.3 s | 426.6 s | 31 | 142 |
+| B4 (placement + touch-ahead + write buffer) | 57.7 | 243 | 5.9 s | 37.4 s | 112 | 151 |
+| B6 (quantile, warm fix) | 56.8 | 249 | 6.7 s | 41.1 s | 112 | 151 |
 | B7 (oracle, warm fix) | 58.0 | 244 | 6.8 s | 38.3 s | 111 | 151 |
 
-B1 cannot keep up: with 16 GB of host KV, most prefixes are recomputed, and the queue never drains.
+B1 cannot keep up: with 16 GB of host KV, most prefixes are recomputed, and the queue never drains. B2 is worse
+still. B4, B6 and B7 are within 10% of each other (noise by the plan's rule): at this load warming gives no
+measurable gain over B4, because most slow resumes follow sub-2 s gaps that no warm can cover (see the B7 check).

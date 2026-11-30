@@ -113,3 +113,24 @@ fatal: Could not read from remote repository.
 Please make sure you have the correct access rights
 and the repository exists.
 04:16:24 push failed (agent at /run/user/1028/cmmh-agent.sock?); commits stay local
+git@github.com: Permission denied (publickey).
+fatal: Could not read from remote repository.
+
+Please make sure you have the correct access rights
+and the repository exists.
+git@github.com: Permission denied (publickey).
+fatal: Could not read from remote repository.
+
+Please make sure you have the correct access rights
+and the repository exists.
+git@github.com: Permission denied (publickey).
+fatal: Could not read from remote repository.
+
+Please make sure you have the correct access rights
+and the repository exists.
+git@github.com: Permission denied (publickey).
+fatal: Could not read from remote repository.
+
+Please make sure you have the correct access rights
+and the repository exists.
+05:09:37 push failed (agent at /run/user/1028/cmmh-agent.sock?); commits stay local
