@@ -1,6 +1,6 @@
 # 02 Phase-3 evaluation results
 
-Status (2026-11-30): **running** on gnr2. DDR-only B1, B0 from 01:03 (unit `cmmh-eval-ddr`), then the CMM-H queue `scripts/gnr2/eval_rest.sh` (unit `cmmh-eval-rest`: B7, B4, B6, B2, B5, B3, L2, sensitivity), deadline 08:40. Plan: `docs/03-evaluation.md`.
+Status (2026-11-30): **running** on gnr2. B1 done (01:04-01:42). Queue `scripts/gnr2/eval_rest.sh` (unit `cmmh-eval-rest`) from 01:48 on the warm fix: B7, B4, B6, B2, B5, B0, B3, then L2 and sensitivity, deadline 08:40. Plan: `docs/03-evaluation.md`.
 Results land in `results/<date>_eval_<sha>_<config>_N<slots>/`; summaries in `results/eval_summary/`.
 
 ## Setup
@@ -46,6 +46,20 @@ All measured on gnr2 the same evening; the aborted attempts are kept in `results
    batch for ~2 s (cold CMM-H ~1.4-2 GB/s), so loading, not compute, limits throughput. L1 uses N = 70, k = 10.
 6. Server start (zero-fill of the host pool on CMM-H) takes 5-12 min depending on the device's write state.
 7. The machine crashed twice during CMM-H runs (`last -x`: crash; server logs stop at 21:55:24 and 23:50:29, 2-4 min into the replay ramp; cause unknown, no kernel log access). Three similar runs survived 15-20 min. Runs now go through systemd user units; a run cut by a crash is redone from scratch.
+
+8. **Warm decision point fixed mid-evaluation (sglang `d5abdd6d6f`, branch `feat/warm-on-evict`).** The breakdown
+   below showed a design bug: the warm was decided once at pause time, while the KV was still on the GPU. Now
+   `UnifiedRadixCache._evict` reports GPU evictions; paused sessions are rescanned (at most every 0.5 s), and one with
+   evicted pages that are not in the DDR buffer and not yet warmed becomes warm-eligible. EDF and the budget are
+   unchanged; the lead is from the bytes still to warm. An overdue session (prediction + 2 s passed) releases its
+   budget and is re-predicted from the next quantile of its tool's gap (p50 -> p75 -> p90 -> p99,
+   `configs/tool_gap_q.json` from `replay/build_tool_table.py --max-gap 300`, scaled by k). It is given up only after
+   p99 + `--cmmh-warm-expire`. Oracle gets the eviction trigger (one level), reactive is unchanged. Unit tests:
+   `test_cmmh_session_warm.py` (pause -> evict later -> resume warms before the resume, and others).
+   **B1 ran on `0bd64b9079`; every later run on `d5abdd6d6f`.** For configs without a warm predictor the new hook
+   is a no-op.
+9. B0's first two attempts (01:42) failed with CUDA OOM at server start: I ran GPU unit tests on the same GPU at the
+   time. They are kept in `results/eval_calib/b0_oom/`; B0 is re-run later in the queue.
 
 ## Why pauses got no warm (calibration c3, B6 quantile)
 

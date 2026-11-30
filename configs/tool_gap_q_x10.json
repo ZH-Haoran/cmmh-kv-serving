@@ -1,0 +1,322 @@
+{
+ "max_gap_s": 300.0,
+ "p50_s": {
+  "Agent": 778.62,
+  "AskUserQuestion": 618.76,
+  "Bash": 4.81,
+  "BashOutput": 0.72,
+  "CronCreate": 0.54,
+  "Edit": 1.04,
+  "EnterPlanMode": 0.3,
+  "ExitPlanMode": 923.46,
+  "Glob": 6.91,
+  "Grep": 1.59,
+  "Monitor": 0.56,
+  "Read": 0.52,
+  "ScheduleWakeup": 0.03,
+  "Skill": 17.47,
+  "TaskCreate": 0.93,
+  "TaskList": 0.89,
+  "TaskOutput": 1480.87,
+  "TaskStop": 0.07,
+  "TaskUpdate": 1.0,
+  "TodoWrite": 0.06,
+  "ToolSearch": 0.04,
+  "WebFetch": 96.33,
+  "WebSearch": 282.36,
+  "Write": 1.01,
+  "_default": 4.1,
+  "_user": 1348.35,
+  "apply_patch": 0.56,
+  "close_agent": 0.47,
+  "exec_command": 3.58,
+  "mcp__sequential-thinking__sequentialthinking": 3.59,
+  "request_user_input": 751.6,
+  "shell": 0.0,
+  "shell_command": 0.62,
+  "spawn_agent": 1.13,
+  "update_plan": 0.18,
+  "view_image": 1.82,
+  "wait_agent": 1800.02,
+  "write_stdin": 50.11
+ },
+ "q_s": {
+  "Agent": [
+   778.62,
+   1497.96,
+   3000.0,
+   3000.0
+  ],
+  "AskUserQuestion": [
+   618.76,
+   1562.94,
+   3000.0,
+   3000.0
+  ],
+  "Bash": [
+   4.81,
+   44.0,
+   354.04,
+   3000.0
+  ],
+  "BashOutput": [
+   0.72,
+   0.91,
+   1.09,
+   2.99
+  ],
+  "CronCreate": [
+   0.54,
+   3.89,
+   28.31,
+   100.79
+  ],
+  "Edit": [
+   1.04,
+   2.52,
+   31.83,
+   895.7
+  ],
+  "EnterPlanMode": [
+   0.3,
+   0.87,
+   1.11,
+   1.45
+  ],
+  "ExitPlanMode": [
+   923.46,
+   2477.14,
+   3000.0,
+   3000.0
+  ],
+  "Glob": [
+   6.91,
+   12.48,
+   21.94,
+   93.65
+  ],
+  "Grep": [
+   1.59,
+   5.03,
+   12.02,
+   32.66
+  ],
+  "Monitor": [
+   0.56,
+   17.26,
+   26.42,
+   424.83
+  ],
+  "Read": [
+   0.52,
+   1.99,
+   6.66,
+   58.27
+  ],
+  "ScheduleWakeup": [
+   0.03,
+   0.04,
+   0.16,
+   1.01
+  ],
+  "Skill": [
+   17.47,
+   165.07,
+   1281.76,
+   1629.08
+  ],
+  "TaskCreate": [
+   0.93,
+   2.39,
+   52.85,
+   225.55
+  ],
+  "TaskList": [
+   0.89,
+   1.02,
+   1.52,
+   2.97
+  ],
+  "TaskOutput": [
+   1480.87,
+   2751.54,
+   3000.0,
+   3000.0
+  ],
+  "TaskStop": [
+   0.07,
+   0.55,
+   0.86,
+   25.94
+  ],
+  "TaskUpdate": [
+   1.0,
+   2.3,
+   15.7,
+   355.57
+  ],
+  "TodoWrite": [
+   0.06,
+   0.79,
+   1.4,
+   26.91
+  ],
+  "ToolSearch": [
+   0.04,
+   0.09,
+   0.66,
+   4.24
+  ],
+  "WebFetch": [
+   96.33,
+   217.52,
+   761.4,
+   3000.0
+  ],
+  "WebSearch": [
+   282.36,
+   1034.62,
+   1767.1,
+   2784.75
+  ],
+  "Write": [
+   1.01,
+   10.23,
+   51.03,
+   1348.06
+  ],
+  "_default": [
+   4.1,
+   50.06,
+   600.01,
+   3000.0
+  ],
+  "_user": [
+   1348.35,
+   3000.0,
+   3000.0,
+   3000.0
+  ],
+  "apply_patch": [
+   0.56,
+   1.14,
+   10.19,
+   100.01
+  ],
+  "close_agent": [
+   0.47,
+   0.75,
+   0.95,
+   1.34
+  ],
+  "exec_command": [
+   3.58,
+   11.65,
+   14.51,
+   301.79
+  ],
+  "mcp__sequential-thinking__sequentialthinking": [
+   3.59,
+   7.04,
+   48.1,
+   1021.22
+  ],
+  "request_user_input": [
+   751.6,
+   1801.49,
+   2357.46,
+   3000.0
+  ],
+  "shell": [
+   0.0,
+   0.0,
+   0.01,
+   0.01
+  ],
+  "shell_command": [
+   0.62,
+   5.52,
+   8.45,
+   196.85
+  ],
+  "spawn_agent": [
+   1.13,
+   1.36,
+   2.5,
+   5.23
+  ],
+  "update_plan": [
+   0.18,
+   0.59,
+   0.78,
+   1.12
+  ],
+  "view_image": [
+   1.82,
+   6.73,
+   8.92,
+   83.87
+  ],
+  "wait_agent": [
+   1800.02,
+   3000.0,
+   3000.0,
+   3000.0
+  ],
+  "write_stdin": [
+   50.11,
+   209.16,
+   600.01,
+   3000.0
+  ]
+ },
+ "quantiles": [
+  0.5,
+  0.75,
+  0.9,
+  0.99
+ ],
+ "samples": {
+  "Agent": 332,
+  "AskUserQuestion": 326,
+  "Bash": 32474,
+  "BashOutput": 39,
+  "CronCreate": 28,
+  "Edit": 9207,
+  "EnterPlanMode": 47,
+  "ExitPlanMode": 227,
+  "Glob": 242,
+  "Grep": 993,
+  "Monitor": 227,
+  "Read": 13518,
+  "ScheduleWakeup": 59,
+  "Skill": 37,
+  "TaskCreate": 729,
+  "TaskList": 38,
+  "TaskOutput": 247,
+  "TaskStop": 77,
+  "TaskUpdate": 1776,
+  "TodoWrite": 275,
+  "ToolSearch": 275,
+  "WebFetch": 395,
+  "WebSearch": 183,
+  "Write": 1789,
+  "_user": 18099,
+  "apply_patch": 12461,
+  "close_agent": 21,
+  "exec_command": 51171,
+  "mcp__sequential-thinking__sequentialthinking": 67,
+  "request_user_input": 30,
+  "shell": 2948,
+  "shell_command": 4966,
+  "spawn_agent": 65,
+  "update_plan": 662,
+  "view_image": 164,
+  "wait_agent": 114,
+  "write_stdin": 29281
+ },
+ "sha256": "9d265eae69a31cae203848bea936f018148eed7ca8bf56050c5abe96da0b4e6b",
+ "source": "../data/tracelab/syfi_coding_trace.jsonl.gz",
+ "split": "fit",
+ "time_scale": 10.0
+}

@@ -36,17 +36,19 @@ WBUF = ["--cmmh-write-buffer-size", "8", "--cmmh-flush-rate", "0.25", "--cmmh-wr
 
 
 def scaled_table(scale):
-    """Quantile table with every gap multiplied by the replay's --time-scale."""
-    src = os.path.join(REPO, "configs/tool_gap_p50.json")
+    """Quantile table (p50/p75/p90/p99 per tool) with every gap multiplied by the replay's --time-scale."""
+    src = os.path.join(REPO, "configs/tool_gap_q.json")
     if scale == 1:
         return src
-    dst = os.path.join(REPO, f"configs/tool_gap_p50_x{scale:g}.json")
+    dst = os.path.join(REPO, f"configs/tool_gap_q_x{scale:g}.json")
     with open(src) as f:
         d = json.load(f)
+    d["q_s"] = {k: [round(x * scale, 3) for x in v] for k, v in d["q_s"].items()}
     d["p50_s"] = {k: round(v * scale, 3) for k, v in d["p50_s"].items()}
     d["time_scale"] = scale
-    with open(dst, "w") as f:
+    with open(dst + ".tmp", "w") as f:
         json.dump(d, f, indent=1)
+    os.replace(dst + ".tmp", dst)
     return dst
 
 
@@ -56,7 +58,8 @@ def cmmh_kv(size):
 
 def configs(kv_size, scale):
     def warm(pred):
-        # Expire is a session-time constant, so it scales with the replay; the lead is bandwidth-bound and does not.
+        # Expire (slack after the last quantile) is a session-time constant, so it scales with the replay; the lead
+        # is bandwidth-bound and does not.
         out = ["--cmmh-warm-predictor", pred, "--cmmh-warm-expire", f"{30 * scale:g}"]
         return out + (["--cmmh-warm-quantile-table", scaled_table(scale)] if pred == "quantile" else [])
 

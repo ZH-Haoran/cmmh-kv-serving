@@ -1,6 +1,11 @@
 """Why paused sessions got no warm: replay the warm scheduler's rules per pause from the client CSV.
 
   python analysis/warm_breakdown.py results/eval_calib/c3_B6_N80_ts6_kv300 --time-scale 6
+  python analysis/warm_breakdown.py results/<B7 run> --time-scale 10 --predictor oracle
+
+For runs on the warm fix (sglang d5abdd6d6f: warm on GPU eviction, quantile re-prediction) the per-pause classes
+below describe the old decision rule only; use the printed server counters (warms_scheduled, warm_topups,
+resumed_unwarmed, warm coverage) to check that warms happen.
 
 The server logs only aggregate counters, so each pause is classified from what the client saw, using the rules of
 mem_cache/cmmh/session_warm.py: the pause sets t_resume = t_pause + p50(tool) * k; the warm is due at
@@ -37,6 +42,7 @@ def main():
     p.add_argument("--time-scale", type=float, required=True)
     p.add_argument("--expire", type=float, default=30.0, help="unscaled --cmmh-warm-expire (s)")
     p.add_argument("--table", default="configs/tool_gap_p50.json")
+    p.add_argument("--predictor", default="quantile", choices=["quantile", "oracle"])
     p.add_argument("--trace", default="data/tracelab/syfi_coding_trace.jsonl.gz")
     args = p.parse_args()
     table = json.load(open(args.table))["p50_s"]
@@ -60,7 +66,7 @@ def main():
                 continue
             tool = nxt["tool_before"]
             gap = float(nxt["gap_before_s"])
-            pred = table.get(tool, table["_default"]) * args.time_scale
+            pred = gap if args.predictor == "oracle" else table.get(tool, table["_default"]) * args.time_scale
             due = pred - LEAD_EXTRA_S
             reuse = int(nxt["reused_tokens"])
             on_gpu = nxt["cached_device"] != "" and int(nxt["cached_device"]) >= reuse - 64
@@ -88,8 +94,17 @@ def main():
         if m:
             last = json.loads(m.group(1))
     if last and "warm" in last:
-        print("server counters:", json.dumps({k: v for k, v in last["warm"].items() if k != "states"}))
-        print("server states at end:", last["warm"].get("states"))
+        w = last["warm"]
+        print("server counters:", json.dumps({k: v for k, v in w.items() if k != "states"}))
+        print("server states at end:", w.get("states"))
+        resumes = w.get("warm_done_before_resume", 0)
+        arrivals_unwarmed = w.get("resumed_unwarmed", 0)
+        wb = last.get("write_buffer", {})
+        from_cmmh = wb.get("load_from_cmmh_bytes", last.get("load_bytes_touched", 0))
+        print(f"warm coverage: warmed {w.get('warm_bytes', 0) / 2**30:.1f} GiB vs {from_cmmh / 2**30:.1f} GiB loaded "
+              f"from CMM-H; scheduled {w.get('warms_scheduled', 0)} + top-ups {w.get('warm_topups', 0)} + urgent "
+              f"{w.get('warms_urgent', 0)}; finished before resume {resumes}; resumed unwarmed {arrivals_unwarmed} "
+              f"of {w.get('pauses', 0)} pauses")
 
 
 if __name__ == "__main__":
