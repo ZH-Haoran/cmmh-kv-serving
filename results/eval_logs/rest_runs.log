@@ -1,2 +1,9 @@
 01:47:47 deadline 08:40
 01:47:47 [B4] start server -> /home/cs498/cmmh-kv-serving/results/20261130_eval_0bd64b9_B4_N70
+01:48:45 deadline 08:40
+01:48:45 [B7] start server -> /home/cs498/cmmh-kv-serving/results/20261130_eval_d5abdd6_B7_N70
+01:56:27 [B7] ready after 461.6 s; replay 1200+900 s
+02:32:19 [B7] done in 2614 s
+02:32:19 summary {
+ "B7": "/home/cs498/cmmh-kv-serving/results/20261130_eval_d5abdd6_B7_N70"
+}
