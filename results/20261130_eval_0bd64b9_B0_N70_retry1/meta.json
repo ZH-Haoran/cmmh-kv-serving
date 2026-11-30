@@ -1,0 +1,70 @@
+{
+ "argv": [
+  "scripts/gnr2/eval_run.py",
+  "--configs",
+  "B1",
+  "B0",
+  "--slots",
+  "70",
+  "--deadline",
+  "08:40"
+ ],
+ "args": {
+  "configs": [
+   "B1",
+   "B0"
+  ],
+  "slots": 70,
+  "warmup": 1200,
+  "measure": 900,
+  "seed": 0,
+  "kv_size": 300,
+  "extra": "",
+  "suffix": "",
+  "time_scale": 10.0,
+  "replay_args": "--max-context 131072 --max-output 128 --max-gap 300 --ramp 720 --fast-forward --min-rounds 20",
+  "deadline": "08:40",
+  "est_start": 900,
+  "retries": 1,
+  "model": "/storage/cao48/models/Qwen3.5-9B"
+ },
+ "server_cmd": [
+  "/home/cs498/cmmh-kv-serving/.venv/bin/python",
+  "-m",
+  "sglang.launch_server",
+  "--model-path",
+  "/storage/cao48/models/Qwen3.5-9B",
+  "--port",
+  "30111",
+  "--random-seed",
+  "0",
+  "--enable-metrics",
+  "--enable-cache-report",
+  "--page-size",
+  "64",
+  "--mamba-max-states-per-path",
+  "2"
+ ],
+ "repo": "a107ccb-dirty",
+ "sglang_submodule": "0bd64b9079",
+ "sglang_branch": "cmmh/main",
+ "sglang_version": "0.0.0.dev1+g095fcbea5",
+ "torch": "2.13.0+cu130",
+ "torch_cuda": "13.0",
+ "gpu": "NVIDIA H100 PCIe, 580.167.08, 1755 MHz, 350.00 W",
+ "host": "gnr2",
+ "start": "2026-11-30T01:43:12-0600",
+ "config": "B0",
+ "slots": 70,
+ "seed": 0,
+ "out": "/home/cs498/cmmh-kv-serving/results/20261130_eval_0bd64b9_B0_N70_retry1",
+ "end": "2026-11-30T01:43:57-0600",
+ "stats_lines": 0,
+ "server_facts": {
+  "max_total_num_tokens": 681600,
+  "max_running_requests": 77,
+  "mamba_cache_size": 389,
+  "host_pool_lines": [],
+  "errors": 68
+ }
+}
