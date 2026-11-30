@@ -25,3 +25,10 @@ mem_probe is already loaded; nothing to do.
 04:13:37 summary {
  "B6": "/home/cs498/cmmh-kv-serving/results/20261130_eval_d5abdd6_B6_N70"
 }
+04:13:53 deadline 08:40
+04:13:53 [B2] start server -> /home/cs498/cmmh-kv-serving/results/20261130_eval_d5abdd6_B2_N70
+04:29:27 [B2] ready after 933.6 s; replay 1200+900 s
+05:06:49 [B2] done in 3176 s
+05:06:49 summary {
+ "B2": "/home/cs498/cmmh-kv-serving/results/20261130_eval_d5abdd6_B2_N70"
+}
