@@ -114,6 +114,45 @@ Measured resume turns (t = 1200-2100 s) by gap and by where the prefix came from
   the main TTFT cost at this load.
 - Host resumes after 10-60 s gaps (time to warm) are faster than the short-gap ones: 3.6 s vs 19.1 s.
 
+## Where B4's resume TTFT goes
+
+Queueing dominates. Across matched B4 resume turns it is 77% of summed TTFT; loading is at most 18% and compute at
+least 5%. A typical resume (p40-p60, TTFT ~4.6 s, ~1.2 GiB from host) waits ~3.4 s in the queue, then ~1.0 s of
+compute and ~0.2 s that loading adds. B6 is similar: queue 76%, load <= 20%, compute >= 5%.
+Method: `analysis/ttft_breakdown.py`, no GPU.
+- **Queue** is from arrival to the server scheduling the request's first prefill chunk. The chunk is found by matching
+  `Prefill batch` log lines: a set of waiting requests whose cached and first-chunk tokens sum to the line's counts.
+  The tolerance is 256 tokens per sequence, for page rounding and Mamba checkpoints.
+- **Compute** is M1's isolated T_comp(new, cached). **Load** is the rest of the time after scheduling (overlapped
+  layer-wise, so it is the time loading adds).
+- 190 of 243 B4 resume turns matched (78%). Their TTFT p50 is 4.3 s vs 5.9 s for all; unmatched turns are slower,
+  so the queue share is if anything understated.
+- Log timestamps have 1 s resolution: each request's queue time is +-0.5 s, and GPU-hit resumes are too short to
+  fit an interference factor. Compute is therefore a lower bound under batching, and load an upper bound.
+- During the window the scheduler queue held ~20-25 requests and ~1.5M pending tokens. The GPU is still the
+  bottleneck at this load: each long cold load stalls the prefill pipeline, and everyone behind it waits.
+
+## Where resume reads came from (B4, B6, B7; t = 1200-2100 s)
+
+About two thirds of resume bytes were cold CMM-H reads in every config. Warming did not move that share: B6
+warmed 556 GiB, yet its cold share matches B4's.
+
+| Config | Read from host | DDR write buffer | CMM-H device cache | CMM-H cold | Warmed in window |
+|---|---|---|---|---|---|
+| B4 | 1024 GiB (430 loads) | 1.7 GiB (0.2%) | 262-396 GiB (26-39%) | 626-760 GiB (61-74%) | – |
+| B6 | 952 GiB (385 loads) | 4.6 GiB (0.5%) | 247-370 GiB (26-39%) | 577-701 GiB (61-74%) | 556 GiB |
+| B7 | 1097 GiB (458 loads) | 5.9 GiB (0.5%) | 358-487 GiB (33-44%) | 604-734 GiB (55-67%) | 356 GiB |
+
+- DDR buffer and CMM-H totals are counters: `write_buffer.load_from_buffer_bytes` and `load_from_cmmh_bytes`.
+- The device-cache / cold split is inferred from touch-ahead busy time, assuming it is in-cache bytes / 50 GiB/s +
+  cold bytes / r_c. r_c spans 1.7 GiB/s (the p10 of 10 s interval rates, i.e. nearly all-cold intervals) to
+  2.05 GiB/s (the M3 cold touch rate); hence the ranges. Touch spans barely overlap (<= 1.1 busy-seconds per wall
+  second), so summed spans are close to wall time.
+- In B6/B7, warm touches share the 32 touch threads and the device with load touches. That slows load touches and
+  inflates the apparent cold share, so warming's effect may be understated. There is no per-page hit counter.
+- The DDR buffer serves almost nothing. With R = 0.25 GB/s and a backup rate near 0.8 GB/s it is full almost all the
+  time: forced flushes and bypass writes. Pages are on CMM-H before anyone resumes them.
+
 ## Results
 
 Interim (L1, N = 70): `results/eval_summary/L1.md`.
