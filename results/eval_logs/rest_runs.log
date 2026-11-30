@@ -31,3 +31,5 @@
 05:07:06 deadline 08:40
 05:07:06 [B5] start server -> /home/cs498/cmmh-kv-serving/results/20261130_eval_d5abdd6_B5_N70
 05:22:20 [B5] ready after 914.9 s; replay 1200+900 s
+09:00:50 deadline None
+09:00:50 [B5] start server -> /home/cs498/cmmh-kv-serving/results/20261130_eval_d5abdd6_B5_N70

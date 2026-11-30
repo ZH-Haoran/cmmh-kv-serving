@@ -1,6 +1,6 @@
 # 02 Phase-3 evaluation results
 
-Status (2026-11-30 08:50): **stopped**. Done at L1: B1, B7, B4, B6, B2. The machine crashed a third time during B5 (~05:30, 8 min into the replay) and the queue died with it. Not run: B5, B0, B3, L2, sensitivity. Plan: `docs/03-evaluation.md`.
+Status (2026-11-30 08:50): **stopped**. Done at L1: B1, B7, B4, B6, B2. The machine crashed a third time during B5 (~05:30, 8 min into the replay) and the queue died with it. Not run: B5, B0, B3, L2, sensitivity. A B5 retry at 09:00 was stopped during server start by a clean system shutdown at 09:07 (`results/eval_calib/c6_B5_shutdown`). Plan: `docs/03-evaluation.md`.
 Results land in `results/<date>_eval_<sha>_<config>_N<slots>/`; summaries in `results/eval_summary/`.
 
 ## Setup
