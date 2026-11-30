@@ -1,6 +1,6 @@
 # 02 Phase-3 evaluation results
 
-Status (2026-11-30): **running** (overnight queue on gnr2, started 2026-11-29 23:32). Plan: `docs/03-evaluation.md`.
+Status (2026-11-30): **running** on gnr2. DDR-only B1, B0 from 01:03 (unit `cmmh-eval-ddr`), then the CMM-H queue `scripts/gnr2/eval_rest.sh` (unit `cmmh-eval-rest`: B7, B4, B6, B2, B5, B3, L2, sensitivity), deadline 08:40. Plan: `docs/03-evaluation.md`.
 Results land in `results/<date>_eval_<sha>_<config>_N<slots>/`; summaries in `results/eval_summary/`.
 
 ## Setup
@@ -45,7 +45,37 @@ All measured on gnr2 the same evening; the aborted attempts are kept in `results
 5. **Load.** At k = 6, N = 80 (c3) the queue never drained: a resume with a cold 99k-token prefix blocks a prefill
    batch for ~2 s (cold CMM-H ~1.4-2 GB/s), so loading, not compute, limits throughput. L1 uses N = 70, k = 10.
 6. Server start (zero-fill of the host pool on CMM-H) takes 5-12 min depending on the device's write state.
-7. The machine rebooted at ~22:01 (cause unknown; no kernel log access); the queue now runs as a systemd user unit.
+7. The machine crashed twice during CMM-H runs (`last -x`: crash; server logs stop at 21:55:24 and 23:50:29, 2-4 min into the replay ramp; cause unknown, no kernel log access). Three similar runs survived 15-20 min. Runs now go through systemd user units; a run cut by a crash is redone from scratch.
+
+## Why pauses got no warm (calibration c3, B6 quantile)
+
+Most pauses got no scheduled warm because the warm fell due while the KV was still on the GPU. The budget never
+blocked a warm, and almost none expired. Source: `results/eval_calib/c3_B6_N80_ts6_kv300` (N = 80, k = 6,
+`--hicache-size 300`, `--mamba-max-states-per-path 2`, stopped at replay t = 1080 s, still overloaded; see deviation 5).
+Method: `analysis/warm_breakdown.py`. The server logs only counters, so each pause is replayed through the rules of
+`mem_cache/cmmh/session_warm.py` from the client CSV. Due time = pause + p50(tool) × 6 − 2 s.
+The reconstruction finds 510 pauses vs 505 counted. The last `CMMH_STATS` line is up to 10 s older than the kill.
+
+Server counters: 505 pauses, 10 warms scheduled with bytes, 0 `budget_blocked`, 2.6 GiB expired, 118 resumed
+unwarmed, 17 urgent warms. Top-ups moved 108 GiB, against 661 GiB loaded from CMM-H in the same run.
+
+| Class | Pauses | Resumed from GPU / host | Main tools |
+|---|---|---|---|
+| KV on GPU when the warm was due, evicted later, resumed from host (only 0.5 s top-ups can warm it) | 296 (58%) | 0 / 296 | exec_command 140, Bash 37, Read 30 |
+| KV on GPU when due and still on GPU at resume (no warm needed) | 36 (7%) | 36 / 0 | Read, Bash, exec_command |
+| Resume arrived before the warm was due (gap < p50 × 6 − 2 s) | 92 (18%) | 34 / 58 | Bash 62, write_stdin 17, _user 10 |
+| Expired (resume after t_resume + 180 s) | 3 (1%) | 0 / 3 | Bash |
+| Budget full | 0 | – | – |
+| Other: no completed resume before the run was stopped | 83 (16%) | – | – |
+
+- **KV still on GPU at warm time** (the first two rows; 332 pauses, minus the 10 warms that had bytes): most tools'
+  p50 is under 0.5 s (exec_command 0.34 s, Read 0.05 s, Bash 0.48 s), so even ×6 the warm falls due within
+  0-1 s of the pause. The KV has just been written then, and the GPU evicts it later in the gap. The warm then
+  records 0 bytes and the session sits in WARM, relying on 0.5 s top-ups.
+- 58 resumes in the "before due" class still came from host. Under this load the GPU evicts a paused session's KV
+  within ~1 s of the pause. The 10 running ~66k-token requests fill the 734k-token pool.
+- Implication (not changed tonight): the decision point is wrong for short tool gaps. A warm should trigger on
+  eviction from the GPU, or be scheduled from the predicted resume time after eviction, not once at pause time.
 
 ## Results
 
