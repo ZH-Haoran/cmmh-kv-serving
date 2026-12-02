@@ -46,3 +46,16 @@ Traceback (most recent call last):
 RuntimeError: server exited with -9, see /home/cs498/cmmh-kv-serving/results/20261201_eval_d5abdd6_S64C_N70/server.log
 00:56:39 reread results/20261201_eval_d5abdd6_S64C_N70
 00:56:39 reread exit 1 for results/20261201_eval_d5abdd6_S64C_N70
+00:56:41 pushed
+00:56:58 [S64C] start server -> /home/cs498/cmmh-kv-serving/results/20261201_eval_d5abdd6_S64C_N70_retry1
+01:16:27 [S64C] ready after 1169.4 s; replay 1200+1800.0 s
+02:06:56 [S64C] done in 4199 s
+02:06:56 summary {
+ "S16C": "/home/cs498/cmmh-kv-serving/results/20261201_eval_d5abdd6_S16C_N70",
+ "B4": "/home/cs498/cmmh-kv-serving/results/20261201_eval_d5abdd6_B4_N70_retry1",
+ "S64C": "/home/cs498/cmmh-kv-serving/results/20261201_eval_d5abdd6_S64C_N70_retry1"
+}
+02:06:57 run S16C B4 --seed 1 --suffix s1
+02:06:57 deadline 08:00
+02:06:58 [S16C_s1] start server -> /home/cs498/cmmh-kv-serving/results/20261202_eval_d5abdd6_S16C_s1_N70
+02:07:14 reread results/20261201_eval_d5abdd6_S64C_N70_retry1
