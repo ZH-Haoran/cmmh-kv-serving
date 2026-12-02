@@ -94,3 +94,9 @@ RuntimeError: server exited with -9, see /home/cs498/cmmh-kv-serving/results/202
  "B4_s1": "/home/cs498/cmmh-kv-serving/results/20261202_eval_d5abdd6_B4_s1_N70"
 }
 03:16:22 reread results/20261202_eval_d5abdd6_B4_s1_N70
+03:16:23 run S64D 
+03:16:23 deadline 08:00
+03:16:23 [S64D] start server -> /home/cs498/cmmh-kv-serving/results/20261202_eval_d5abdd6_S64D_N70
+03:16:24 pushed
+03:16:54 reread results/20261202_eval_d5abdd6_S64D_N70
+03:16:54 reread exit 1 for results/20261202_eval_d5abdd6_S64D_N70
