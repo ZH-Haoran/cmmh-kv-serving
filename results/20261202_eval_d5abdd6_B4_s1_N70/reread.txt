@@ -1,0 +1,10 @@
+== B4_s1  20261202_eval_d5abdd6_B4_s1_N70  (window [1200, 3000) s, ramp 720 s)
+   TTFT p50 (s) per 150 s of send time: 0.53 4.86 28.15 76.71 103.21 52.31 44.01 48.91 34.58 32.53 34.12 30.32 25.85 17.53 16.77 14.85 10.48 8.17 8.56 4.68
+   backlog drained at t = 2956 s
+   after drain: 79 turns/min, TTFT p50 1.49 s p95 5.10 s; resume (gap >= 5 s) n = 14 p50 4.10 s p95 5.77 s; host-loaded p50 3.34 s (n = 21)
+   window resumes by gap (dilated s) -> GPU/host/recompute: [0,2): 59/783/21; [2,10): 13/185/6; [10,30): 8/154/1; [30,60): 2/63/3; [60,150): 3/38/1; [150,300): 0/3/27; [300,inf): 0/0/41
+   window prefill 10.42 M tokens; full recomputes after gaps >= 150 s: 68 turns, 43% of it
+   ramp part    [ 300, 900) s: loads    394 GiB, load touch busy  46% of wall time at  1.4 GiB/s; write buffer: staged 0.13 GiB/s, bypass 38.3 GiB, forced 53.3 GiB, occupancy median 0.95, served 17.9 GiB of reads
+   window       [1200,3000) s: loads   2569 GiB, load touch busy  55% of wall time at  2.6 GiB/s; write buffer: staged 0.09 GiB/s, bypass 0.0 GiB, forced 0.0 GiB, occupancy median 0.06, served 9.4 GiB of reads
+   backlog part [1200,2956) s: loads   2519 GiB, load touch busy  55% of wall time at  2.6 GiB/s; write buffer: staged 0.09 GiB/s, bypass 0.0 GiB, forced 0.0 GiB, occupancy median 0.06, served 8.3 GiB of reads
+   after drain  [2956,3000) s: loads     50 GiB, load touch busy  38% of wall time at  3.0 GiB/s; write buffer: staged 0.13 GiB/s, bypass 0.0 GiB, forced 0.0 GiB, occupancy median 0.14, served 1.1 GiB of reads

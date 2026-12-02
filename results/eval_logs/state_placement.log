@@ -75,3 +75,22 @@ RuntimeError: server exited with -9, see /home/cs498/cmmh-kv-serving/results/202
 02:07:49 [S16C_s1] start server -> /home/cs498/cmmh-kv-serving/results/20261202_eval_d5abdd6_S16C_s1_N70_retry1
 02:08:17 reread results/20261202_eval_d5abdd6_S16C_s1_N70_retry1
 02:08:17 reread exit 1 for results/20261202_eval_d5abdd6_S16C_s1_N70_retry1
+02:08:18 pushed
+02:08:18 [S16C_s1] attempt 1 failed: RuntimeError('server exited with -9, see /home/cs498/cmmh-kv-serving/results/20261202_eval_d5abdd6_S16C_s1_N70_retry1/server.log')
+Traceback (most recent call last):
+  File "/home/cs498/cmmh-kv-serving/scripts/gnr2/eval_run.py", line 231, in main
+    run_one(args, tag, flags, out)
+  File "/home/cs498/cmmh-kv-serving/scripts/gnr2/eval_run.py", line 177, in run_one
+    srv.wait_ready(timeout_s=2400)
+  File "/home/cs498/cmmh-kv-serving/microbench/serverlib.py", line 47, in wait_ready
+    raise RuntimeError(
+RuntimeError: server exited with -9, see /home/cs498/cmmh-kv-serving/results/20261202_eval_d5abdd6_S16C_s1_N70_retry1/server.log
+02:08:38 [B4_s1] start server -> /home/cs498/cmmh-kv-serving/results/20261202_eval_d5abdd6_B4_s1_N70
+02:09:03 S16C_s1 lost both attempts to CUDA OOM (S64C server still held GPU); re-queued in cmmh-night2 before S64DW
+02:25:58 [B4_s1] ready after 1040.0 s; replay 1200+1800.0 s
+03:16:22 [B4_s1] done in 4064 s
+03:16:22 summary {
+ "S16C_s1": "failed: RuntimeError('server exited with -9, see /home/cs498/cmmh-kv-serving/results/20261202_eval_d5abdd6_S16C_s1_N70_retry1/server.log')",
+ "B4_s1": "/home/cs498/cmmh-kv-serving/results/20261202_eval_d5abdd6_B4_s1_N70"
+}
+03:16:22 reread results/20261202_eval_d5abdd6_B4_s1_N70
