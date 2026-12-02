@@ -3,6 +3,7 @@
   python analysis/eval_reread.py                     # every results/20261130_eval_*_N70
   python analysis/eval_reread.py results/<run> ...   # selected runs
   python analysis/eval_reread.py --m2 results/20261129_m2min_39b1bef_janux-cmmh-node2
+  python analysis/eval_reread.py results/<run A> results/<run B> --plot timeline.png
 
 Per run: TTFT p50 per 150 s of send time (the start-up backlog and its drain), the drain time, steady-state numbers
 after the drain, where resume prefixes came from by the gap before the resume (GPU / host / full recompute), the
@@ -183,6 +184,7 @@ def main():
     p = argparse.ArgumentParser()
     p.add_argument("runs", nargs="*")
     p.add_argument("--m2", help="an M2 results directory with resumes.csv")
+    p.add_argument("--plot", help="also write a PNG of TTFT p50 per 150 s of send time, one line per run")
     args = p.parse_args()
     if args.m2:
         m2_report(args.m2)
@@ -190,6 +192,36 @@ def main():
     runs = args.runs or sorted(glob.glob("results/20261130_eval_*_N70"), key=lambda d: d.rsplit("_", 2)[-2])
     for run in runs:
         run_report(run)
+    if args.plot:
+        plot_timeline(runs, args.plot)
+
+
+def plot_timeline(runs, path):
+    import matplotlib
+
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+
+    fig, ax = plt.subplots(figsize=(7, 4))
+    for run in runs:
+        rmeta = json.load(open(os.path.join(run, "meta_replay_replay.json")))
+        rows = [r for r in csv.DictReader(open(os.path.join(run, "replay.csv"))) if not r["error"]]
+        xs, ys = [], []
+        for lo in range(0, int(rmeta["args"]["duration"]), 150):
+            b = ttft_s([r for r in rows if lo <= f(r["t_send"]) < lo + 150])
+            if len(b):
+                xs.append(lo + 75)
+                ys.append(np.median(b))
+        label = os.path.basename(run.rstrip("/")).split("_eval_")[-1]
+        ax.plot(xs, ys, marker="o", ms=3, label=label)
+    ax.set_yscale("log")
+    ax.set_xlabel("replay time (s), by send time")
+    ax.set_ylabel("TTFT p50 per 150 s (s)")
+    ax.grid(alpha=0.3)
+    ax.legend(fontsize=8)
+    fig.tight_layout()
+    fig.savefig(path, dpi=150)
+    print("wrote", path)
 
 
 if __name__ == "__main__":
