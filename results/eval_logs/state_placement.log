@@ -12,3 +12,17 @@
 23:47:28 [S16C] done in 4076 s
 23:47:28 [B4] start server -> /home/cs498/cmmh-kv-serving/results/20261201_eval_d5abdd6_B4_N70
 23:47:33 reread results/20261201_eval_d5abdd6_S16C_N70
+23:47:35 pushed
+23:48:00 [B4] attempt 0 failed: RuntimeError('server exited with -9, see /home/cs498/cmmh-kv-serving/results/20261201_eval_d5abdd6_B4_N70/server.log')
+Traceback (most recent call last):
+  File "/home/cs498/cmmh-kv-serving/scripts/gnr2/eval_run.py", line 228, in main
+    out = os.path.join(REPO, "results", f"{date}_eval_{sha}_{tag}_N{args.slots}"
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/cs498/cmmh-kv-serving/scripts/gnr2/eval_run.py", line 174, in run_one
+    env={"CUDA_HOME": "/usr/local/cuda"})
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/cs498/cmmh-kv-serving/microbench/serverlib.py", line 47, in wait_ready
+    raise RuntimeError(
+RuntimeError: server exited with -9, see /home/cs498/cmmh-kv-serving/results/20261201_eval_d5abdd6_B4_N70/server.log
+23:48:05 reread results/20261201_eval_d5abdd6_B4_N70
+23:48:05 reread exit 1 for results/20261201_eval_d5abdd6_B4_N70
