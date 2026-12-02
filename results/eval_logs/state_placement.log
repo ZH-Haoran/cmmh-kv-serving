@@ -59,3 +59,15 @@ RuntimeError: server exited with -9, see /home/cs498/cmmh-kv-serving/results/202
 02:06:57 deadline 08:00
 02:06:58 [S16C_s1] start server -> /home/cs498/cmmh-kv-serving/results/20261202_eval_d5abdd6_S16C_s1_N70
 02:07:14 reread results/20261201_eval_d5abdd6_S64C_N70_retry1
+02:07:15 pushed
+02:07:29 [S16C_s1] attempt 0 failed: RuntimeError('server exited with -9, see /home/cs498/cmmh-kv-serving/results/20261202_eval_d5abdd6_S16C_s1_N70/server.log')
+Traceback (most recent call last):
+  File "/home/cs498/cmmh-kv-serving/scripts/gnr2/eval_run.py", line 231, in main
+    run_one(args, tag, flags, out)
+  File "/home/cs498/cmmh-kv-serving/scripts/gnr2/eval_run.py", line 177, in run_one
+    srv.wait_ready(timeout_s=2400)
+  File "/home/cs498/cmmh-kv-serving/microbench/serverlib.py", line 47, in wait_ready
+    raise RuntimeError(
+RuntimeError: server exited with -9, see /home/cs498/cmmh-kv-serving/results/20261202_eval_d5abdd6_S16C_s1_N70/server.log
+02:07:45 reread results/20261202_eval_d5abdd6_S16C_s1_N70
+02:07:45 reread exit 1 for results/20261202_eval_d5abdd6_S16C_s1_N70
