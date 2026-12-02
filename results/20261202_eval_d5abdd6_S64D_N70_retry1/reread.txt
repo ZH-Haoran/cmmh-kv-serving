@@ -1,0 +1,10 @@
+== S64D  20261202_eval_d5abdd6_S64D_N70_retry1  (window [1200, 3000) s, ramp 720 s)
+   TTFT p50 (s) per 150 s of send time: 0.13 1.65 33.27 58.37 79.02 49.51 44.45 36.20 24.71 18.67 7.83 0.28 0.19 0.14 0.19 0.09 0.12 0.15 0.10 0.24
+   backlog drained at t = 1646 s
+   after drain: 67 turns/min, TTFT p50 0.15 s p95 3.98 s; resume (gap >= 5 s) n = 322 p50 0.69 s p95 7.44 s; host-loaded p50 0.78 s (n = 192)
+   window resumes by gap (dilated s) -> GPU/host/recompute: [0,2): 1046/205/6; [2,10): 131/69/3; [10,30): 88/88/2; [30,60): 7/48/0; [60,150): 0/41/1; [150,300): 2/20/3; [300,inf): 2/31/27
+   window prefill 8.50 M tokens; full recomputes after gaps >= 150 s: 30 turns, 28% of it
+   ramp part    [ 300, 900) s: loads    430 GiB, load touch busy  48% of wall time at  1.5 GiB/s; write buffer: staged 0.13 GiB/s, bypass 33.4 GiB, forced 54.4 GiB, occupancy median 0.95, served 12.7 GiB of reads
+   window       [1200,3000) s: loads    970 GiB, load touch busy  23% of wall time at  2.3 GiB/s; write buffer: staged 0.10 GiB/s, bypass 0.0 GiB, forced 0.0 GiB, occupancy median 0.02, served 0.0 GiB of reads
+   backlog part [1200,1646) s: loads    688 GiB, load touch busy  67% of wall time at  2.3 GiB/s; write buffer: staged 0.08 GiB/s, bypass 0.0 GiB, forced 0.0 GiB, occupancy median 0.03, served 0.0 GiB of reads
+   after drain  [1646,3000) s: loads    282 GiB, load touch busy   8% of wall time at  2.5 GiB/s; write buffer: staged 0.10 GiB/s, bypass 0.0 GiB, forced 0.0 GiB, occupancy median 0.02, served 0.0 GiB of reads

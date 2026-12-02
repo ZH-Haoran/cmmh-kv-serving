@@ -1,0 +1,24 @@
+Task exception was never retrieved
+future: <Task finished name='Task-66' coro=<run_slot() done, defined at /home/cs498/cmmh-kv-serving/replay/agent_replay.py:237> exception=ServerDisconnectedError('Server disconnected')>
+Traceback (most recent call last):
+  File "/home/cs498/cmmh-kv-serving/replay/agent_replay.py", line 250, in run_slot
+    await run_session(f"{j}_{k // args.slots}", sess, args, http, writer, t_start, stats, slot=j, live=live,
+  File "/home/cs498/cmmh-kv-serving/replay/agent_replay.py", line 221, in run_session
+    await hint(http, args.url, session_id, "pause", rd["tool"], gap)
+  File "/home/cs498/cmmh-kv-serving/replay/agent_replay.py", line 148, in hint
+    async with http.post(url + "/session_hint", json=body) as r:
+  File "/home/cs498/cmmh-kv-serving/.venv/lib/python3.12/site-packages/aiohttp/client.py", line 1756, in __aenter__
+    self._resp: _RetType_co = await self._coro
+                              ^^^^^^^^^^^^^^^^
+  File "/home/cs498/cmmh-kv-serving/.venv/lib/python3.12/site-packages/aiohttp/client.py", line 900, in _request
+    resp = await handler(req)
+           ^^^^^^^^^^^^^^^^^^
+  File "/home/cs498/cmmh-kv-serving/.venv/lib/python3.12/site-packages/aiohttp/client.py", line 878, in _connect_and_send_request
+    await resp.start(conn)
+  File "/home/cs498/cmmh-kv-serving/.venv/lib/python3.12/site-packages/aiohttp/client_reqrep.py", line 745, in start
+    message, payload = await protocol.read()  # type: ignore[union-attr]
+                       ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/cs498/cmmh-kv-serving/.venv/lib/python3.12/site-packages/aiohttp/streams.py", line 716, in read
+    await self._waiter
+aiohttp.client_exceptions.ServerDisconnectedError: Server disconnected
+{"trace_sha256": "9d265eae69a31cae203848bea936f018148eed7ca8bf56050c5abe96da0b4e6b", "wall_s": 3000.125, "requests": 2603, "errors": 2, "truncated": 20, "sessions_done": 125, "gaps": 2569, "gaps_capped": 25, "cancelled_slots": 0}
