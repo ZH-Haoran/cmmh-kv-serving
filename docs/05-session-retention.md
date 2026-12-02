@@ -50,6 +50,14 @@ sessions and superseded checkpoints first.
 3. A counter, so a run shows the policy acting: host evictions split into referenced / unreferenced, for KV tokens
    and GDN states, in the CMMH_STATS line.
 
+Done 2026-12-02 (CPU-checked only): `agent_replay.py --close-sessions` closes a session that ends (last trace round,
+or the next round would exceed `--max-context`; not when `--duration` or an error cuts it; counts in the replay meta:
+`sessions_closed`, `close_errors`, `end_*`); `eval_run.py` configs `B4R` (B4 + `--enable-session-radix-cache`) and
+`B4RS` (+ stage before admit), with `--close-sessions` added whenever the server flags contain the radix-session flag;
+`CMMH_STATS` -> `"host_evictions"`: cumulative host-tier evictions per component split by session reference
+(`{"full": {"unref", "ref"}` in tokens, `"mamba"` in states), counted in `UnifiedTreeCore._evict_component_and_detach_lru`
+(so every host eviction path), printed by `analysis/eval_reread.py`.
+
 Session ends come from the trace. A deployed agent framework knows when a task ends, so it is a realistic signal; say
 so when reporting.
 

@@ -3,7 +3,9 @@
   python scripts/gnr2/eval_run.py --configs B6 --slots 96 --measure 600          # smoke
   python scripts/gnr2/eval_run.py --configs B1 B4 B6 B7 B2 B5 --slots 96 --deadline 06:40
 
-Per run: start server -> --warmup s of replay (excluded by analysis) -> --measure s, then stop the server.
+Per run: wait until the GPU is free (no compute process, < 2 GiB used; the previous scheduler can hold ~64 GiB for
+a while after srv.stop()) -> start server -> --warmup s of replay (excluded by analysis) -> --measure s, then stop the
+server. A config whose server flags contain --enable-session-radix-cache replays with --close-sessions.
 Writes results/<date>_eval_<sglang sha>_<config>[_<suffix>]_N<slots>/ with the replay CSV, paused-KV samples,
 the server log, CMMH_STATS lines (stats.jsonl) and meta.json. A failed run is retried once, then skipped.
 """
@@ -33,6 +35,11 @@ HICACHE = ["--enable-hierarchical-cache", "--hicache-mem-layout", "page_first_di
            "--hicache-io-backend", "direct", "--hicache-write-policy", "write_through"]
 TOUCH = ["--cmmh-touch-threads", "32", "--cmmh-touch-cpu-node", "0"]
 WBUF = ["--cmmh-write-buffer-size", "8", "--cmmh-flush-rate", "0.25", "--cmmh-write-buffer-numa-node", "0"]
+# docs/05-session-retention.md: upstream's session-reference-aware eviction (the replay then closes ended sessions).
+RETAIN = ["--enable-session-radix-cache"]
+# docs/04-stage-before-admit.md; limits at their defaults (min 0.125 GiB, 2 in flight, 24 GiB, 3 s, look-ahead 8).
+STAGE = ["--cmmh-stage-before-admit"]
+GPU_FREE_MIB = 2048
 
 
 def scaled_table(scale):
@@ -82,6 +89,10 @@ def configs(kv_size, scale):
         # Warming where state is kept for long-paused sessions.
         "S64DW": HICACHE + cmmh_kv(kv_size) + ["--hicache-mamba-size", "64", "--hicache-mamba-numa-node", "0"]
                  + TOUCH + WBUF + warm("oracle"),
+        # Session-aware retention (B4R) and stage before admit (B4S), alone and together (B4RS).
+        "B4R": b4 + RETAIN,
+        "B4S": b4 + STAGE,
+        "B4RS": b4 + RETAIN + STAGE,
     }
 
 
@@ -159,6 +170,34 @@ def server_facts(log_path):
     return facts
 
 
+def gpu_usage():
+    """(compute processes, MiB used) on GPU 0, or None if nvidia-smi fails."""
+    try:
+        procs = subprocess.run(["nvidia-smi", "--query-compute-apps=pid", "--format=csv,noheader"],
+                               capture_output=True, text=True, timeout=30, check=True).stdout.split()
+        used = subprocess.run(["nvidia-smi", "--query-gpu=memory.used", "--format=csv,noheader,nounits"],
+                              capture_output=True, text=True, timeout=30, check=True).stdout.split()
+        return len(procs), int(used[0])
+    except (OSError, subprocess.SubprocessError, ValueError, IndexError):
+        return None
+
+
+def wait_gpu_free(timeout_s=600):
+    t0 = time.time()
+    while True:
+        u = gpu_usage()
+        if u is None:
+            log("nvidia-smi failed; not waiting for the GPU")
+            return
+        if u[0] == 0 and u[1] < GPU_FREE_MIB:
+            if time.time() - t0 > 1:
+                log(f"GPU free after {time.time() - t0:.0f} s")
+            return
+        if time.time() - t0 > timeout_s:
+            raise RuntimeError(f"GPU still busy after {timeout_s} s: {u[0]} processes, {u[1]} MiB used")
+        time.sleep(5)
+
+
 def run_one(args, name, flags, out):
     os.makedirs(out, exist_ok=True)
     extra = COMMON + flags + (args.extra.split() if args.extra else [])
@@ -169,6 +208,7 @@ def run_one(args, name, flags, out):
                 raise RuntimeError("NUMA node 1 (CMM-H) is not online; run sudo -n /usr/local/sbin/online_cxl_mem")
     if not port_free(PORT):
         raise RuntimeError(f"port {PORT} busy before start")
+    wait_gpu_free()
     t0 = time.time()
     srv = Server(args.model, PORT, extra, os.path.join(out, "server.log"),
                  env={"CUDA_HOME": "/usr/local/cuda"})
@@ -182,6 +222,8 @@ def run_one(args, name, flags, out):
         cmd = [sys.executable, os.path.join(REPO, "replay/agent_replay.py"), "--url", srv.url,
                "--slots", str(args.slots), "--duration", str(dur), "--warmup", str(args.warmup),
                "--seed", str(args.seed), "--time-scale", f"{args.time_scale:g}", "--out", out, "--tag", "replay"] + args.replay_args.split()
+        if "--enable-session-radix-cache" in extra:
+            cmd.append("--close-sessions")
         meta["replay_cmd"] = cmd
         t1 = time.time()
         meta["replay_start_epoch"] = t1
@@ -203,7 +245,10 @@ def run_one(args, name, flags, out):
         meta["server_facts"] = server_facts(os.path.join(out, "server.log"))
         with open(os.path.join(out, "meta.json"), "w") as f:
             json.dump(meta, f, indent=1, default=str)
-        time.sleep(10)
+        try:
+            wait_gpu_free()
+        except RuntimeError as e:  # the next run_one checks again before it starts a server
+            log(f"[{name}] {e}")
     log(f"[{name}] done in {time.time() - t0:.0f} s")
 
 
@@ -237,6 +282,10 @@ def main():
                 results[tag] = f"failed: {e!r}"
                 subprocess.run(["pkill", "-f", "^" + re.escape(sys.executable) + " -m sglang[.]launch"])
                 time.sleep(20)
+                try:
+                    wait_gpu_free()
+                except RuntimeError as e2:
+                    log(f"[{tag}] {e2}")
     log("summary " + json.dumps(results, indent=1))
 
 

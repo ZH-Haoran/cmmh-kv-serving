@@ -107,4 +107,62 @@ Against B4 with session-aware retention on (the baseline a reviewer would expect
 
 ## Design note
 
-(filled in by the implementer)
+Implemented 2026-12-02 on top of `d5abdd6d6f` (uncommitted in `third_party/sglang`); CPU-tested only, not yet run on
+gnr2. Flags (all default-off or inert without the first): `--cmmh-stage-before-admit`, `--cmmh-stage-min-size`
+(GiB, 0.125), `--cmmh-stage-max-inflight` (2), `--cmmh-stage-budget` (GiB, 24), `--cmmh-stage-max-hold` (s, 3.0),
+`--cmmh-stage-lookahead` (8). Needs `--cmmh-touch-threads > 0`. Eval configs: `B4S` = B4 + staging, `B4RS` = B4R +
+staging (`scripts/gnr2/eval_run.py`).
+
+Choices, per design question:
+1. **What to stage.** The host pages on the matched node's radix path whose GPU copy is evicted, minus pages still in
+   the DDR write buffer (`CmmhRuntime._collect`, the same query warming uses). A request is staged and held only if
+   that is >= `--cmmh-stage-min-size`; below it, it is admitted as before.
+2. **When to start.** Each round, before the admission loop, every request entering the look-ahead window (the first
+   `--cmmh-stage-lookahead` queued requests) is matched once: `UnifiedRadixCache._cmmh_stage_match`, a
+   `match_prefix` without Mamba copy-on-write. At the gate the scheduler's own match is reused: the cold pages of
+   `req.best_match_node` are collected again (one path walk, no extra match). A request the look-ahead never saw is
+   staged from the gate; pages evicted from the GPU after staging began are staged as a top-up if they reach the
+   minimum.
+3. **Order and amount.** Jobs start in queue (admission) order, strictly (a request blocked by a limit blocks the
+   ones behind it), at most `--cmmh-stage-max-inflight` at a time, while staged-but-not-admitted bytes stay within
+   `--cmmh-stage-budget` (one request larger than the budget may stage alone). A request whose hold has expired gets
+   no slot. Each request is one touch job over its pages (`touch_ahead.warm_ranges`, merged ranges).
+4. **Holding.** A request with pages waiting for a slot or still staging is skipped before its match
+   (`hold_before_match`, so a held request costs no match), and the loop goes on to the requests behind it. A request
+   staging is first decided for at the gate is skipped after its match; its Mamba copy-on-write slot is undone as for
+   a rejected request (`Scheduler._undo_unadmitted_mamba`). Requests waiting for a slot are held too (not only those
+   staging): admitting them cold would put their resume touches ahead of staging. The hold is bounded per request,
+   from its first hold, by `--cmmh-stage-max-hold`; then it is admitted on the existing load path (pages staged so far
+   stay hot, a still-running job is cancelled).
+5. **Keeping staged pages.** A tracked request pins its matched node with `inc_host_lock_ref` (the lock `load_back`
+   takes). Released on every exit: admission (`on_admitted`, after `add_one_req` has started the load, which holds
+   its own lock), leaving the queue for any reason (a sweep against the waiting queue each round covers abort,
+   waiting timeout, priority abort), a changed match (re-pinned on the new node), cache reset. At most 64 requests
+   are pinned at once (`stage_admit.MAX_TRACKED`, arbitrary).
+6. **Sharing the device.** Touch priorities are now warm 1 < stage 2 < resume load 3 (`touch_ahead.PRIORITY_*`).
+   Staging jobs are not registered as loads in flight, so they do not hold the write-buffer flush gate.
+7. **Session-aware retention.** Nothing specific: staging works off the radix match, which retention only changes in
+   what stays on the host. Both on and off are covered by `B4S` / `B4RS`.
+
+Counters (`CMMH_STATS` -> `"stage"`, printed by `analysis/eval_reread.py`): `jobs`, `topups`, `stage_bytes`,
+`busy_s` (first to last touch per job), `held_reqs`, `hold_s`, `max_hold_s`, `timeouts`, `admitted_staged` /
+`admitted_staging` / `admitted_unstarted` (all jobs done / a job still running / never started, at admission),
+`gate_stages`, `changed_matches`, `exits`, `budget_blocked`, `tracked_full`, gauges `inflight`, `outstanding_bytes`,
+`tracked`, `pinned`. Load touch rate (existing `load_bytes_touched` / `touch_busy_s`) is the check that staged pages
+are hot at admission.
+
+Where the code lives (fork):
+- `mem_cache/cmmh/stage_admit.py`: `AdmissionStager`, the whole policy; no torch, hooks injected.
+- `mem_cache/cmmh/runtime.py`: config, construction, hooks to the touch pool, stats.
+- `mem_cache/unified_radix_cache.py`: `cmmh_stager`, `_cmmh_stage_match`, `_cmmh_pin_host` / `_cmmh_unpin_host`.
+- `managers/scheduler.py`, `_get_new_batch_prefill_raw`: `begin_round` before the early returns, the two gate
+  checks around `init_next_round_input`, `on_admitted` after the loop.
+- `server_args.py`: the flags. Tests: `test/registered/unit/mem_cache/test_cmmh_stage_admit.py` (CPU-only; runs
+  without torch: `python3 test/registered/unit/mem_cache/test_cmmh_stage_admit.py`).
+
+Harness (independent of the design): `eval_run.py` now waits until `nvidia-smi` shows no compute process and < 2 GiB
+used before starting a server (and after stopping one).
+
+To check first on gnr2: a short `B4S` smoke run (server starts, `"stage"` counters move, no host-lock assertion in
+`server.log`); `python -m pytest test/registered/unit/mem_cache/test_cmmh_stage_admit.py` and the existing
+`test_cmmh_*` tests with torch; that a held request's Mamba slot is freed (no `mamba` pool leak over a run).

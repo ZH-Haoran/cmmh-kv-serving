@@ -6,6 +6,12 @@ round k's response ends. Each request carries the session id, so the server's
 warm scheduler can map it to its radix path; after a round, the client posts a
 ``pause`` hint (tool type, and the true gap for the oracle predictor) and,
 with --tool-done-lead, a ``tool_done`` hint that long before the next request.
+With --close-sessions, a session that ends (its last trace round, or the next
+round would exceed --max-context) is closed with POST /close_session, so a
+server with --enable-session-radix-cache dereferences its KV and GDN states; a
+session cut by --duration or by an error is left open. Use it only against a
+server with that flag: without it /close_session goes to the streaming-session
+controller.
 
 Token content is random (ids from serverlib's range); only lengths come from
 the trace. Round k's input is the first ``prefix`` tokens of the session's
@@ -88,6 +94,8 @@ def parse_args():
     p.add_argument("--tool-done-lead", type=float, default=None,
                    help="post tool_done this many seconds before each next request")
     p.add_argument("--no-hints", action="store_true")
+    p.add_argument("--close-sessions", action="store_true",
+                   help="POST /close_session when a session ends (server needs --enable-session-radix-cache)")
     p.add_argument("--out", required=True)
     p.add_argument("--tag", required=True)
     return p.parse_args()
@@ -150,6 +158,16 @@ async def hint(http, url, session_id, event, tool=None, expected=None):
             raise RuntimeError(f"session_hint {r.status}: {await r.text()}")
 
 
+async def close_session(http, url, session_id):
+    async with http.post(url + "/close_session", json={"session_id": session_id}) as r:
+        if r.status != 200:
+            raise RuntimeError(f"close_session {r.status}: {await r.text()}")
+
+
+# Why run_session stopped; the session is over (closed with --close-sessions) only for these.
+SESSION_ENDS = ("last_round", "truncated", "rounds_exhausted")
+
+
 async def _sleep_until_deadline(seconds, args, t_start):
     """Sleep; False if --duration passes first (the round would start after it)."""
     if args.duration is not None and time.time() + seconds > t_start + args.duration:
@@ -168,6 +186,8 @@ async def run_session(i, sess, args, http, writer, t_start, stats, slot="", live
     context = []
     gap_before, tool_before = None, None
     rounds = sess["rounds"][: args.max_rounds] if args.max_rounds else sess["rounds"]
+    sent = False  # the server has seen this session
+    end = "rounds_exhausted"
     for k, rd in enumerate(rounds):
         if k < start_round:
             continue
@@ -175,6 +195,7 @@ async def run_session(i, sess, args, http, writer, t_start, stats, slot="", live
         if ff:  # the skipped rounds' context, as random tokens
             context = [rng.randrange(VOCAB_LO, VOCAB_HI) for _ in range(scaled(rd["prefix"], args))]
         if args.duration is not None and time.time() - t_start > args.duration:
+            end = "deadline"
             break
         reuse = min(len(context), scaled(rd["prefix"], args)) if k > 0 else 0
         new = scaled(rd["new"] if k > 0 else rd["input"], args)
@@ -186,6 +207,7 @@ async def run_session(i, sess, args, http, writer, t_start, stats, slot="", live
             out_n = min(out_n, args.max_output)
         if len(ids) + out_n > args.max_context:
             stats["truncated"] += 1
+            end = "truncated"
             break
         st.update(state="active", tokens=len(ids), since=time.time())
         row = dict(slot=slot, session=session_id, trace_sid=sess["sid"], round=k, prompt_tokens=len(ids),
@@ -197,6 +219,7 @@ async def run_session(i, sess, args, http, writer, t_start, stats, slot="", live
             row.update(error=repr(e)[:200], t_send=time.time() - t_start)
             writer.row(row)
             stats["errors"] += 1
+            end = "error"
             break
         details = meta.get("cached_tokens_details") or {}
         ttft = (meta["response_sent_to_client_ts"] - meta["request_received_ts"]) * 1e3 \
@@ -209,8 +232,10 @@ async def run_session(i, sess, args, http, writer, t_start, stats, slot="", live
         )
         writer.row(row)
         stats["requests"] += 1
+        sent = True
         context = ids + list(out)
         if rd["gap_s"] is None:
+            end = "last_round"
             break
         gap = rd["gap_s"] if args.max_gap is None else min(rd["gap_s"], args.max_gap)
         stats["gaps"] += 1
@@ -222,13 +247,24 @@ async def run_session(i, sess, args, http, writer, t_start, stats, slot="", live
         lead = args.tool_done_lead
         if lead is not None and not args.no_hints and gap > lead:
             if not await _sleep_until_deadline(gap - lead, args, t_start):
+                end = "deadline"
                 break
             await hint(http, args.url, session_id, "tool_done", rd["tool"])
             if not await _sleep_until_deadline(lead, args, t_start):
+                end = "deadline"
                 break
         elif not await _sleep_until_deadline(gap, args, t_start):
+            end = "deadline"
             break
         gap_before, tool_before = round(gap, 4), rd["tool"]
+    if args.close_sessions and sent and end in SESSION_ENDS:
+        try:
+            await close_session(http, args.url, session_id)
+            stats["sessions_closed"] += 1
+        except Exception as e:  # keep the run going
+            stats["close_errors"] += 1
+            print(f"close_session {session_id}: {e!r}", file=sys.stderr, flush=True)
+    stats[f"end_{end}"] = stats.get(f"end_{end}", 0) + 1
     if live is not None:
         live.pop(session_id, None)
     stats["sessions_done"] += 1
@@ -270,7 +306,8 @@ async def main_slots(args):
     sessions = pick_sessions(args)
     os.makedirs(args.out, exist_ok=True)
     writer = Writer(os.path.join(args.out, f"{args.tag}.csv"))
-    stats = dict(requests=0, errors=0, truncated=0, sessions_done=0, gaps=0, gaps_capped=0)
+    stats = dict(requests=0, errors=0, truncated=0, sessions_done=0, gaps=0, gaps_capped=0, sessions_closed=0,
+                 close_errors=0)
     live, used = {}, []
     timeout = aiohttp.ClientTimeout(total=None, sock_read=3600)
     async with aiohttp.ClientSession(timeout=timeout, connector=aiohttp.TCPConnector(limit=0)) as http:
@@ -302,7 +339,8 @@ async def main_async(args):
     sessions = pick_sessions(args, args.num_sessions)
     os.makedirs(args.out, exist_ok=True)
     writer = Writer(os.path.join(args.out, f"{args.tag}.csv"))
-    stats = dict(requests=0, errors=0, truncated=0, sessions_done=0, gaps=0, gaps_capped=0)
+    stats = dict(requests=0, errors=0, truncated=0, sessions_done=0, gaps=0, gaps_capped=0, sessions_closed=0,
+                 close_errors=0)
     rng = random.Random(args.seed)
     timeout = aiohttp.ClientTimeout(total=None, sock_read=3600)
     async with aiohttp.ClientSession(timeout=timeout, connector=aiohttp.TCPConnector(limit=0)) as http:

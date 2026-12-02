@@ -7,8 +7,9 @@
 
 Per run: TTFT p50 per 150 s of send time (the start-up backlog and its drain), the drain time, steady-state numbers
 after the drain, where resume prefixes came from by the gap before the resume (GPU / host / full recompute), the
-share of prefill spent on full recomputes after long gaps, and CMMH_STATS deltas (write buffer, load touch, warming)
-for the measurement window, the backlog part of it and the post-drain part.
+share of prefill spent on full recomputes after long gaps, and CMMH_STATS deltas (write buffer, load touch, warming,
+stage before admit, host evictions by session reference) for the measurement window, the backlog part of it and the
+post-drain part.
 --m2: mean service time and cold-resume fraction (95% interval) per M2 config, instead of medians (resume read time
 is bimodal: in device cache ~25 GB/s vs cold ~2 GB/s, so the median jumps between the two modes).
 
@@ -117,6 +118,31 @@ def stats_line(pts, lo, hi, label):
         wm = lambda k: (g(b, "warm", k) - g(a, "warm", k)) / GIB  # noqa: E731
         out += f"; warmed {wm('warm_bytes'):.0f} GiB (expired {wm('expired_bytes'):.0f})"
     print(out)
+    if "stage" in b:
+        print("   " + " " * 12 + "  " + stage_line(a, b, span))
+    if "host_evictions" in b:
+        print("   " + " " * 12 + "  " + host_evictions_line(a, b))
+
+
+def stage_line(a, b, span):
+    """Stage before admit (docs/04): is staging keeping up, and are requests admitted already staged?"""
+    sd = lambda k: g(b, "stage", k) - g(a, "stage", k)  # noqa: E731
+    staged, busy, held = sd("stage_bytes") / GIB, sd("busy_s"), sd("held_reqs")
+    adm = [sd("admitted_staged"), sd("admitted_staging"), sd("admitted_unstarted")]
+    share = adm[0] / sum(adm) if sum(adm) else math.nan
+    return (f"stage: {staged:.0f} GiB in {sd('jobs'):.0f} jobs + {sd('topups'):.0f} top-ups, busy {busy / span:4.0%} of wall"
+            f" time at {staged / busy if busy else math.nan:4.1f} GiB/s; held {held:.0f} reqs, mean hold"
+            f" {sd('hold_s') / held if held else math.nan:.2f} s (max so far {g(b, 'stage', 'max_hold_s'):.2f} s),"
+            f" {sd('timeouts'):.0f} timeouts; admitted staged/staging/unstarted {adm[0]:.0f}/{adm[1]:.0f}/{adm[2]:.0f}"
+            f" ({share:.0%} staged); {sd('gate_stages'):.0f} first staged at the gate, {sd('exits'):.0f} exits,"
+            f" {sd('budget_blocked'):.0f} budget-blocked rounds")
+
+
+def host_evictions_line(a, b):
+    """Host-tier evictions split by session reference (docs/05: is the retention policy acting?)."""
+    he = lambda c, k: g(b, "host_evictions", c, k) - g(a, "host_evictions", c, k)  # noqa: E731
+    return (f"host evictions: KV {he('full', 'unref') / 1e6:.2f} M unreferenced / {he('full', 'ref') / 1e6:.2f} M"
+            f" referenced tokens; GDN states {he('mamba', 'unref'):.0f} unreferenced / {he('mamba', 'ref'):.0f} referenced")
 
 
 def run_report(run):
