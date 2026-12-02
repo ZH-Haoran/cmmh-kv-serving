@@ -151,6 +151,14 @@ def run_report(run):
             k = [sum(source(r) == s for r in x) for s in ("gpu", "host", "miss")]
             cells.append(f"[{lo:g},{hi:g}): {k[0]}/{k[1]}/{k[2]}".replace("1e+09", "inf"))
     print("   window resumes by gap (dilated s) -> GPU/host/recompute:", "; ".join(cells))
+    if td and td < w1:
+        post = [r for r in res if f(r["t_send"]) >= td]
+        cells = []
+        for lo, hi in zip(GAP_BINS, GAP_BINS[1:]):
+            x = [r for r in post if lo <= f(r["gap_before_s"]) < hi]
+            if x:
+                cells.append(f"[{lo:g},{hi:g}): {np.median(ttft_s(x)):.2f} s (n={len(x)})".replace("1e+09", "inf"))
+        print("   after drain, resume TTFT p50 by gap (dilated s):", "; ".join(cells))
     comp = lambda rs: sum(f(r["prompt_tokens"]) - f(r["cached_tokens"]) for r in rs)  # noqa: E731
     long_miss = [r for r in res if f(r["gap_before_s"]) >= 150 and source(r) == "miss"]
     total = comp(win)
