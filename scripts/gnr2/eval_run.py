@@ -79,6 +79,9 @@ def configs(kv_size, scale):
         "S16C": HICACHE + cmmh_kv(kv_size) + ["--hicache-mamba-size", "16", "--hicache-mamba-numa-node", "1"] + TOUCH + WBUF,
         "S64C": HICACHE + cmmh_kv(kv_size) + ["--hicache-mamba-size", "64", "--hicache-mamba-numa-node", "1"] + TOUCH + WBUF,
         "S64D": HICACHE + cmmh_kv(kv_size) + ["--hicache-mamba-size", "64", "--hicache-mamba-numa-node", "0"] + TOUCH + WBUF,
+        # Warming where state is kept for long-paused sessions.
+        "S64DW": HICACHE + cmmh_kv(kv_size) + ["--hicache-mamba-size", "64", "--hicache-mamba-numa-node", "0"]
+                 + TOUCH + WBUF + warm("oracle"),
     }
 
 
