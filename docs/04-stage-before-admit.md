@@ -1,132 +1,110 @@
-# 04 · Stage before admit
+# 04 · Stage before admit (idea)
 
-Written 2026-12-02 (morning) for the gnr2 agent. What is already known is in `docs/HANDOFF.md`. Numbers below come
-from `analysis/eval_reread.py` on the 12-01 night runs (seed 0).
+Updated 2026-12-02. Step 1 is the implementation; experiments are planned after it (they can run until Mon 12-07).
+This doc gives the idea, the facts it rests on, the design questions, and where to start in the code. The
+implementing agent explores the codebase and settles the design. Known results are in `docs/HANDOFF.md`;
+session-aware retention, the other next step, is in `docs/05-session-retention.md`.
 
-## Situation
+## The problem
 
-- **No pilot runs, one seed (0).** Implement, pass CPU-only unit tests, then go straight to the real run in *Runs*.
-  The first ~10 min of that run is its functional check (*Abort rules*).
-- **Drop whatever is left of the 12-01 night queue:** stop the queue runner and any `eval_run.py` / server it
-  started. None of it is needed for this work.
-- One run takes about 70 min (server start ~17 min + replay 50 min). If the GPU booking has an end time, pass
-  `--deadline HH:MM` (or write it to `results/eval_logs/DEADLINE`) so that no run starts that cannot finish.
+From the 12-01 night runs (`analysis/eval_reread.py`, seed 0 unless noted):
+- Every CMM-H config spent 27–37 of the 50 replay minutes clearing the start-up backlog; B4 at seed 1 cleared only
+  at 2956 s of 3000.
+- During the backlog the CMM-H load path was busy 54–67% of the time, at near-cold speed (~2 GiB/s).
+- A resumed request's KV is loaded inside its prefill batch, layer by layer, and each layer's H2D copy waits for the
+  touch-ahead threads to pull that layer's pages from NAND. The GPU, and the decode work queued behind that batch,
+  waits on NAND.
 
-## Why
+Device facts it rests on (M-series): GPU reads of pages in the CMM-H DRAM cache run at ~25 GB/s, cold pages at
+~2 GB/s with touch-ahead (0.2–0.6 GB/s GPU-direct). The device cache is ~64 GiB and roughly LRU. Writes are slow
+(0.6–1.3 GB/s), and heavy writes slow later cold reads.
 
-- **The start-up backlog dominates.** CMM-H configs spent 27–37 of the 50 replay minutes clearing it. During the
-  backlog the CMM-H load path was busy 54–67% of the time at near-cold speed (~2 GiB/s). A request's KV is loaded
-  inside its prefill batch, layer by layer, and each layer's H2D copy waits for the touch-ahead threads to pull that
-  layer's pages from NAND. The GPU, and the decode work queued behind that batch, waits on NAND.
-- **Stage before admit** takes those NAND reads off the GPU's critical path. While a request waits in the queue,
-  touch-ahead pulls its CMM-H pages into the device's own DRAM cache (~64 GiB); at admission the copy runs at
-  in-cache speed (~25 GB/s instead of ~2). Staging costs no host DRAM; an NVMe tier would have to stage into DDR or
-  HBM. This is the "why a CXL-SSD" mechanism (golden plan, insight 8) and our contribution.
+## The idea
 
-## Prerequisites (before the first run)
+A request that resumes a session usually waits in the queue before it is admitted (seconds to tens of seconds during
+the backlog). Use that wait: pull the request's CMM-H pages into the device's DRAM cache while it queues, and admit it
+once they are hot. The H2D copy at admission then runs at in-cache speed, and the GPU stops waiting on NAND. Other
+requests are admitted in the meantime, and no request is held for long: past a bound it is admitted on the existing
+path.
 
-1. **GPU-free wait.** `eval_run.py` starts the next server 10 s after `srv.stop()` (20 s after a failure), while the
-   old scheduler still holds ~64 GiB of GPU memory; this is why B4, S64C, S64D and S16C_s1 hit CUDA OOM at start on
-   12-01. Before starting any server, poll until `nvidia-smi` shows no compute process and < 2 GiB used (every 10 s,
-   up to 10 min; log the wait; fail the attempt if the GPU never frees).
-2. **Platform guard.** The baseline below ran after the 12-01 22:36 reboot: `efi=nosoftreserve` in `/proc/cmdline`,
-   NUMA node 1 about 880 GiB. Check both before the first run. If either differs, the baseline is not comparable:
-   run B4 seed 0 before B4S.
-3. **Never edit the sglang checkout a running server imports.** Develop in a separate git worktree of
-   `third_party/sglang` (branch off `d5abdd6d6f`); merge into the run checkout only between runs. Result dir names
-   carry the sglang sha, so each run records which code it used.
+Why it needs a CXL-SSD (golden plan, insight 8): the staging area is the device's own DRAM, so staging costs no host
+DRAM and no HBM; the host only spends CPU time on the touch threads. An NVMe tier can do the same only by staging
+into DDR or HBM, the resource a host-memory-constrained deployment lacks. SGLang's L3 path is that NVMe-style
+version: it prefetches from storage into host memory and can hold the request until the prefetch is done.
 
-## Design (behind default-off flags)
+How it differs from what we already have:
+- **Touch-ahead on the load path** (`--cmmh-touch-threads`) starts at admission, so the batch still waits for every
+  cold page.
+- **Session warming** (`--cmmh-warm-predictor`; with any predictor, a paused session whose request arrives unwarmed is
+  warmed at once) pulls pages ahead of time but is not tied to admission: arrival warms ignore the warm budget and
+  nothing holds the request. Warms can run further ahead of admission than the ~64 GiB device cache holds (pages are
+  evicted again before use), and a request admitted before its warm finishes still waits on NAND. Stage before admit
+  ties staging to admission: stage in admission order, within a budget, and hold only the request whose pages are
+  not hot yet.
 
-Where it goes:
-- **Gate:** `Scheduler._get_new_batch_prefill_raw` (`managers/scheduler.py`, around line 3679), where the L3 path
-  skips a request whose prefetch is still running (`check_prefetch_progress`). We do not use L3; add a separate check
-  at that point.
-- **Staging job:** reuse the warm path. `CmmhRuntime._collect(node_id)` (`mem_cache/cmmh/runtime.py`) returns the
-  host pages of a radix path that are evicted from the GPU and not in the DDR write buffer (via
-  `cmmh/tree_paths.collect_session_path`); `_start_warm(pages)` submits them to the touch pool. Add a priority
-  between the two in `cmmh/touch_ahead.py`: resume load (critical path) > stage > warm.
+## Design questions for the implementer
 
-Behavior:
-1. **Plan ahead of admission.** Each scheduling round, before the admission loop, walk the head of the waiting queue
-   in the order the scheduler will admit (after `calc_priority`; fcfs in our runs), at most the first ~32 requests.
-   Match a request when it enters this window and again at the gate, not every round (prompts are up to 128K
-   tokens). The match must start no load and take no lock besides the staging pin below. If the host-only part of
-   the match is >= `--cmmh-stage-min-mib` (start 128 MiB, about 4K tokens), start a staging job for it. Keep at most
-   `--cmmh-stage-max-inflight` jobs running (start 2) and staged-but-not-admitted bytes under
-   `--cmmh-stage-budget-gib` (start 24; the device cache is ~64 GiB and write-through traffic keeps evicting it).
-   Staging must run while requests sit in the queue; starting it only when a request reaches the gate just delays
-   that request.
-2. **Gate without head-of-line blocking.** Skip a request whose staging job is still running and admit the requests
-   behind it (GPU hits, small loads, already staged ones). Admit it anyway once it has been skipped for
-   `--cmmh-stage-timeout-s` in total (start 3 s); its load then runs on the existing path, and the pages staged so
-   far are already hot. If its host-only part grew while it waited, stage the difference under the same timeout.
-3. **Pin what is staged.** Protect the staged nodes from host-pool eviction (the host lock an in-flight load uses)
-   from job start until admission, timeout, abort, or the request's match changing; release on every one of these
-   paths.
-4. **Flush gate.** Staging reads do not hold the write-buffer flush gate (it stays keyed to GPU loads): staging is
-   off the critical path, flushes are not.
-5. **Flags:** `--cmmh-stage-before-admit` (off by default) plus `--cmmh-stage-min-mib`, `--cmmh-stage-max-inflight`,
-   `--cmmh-stage-budget-gib`, `--cmmh-stage-timeout-s`. Requires `--cmmh-touch-threads > 0`.
-6. **Counters** in the CMMH_STATS line: `stage_jobs`, `stage_bytes`, `stage_busy_s`, `stage_skip_s` (total time
-   requests were held at the gate), `stage_timeouts`, `stage_admitted_ready`. The existing `load_bytes_touched` /
-   `touch_busy_s` count resume-load touches only; their ratio, which `eval_reread.py` prints as the load touch rate,
-   should rise from ~2 GiB/s toward in-cache speed if staged pages are hot at admission.
-7. **CPU-only unit tests** (no GPU, no server): gate (skip; admit when done; admit on timeout; no head-of-line
-   blocking), planner order and the in-flight and byte limits, pin release on admit / timeout / abort / match
-   change.
+Each lists what constrains it and a simple starting point (none of these numbers is measured).
 
-## Runs
+1. **What to stage.** Only prefix pages whose home is the CMM-H host pool and that are neither on the GPU nor still
+   in the DDR write buffer. Below some size, holding the request is not worth it. Start: stage if >= 128 MiB (about
+   4K tokens at 32 KiB/token).
+2. **When to start.** While the request is queued, ahead of admission; starting at the gate only delays the request.
+   Matching every queued request every round is too slow (prompts reach 128K tokens): match once when a request
+   enters a short look-ahead window at the head of the queue, and again at the gate.
+3. **Order and amount.** In the order the scheduler will admit (fcfs in our runs), a few requests at a time, so the
+   head of the queue becomes ready first. Keep staged-but-not-admitted bytes well under the device cache, which
+   write-through traffic keeps evicting. Start: 2 in flight, 24 GiB.
+4. **Holding without head-of-line blocking.** Skip a request whose pages are still staging and admit the ones behind
+   it (GPU hits, small loads, already-staged requests). Bound the total hold (start: 3 s), then admit it on the
+   existing path; pages staged so far stay hot.
+5. **Keeping staged pages.** Staged pages must not leave the host pool before admission (pin them as an in-flight
+   load does), and every exit must release them: admission, timeout, abort, a changed match.
+6. **Sharing the device.** Resume-load touches are on the critical path and must win over staging; staging wins over
+   predictive warming. Staging reads should not hold the write-buffer flush gate, which exists to keep flushes from
+   slowing GPU loads.
+7. **With session-aware retention on.** Retention turns recomputes into loads, mostly cold ones, so it should raise
+   the value of staging. The design must work with `--enable-session-radix-cache` on and off.
 
-B4 = KV on CMM-H (HiCache host pool on node 1, `--kv-size 300`), GDN state 16 GB on DDR (node 0), touch-ahead, DDR
-write buffer. Protocol: identical to the 12-01 B4 run: `scripts/gnr2/eval_run.py --slots 70 --warmup 1200
---measure 1800 --seed 0` (time scale 10, default replay args).
+## Where to start in the code (fork `third_party/sglang`, `d5abdd6d6f`)
 
-New config in `eval_run.py`: `B4S = B4 + ["--cmmh-stage-before-admit"]`.
+- Admission: `Scheduler._get_new_batch_prefill_raw` (`managers/scheduler.py`, around line 3679), next to the L3 skip
+  (`check_prefetch_progress`), the existing "hold until prefetched" pattern.
+- Pages of a radix path that are evicted from the GPU and not in the write buffer: `CmmhRuntime._collect`
+  (`mem_cache/cmmh/runtime.py`) via `cmmh/tree_paths.collect_session_path`.
+- Touch jobs and priorities: `CmmhRuntime._start_warm` and `cmmh/touch_ahead.py` (`PRIORITY_WARM`,
+  `PRIORITY_RESUME`); the load path's per-layer touch hook is `_LoadToucher.start`.
+- Arrival hook: `on_session_request_arrival` -> `CmmhRuntime.on_request_arrival` (used by warming).
+- Write-buffer flush gate: `KVWriteBuffer(is_reading=CmmhRuntime.resume_reads_in_flight)`.
 
-1. **B4S seed 0**, as soon as the unit tests pass. This is the result.
-2. Optional, only while the GPU would otherwise sit idle (for example while the code is being written): **B4 seed 0
-   again**, a same-day baseline that also shows run-to-run noise. Never delay B4S for it; never kill a run in
-   progress.
+## Requirements
 
-Baseline: B4 seed 0, `results/20261201_eval_d5abdd6_B4_N70_retry1`. Backlog cleared at 1861 s; after that TTFT p50 /
-p95 0.27 / 5.50 s; resume p50 1.19 s.
+- Behind default-off flags (`--cmmh-stage-before-admit` plus whatever limits the design needs). With them off, B4
+  behaves exactly as before.
+- Counters in the CMMH_STATS line, enough to answer the questions below: staging jobs and bytes, staging busy time,
+  time requests were held, timeouts, requests admitted already staged. The existing `load_bytes_touched` /
+  `touch_busy_s` count resume-load touches only; their ratio, the load touch rate `analysis/eval_reread.py` prints, is
+  the direct check that staged pages are hot at admission. Extend `eval_reread.py` to print the new counters.
+- CPU-only unit tests for what can break silently: holding and release (skip, admit when ready, admit on timeout, no
+  head-of-line blocking), staging order and limits, pin release on every exit.
+- A short design note at the end of this doc: the choice made for each design question, and where the code lives.
 
-## Abort rules (functional only; ~10 min into the B4S replay)
+## Questions the experiments will answer (planned later)
 
-- The server is alive and requests complete; `server.log` has no new kind of error compared with the B4 baseline's
-  log (the baseline log already contains some error lines, so compare kinds, not counts).
-- Once CMMH_STATS shows resume loads: `stage_jobs` > 0 and `stage_timeouts` < `stage_jobs` / 2; requests held at the
-  gate do not keep piling up while the GPU has no prefill to run.
+Against B4 with session-aware retention on (the baseline a reviewer would expect; see 05) and against B4:
+1. Are staged pages hot at admission? (load touch rate, share of requests admitted already staged)
+2. Does that shorten the backlog and resume TTFT? (backlog clear time, TTFT p50 per 150 s, resume TTFT by gap)
+3. What does it cost? (time held at the gate, device-cache budget, effect on write-buffer flushing)
+4. Would an NVMe tier need host DRAM to match it? (NVMe analog at the same host-DRAM budget; insight 8)
 
-If a check fails, stop `eval_run.py` itself (not only the server: it would retry with the same code), fix, and
-restart. At most 2 starts; then stop and report what failed. **Never abort because latency looks bad**: a negative
-result is a result.
+## Before the next runs (harness, independent of this design)
 
-## Report
+- `eval_run.py` starts the next server 10 s after `srv.stop()` (20 s after a failure), while the old scheduler still
+  holds ~64 GiB of GPU memory; that is why B4, S64C, S64D and S16C_s1 hit CUDA OOM at start on 12-01. Wait until
+  `nvidia-smi` shows no compute process and < 2 GiB used before starting a server.
+- The 12-01 night baselines are comparable only on the current boot setup (`efi=nosoftreserve` in `/proc/cmdline`,
+  NUMA node 1 about 880 GiB).
 
-After the run, commit its result dir together with the output of `python analysis/eval_reread.py <B4S run> <B4 run>`
-(plus the B4 re-run, if there is one), and append an entry to *Results* below: what changed, the numbers, and
-whether it meets the bar. It tests golden-plan insight 8.
+## Design note
 
-Numbers: backlog clear time, TTFT p50 per 150 s, after-clear TTFT p50 / p95, resume TTFT p50 by gap, load touch
-rate, stage counters.
-
-- **It works** if B4S clears the backlog clearly earlier than B4, after-clear latency is not worse, and the load
-  touch rate rises (staged pages are hot at admission).
-- If B4 was re-run, a difference smaller than the gap between the two B4 runs is not a result.
-
-## Principles
-
-- New behavior only behind default-off flags: B4 on the new code, without the new flags, must behave as before.
-- Same protocol as the baseline. No tuning of unrelated parameters, no device characterization, no crash debugging
-  (the unattended runner restarts after reboots, as on 12-01).
-
-## Later (not now)
-
-NVMe analog for insight 8: at the same host-DRAM budget, KV staged into DDR from an NVMe tier (SGLang's L3 storage
-prefetch, e.g. the file backend with prefetch policy `wait_complete`) against staging into the CMM-H device cache.
-
-## Results
-
-(one entry per run, newest last)
+(filled in by the implementer)
