@@ -71,3 +71,7 @@ Traceback (most recent call last):
 RuntimeError: server exited with -9, see /home/cs498/cmmh-kv-serving/results/20261202_eval_d5abdd6_S16C_s1_N70/server.log
 02:07:45 reread results/20261202_eval_d5abdd6_S16C_s1_N70
 02:07:45 reread exit 1 for results/20261202_eval_d5abdd6_S16C_s1_N70
+02:07:47 pushed
+02:07:49 [S16C_s1] start server -> /home/cs498/cmmh-kv-serving/results/20261202_eval_d5abdd6_S16C_s1_N70_retry1
+02:08:17 reread results/20261202_eval_d5abdd6_S16C_s1_N70_retry1
+02:08:17 reread exit 1 for results/20261202_eval_d5abdd6_S16C_s1_N70_retry1
