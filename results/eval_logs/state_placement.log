@@ -1,0 +1,14 @@
+22:06:10 night.sh start, sglang d5abdd6d6f, has_memory 0-1
+22:06:10 run S16C B4 S64C 
+22:06:10 deadline 08:00
+22:06:10 [S16C] start server -> /home/cs498/cmmh-kv-serving/results/20261201_eval_d5abdd6_S16C_N70
+22:18:17 [S16C] ready after 727.2 s; replay 1200+1800.0 s
+22:39:32 machine rebooted 22:36 (log stops 22:32:23, S16C ~14 min into replay); partial dir -> _crash1; node1 MemTotal 880 GiB, cmdline memmap=2G!128G efi=nosoftreserve, mem_probe not loaded; restarting
+22:39:32 night.sh start, sglang d5abdd6d6f, has_memory 0-1
+22:39:32 run S16C B4 S64C 
+22:39:32 deadline 08:00
+22:39:32 [S16C] start server -> /home/cs498/cmmh-kv-serving/results/20261201_eval_d5abdd6_S16C_N70
+22:56:59 [S16C] ready after 1046.3 s; replay 1200+1800.0 s
+23:47:28 [S16C] done in 4076 s
+23:47:28 [B4] start server -> /home/cs498/cmmh-kv-serving/results/20261201_eval_d5abdd6_B4_N70
+23:47:33 reread results/20261201_eval_d5abdd6_S16C_N70
