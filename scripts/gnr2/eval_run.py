@@ -75,6 +75,10 @@ def configs(kv_size, scale):
         "B5": b4 + warm("reactive"),
         "B6": b4 + warm("quantile"),
         "B7": b4 + warm("oracle"),
+        # State-placement A/B: only the GDN state pool differs from B4.
+        "S16C": HICACHE + cmmh_kv(kv_size) + ["--hicache-mamba-size", "16", "--hicache-mamba-numa-node", "1"] + TOUCH + WBUF,
+        "S64C": HICACHE + cmmh_kv(kv_size) + ["--hicache-mamba-size", "64", "--hicache-mamba-numa-node", "1"] + TOUCH + WBUF,
+        "S64D": HICACHE + cmmh_kv(kv_size) + ["--hicache-mamba-size", "64", "--hicache-mamba-numa-node", "0"] + TOUCH + WBUF,
     }
 
 
