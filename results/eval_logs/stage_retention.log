@@ -85,3 +85,33 @@ error: Please commit or stash them.
  "B4RS": "/home/cs498/cmmh-kv-serving/results/20261206_eval_2bb9bf6_B4RS_N70"
 }
 09:23:41 reread results/20261206_eval_2bb9bf6_B4RS_N70
+git@github.com: Permission denied (publickey).
+fatal: Could not read from remote repository.
+
+Please make sure you have the correct access rights
+and the repository exists.
+error: cannot pull with rebase: You have unstaged changes.
+error: Please commit or stash them.
+git@github.com: Permission denied (publickey).
+fatal: Could not read from remote repository.
+
+Please make sure you have the correct access rights
+and the repository exists.
+error: cannot pull with rebase: You have unstaged changes.
+error: Please commit or stash them.
+git@github.com: Permission denied (publickey).
+fatal: Could not read from remote repository.
+
+Please make sure you have the correct access rights
+and the repository exists.
+error: cannot pull with rebase: You have unstaged changes.
+error: Please commit or stash them.
+git@github.com: Permission denied (publickey).
+fatal: Could not read from remote repository.
+
+Please make sure you have the correct access rights
+and the repository exists.
+error: cannot pull with rebase: You have unstaged changes.
+error: Please commit or stash them.
+09:26:12 push FAILED (ssh agent?) - commits stay local
+09:26:12 final reread on results/20261206_eval_2bb9bf6_B4S_N70 results/20261206_eval_2bb9bf6_B4RS_N70
