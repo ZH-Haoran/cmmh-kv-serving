@@ -1,0 +1,11 @@
+== B4RS  20261206_eval_2bb9bf6_B4RS_N70  (window [1200, 3000) s, ramp 720 s)
+   TTFT p50 (s) per 150 s of send time: 0.13 1.18 29.46 49.46 73.17 40.06 37.20 24.73 17.01 16.07 37.18 38.12 35.51 17.17 38.07 39.31 50.76 45.24 28.55 32.38
+   backlog drained at t = 3021 s
+   window resumes by gap (dilated s) -> GPU/host/recompute: [0,2): 22/202/149; [2,10): 2/48/69; [10,30): 6/25/76; [30,60): 1/3/34; [60,150): 1/4/25; [150,300): 0/1/16; [300,inf): 2/5/37
+   window prefill 28.13 M tokens; full recomputes after gaps >= 150 s: 53 turns, 13% of it
+   ramp part    [ 300, 900) s: loads    467 GiB, load touch busy  10% of wall time at  8.0 GiB/s; write buffer: staged 0.13 GiB/s, bypass 42.1 GiB, forced 53.5 GiB, occupancy median 0.97, served 19.9 GiB of reads
+                 stage: 424 GiB in 217 jobs + 27 top-ups, busy  52% of wall time at  1.4 GiB/s; held 61 reqs, mean hold 4.30 s (max so far 14.82 s), 10 timeouts; admitted staged/staging/unstarted 213/0/10 (96% staged); 16 first staged at the gate, 0 exits, 0 budget-blocked rounds
+                 host evictions: KV 0.21 M unreferenced / 0.00 M referenced tokens; GDN states 642 unreferenced / 0 referenced
+   window       [1200,3000) s: loads    770 GiB, load touch busy   2% of wall time at 21.4 GiB/s; write buffer: staged 0.07 GiB/s, bypass 0.0 GiB, forced 0.0 GiB, occupancy median 0.00, served 0.1 GiB of reads
+                 stage: 626 GiB in 322 jobs + 57 top-ups, busy  11% of wall time at  3.1 GiB/s; held 84 reqs, mean hold 5.26 s (max so far 25.36 s), 19 timeouts; admitted staged/staging/unstarted 318/1/16 (95% staged); 12 first staged at the gate, 0 exits, 0 budget-blocked rounds
+                 host evictions: KV 1.87 M unreferenced / 0.01 M referenced tokens; GDN states 4098 unreferenced / 95 referenced

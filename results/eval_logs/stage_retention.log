@@ -44,3 +44,44 @@ error: cannot pull with rebase: You have unstaged changes.
 error: Please commit or stash them.
 08:11:20 push FAILED (ssh agent?) - commits stay local
 08:11:20 final reread on results/20261206_eval_2bb9bf6_B4S_N70
+git@github.com: Permission denied (publickey).
+fatal: Could not read from remote repository.
+
+Please make sure you have the correct access rights
+and the repository exists.
+error: cannot pull with rebase: You have unstaged changes.
+error: Please commit or stash them.
+git@github.com: Permission denied (publickey).
+fatal: Could not read from remote repository.
+
+Please make sure you have the correct access rights
+and the repository exists.
+error: cannot pull with rebase: You have unstaged changes.
+error: Please commit or stash them.
+git@github.com: Permission denied (publickey).
+fatal: Could not read from remote repository.
+
+Please make sure you have the correct access rights
+and the repository exists.
+error: cannot pull with rebase: You have unstaged changes.
+error: Please commit or stash them.
+git@github.com: Permission denied (publickey).
+fatal: Could not read from remote repository.
+
+Please make sure you have the correct access rights
+and the repository exists.
+error: cannot pull with rebase: You have unstaged changes.
+error: Please commit or stash them.
+08:13:52 push FAILED (ssh agent?) - commits stay local
+08:13:52 done
+08:17:31 start
+08:17:31 B4S already finished
+08:17:31 run B4RS
+08:17:31 deadline None
+08:17:31 [B4RS] start server -> /home/cs498/cmmh-kv-serving/results/20261206_eval_2bb9bf6_B4RS_N70
+08:32:28 [B4RS] ready after 896.9 s; replay 1200+1800.0 s
+09:23:40 [B4RS] done in 3969 s
+09:23:40 summary {
+ "B4RS": "/home/cs498/cmmh-kv-serving/results/20261206_eval_2bb9bf6_B4RS_N70"
+}
+09:23:41 reread results/20261206_eval_2bb9bf6_B4RS_N70
